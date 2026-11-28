@@ -13,7 +13,43 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/subscription-destroyer/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/address-label-sheet/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gmitch12967-crypto.github.io/tools/ats-resume-checker/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gmitch12967-crypto.github.io/tools/audio-converter/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gmitch12967-crypto.github.io/tools/bank-csv-summary/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gmitch12967-crypto.github.io/tools/batch-watermarker/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gmitch12967-crypto.github.io/tools/csv-cleaner/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gmitch12967-crypto.github.io/tools/csv-global-fixer/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -31,19 +67,37 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/scam-link-decrypter/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/email-list-cleaner/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/clean-spreadsheet/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/heic-jpg-converter/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/shrink-photo/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/hipaa-pii-redactor/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gmitch12967-crypto.github.io/tools/id-card-sheet/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gmitch12967-crypto.github.io/tools/image-shrinker/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gmitch12967-crypto.github.io/tools/invoice-maker/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -55,13 +109,25 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/international-csv/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/pdf-combiner/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/static-qr-wifi/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/pdf-password-protector/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gmitch12967-crypto.github.io/tools/pdf-shrinker/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gmitch12967-crypto.github.io/tools/pdf-signer/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -73,109 +139,49 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/combine-split-pdf/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/photo-redactor/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/sign-date-pdf/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/qr-sign-maker/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/heic-webp-to-jpg/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/quote-maker/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/id-card-single-page/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/receipt-cleaner/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/blackout-redactor/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/scam-link-decrypter/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/receipt-scanner-cleaner/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/subscription-destroyer/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/invoice-receipt-maker/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/text-diff/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/contract-diff-checker/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/bank-csv-expense-totals/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/shipping-address-label/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/pdf-size-shrinker/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/ats-resume-keyword-fixer/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/job-quote-estimate-maker/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/subscriber-email-list-cleaner/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/bulk-client-watermarker/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/offline-pdf-password-vault/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/offline-audio-converter-trimmer/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gmitch12967-crypto.github.io/tools/offline-video-trimmer-extractor/</loc>
+    <loc>https://gmitch12967-crypto.github.io/tools/video-joiner/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
