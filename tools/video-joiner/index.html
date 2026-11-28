@@ -53,9 +53,9 @@
 <body>
   <div class="container">
     <div class="topbar">
-      <a class="back" href="../../index.html">← Back to Evergreen Micro-Tools Library</a>
+      <a class="back" href="../../index.html">â† Back to Evergreen Micro-Tools Library</a>
       <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
-        <span class="pill">100% Local Processing • Zero Watermarks</span>
+        <span class="pill">100% Local Processing â€¢ Zero Watermarks</span>
         
       </div>
     </div>
@@ -76,9 +76,9 @@
         </label>
       </div>
       <div class="actions">
-        <button id="btnSampleVid" type="button" style="background:#38bdf8;color:#082f49;">⚡ Generate 1-Click Sample Video Clip</button>
-        <button id="btnSnap" disabled>📸 Extract Current HD Still Frame (PNG)</button>
-        <button id="btnTrim" disabled style="background:#a78bfa;color:#1e1b4b;">🎬 Export Trimmed / Joined WebM Clip</button>
+        <button id="btnSampleVid" type="button" style="background:#38bdf8;color:#082f49;">âš¡ Generate 1-Click Sample Video Clip</button>
+        <button id="btnSnap" disabled>ðŸ“¸ Extract Current HD Still Frame (PNG)</button>
+        <button id="btnTrim" disabled style="background:#a78bfa;color:#1e1b4b;">ðŸŽ¬ Export Trimmed / Joined WebM Clip</button>
       </div>
       <video id="vidPlayer" controls style="width:100%;max-height:360px;margin-top:1rem;background:#000;border-radius:8px;display:none;"></video>
       <canvas id="workCanvas" width="854" height="480" style="display:none;"></canvas>
@@ -126,7 +126,7 @@
         btnTrim.disabled = false;
         document.getElementById("numStart").value = "0";
         document.getElementById("numDur").value = "2";
-        statusEl.textContent = "✓ Generated 2-second 854x480 Sample Video Clip locally! Click 'Extract Current HD Still Frame' or 'Export Trimmed WebM Clip'.";
+        statusEl.textContent = "âœ“ Generated 2-second 854x480 Sample Video Clip locally! Click 'Extract Current HD Still Frame' or 'Export Trimmed WebM Clip'.";
       };
       rec.start();
       let frame = 0;
@@ -134,7 +134,7 @@
         frame++;
         ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 854, 480);
         ctx.fillStyle = "#38bdf8"; ctx.font = "bold 32px sans-serif";
-        ctx.fillText("EVERGREEN MICRO-TOOLS — LOCAL VIDEO ENGINE", 55, 140);
+        ctx.fillText("EVERGREEN MICRO-TOOLS â€” LOCAL VIDEO ENGINE", 55, 140);
         ctx.fillStyle = "#22c55e"; ctx.font = "bold 24px monospace";
         ctx.fillText(`Frame #${frame} / 60  |  100% Local Processing (Zero Watermarks)`, 55, 220);
         ctx.fillStyle = "#38bdf8";
@@ -156,7 +156,7 @@
         a.href = URL.createObjectURL(b);
         a.download = `video_frame_${vidPlayer.currentTime.toFixed(1)}s.png`;
         a.click();
-        statusEl.textContent = `✓ Saved crisp PNG still frame (${workCanvas.width}x${workCanvas.height}) at ${vidPlayer.currentTime.toFixed(2)}s!`;
+        statusEl.textContent = `âœ“ Saved crisp PNG still frame (${workCanvas.width}x${workCanvas.height}) at ${vidPlayer.currentTime.toFixed(2)}s!`;
       }, "image/png");
     });
 
@@ -182,8 +182,8 @@
         a.download = "trimmed_joined_video.webm";
         a.click();
         btnTrim.disabled = false;
-        statusEl.textContent = `✓ Exported trimmed_joined_video.webm (${(outBlob.size / 1024).toFixed(1)} KB, ${durSec}s) locally with zero watermarks!` +
-          (capped ? `\n(Free trial capped at ${FREE_DUR_CAP}s — get the Offline Edition for unlimited length.)` : "");
+        statusEl.textContent = `âœ“ Exported trimmed_joined_video.webm (${(outBlob.size / 1024).toFixed(1)} KB, ${durSec}s) locally with zero watermarks!` +
+          (capped ? `\n(Free trial capped at ${FREE_DUR_CAP}s â€” get the Offline Edition for unlimited length.)` : "");
       };
 
       vidPlayer.currentTime = startSec;
@@ -202,7 +202,7 @@
   </script>
 
 <script data-goatcounter="https://evergreen-micro-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<p style="text-align:center;color:#94a3b8;font-size:0.8rem;margin:1.75rem auto 0;max-width: 1280px;">100% local in your browser — no files or data ever leave your device. Cookie-free page counts via GoatCounter.</p>
+<p style="text-align:center;color:#94a3b8;font-size:0.8rem;margin:1.75rem auto 0;max-width: 1280px;">100% local in your browser â€” no files or data ever leave your device. Cookie-free page counts via GoatCounter.</p>
   <!-- SOVEREIGN TECH UNIVERSAL LEGAL DISCLAIMER & LIABILITY SHIELD -->
   <footer style="background:#050811; border-top:1px solid #1e293b; padding:24px 16px; text-align:center; color:#64748b; font-size:11px; margin-top:40px; font-family:-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;">
     <div style="max-width:850px; margin:0 auto; line-height:1.6;">
@@ -210,6 +210,6 @@
       <p style="color:#64748b;">&copy; 2026 Sovereign Tech. All rights reserved. &bull; <a href="/terms.html" style="color:#38bdf8; text-decoration:underline;">Terms of Service &amp; EULA</a> &bull; <a href="/terms.html#disclaimer" style="color:#38bdf8; text-decoration:underline;">Limitation of Liability</a> &bull; <a href="mailto:sovereigntech.hq@proton.me" style="color:#38bdf8; text-decoration:underline;">Legal Contact</a></p>
     </div>
   </footer>
-<script src="/sovereign-badge.js"></script>
+<!-- sovereign-badge.js -->
 </body>
 </html>
