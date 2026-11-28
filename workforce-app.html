@@ -8,6 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./workforce-manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./cleaner/icon-192.png">
+  <link rel="apple-touch-icon" href="./cleaner/icon-192.png">
   <title>AI Endurance — Galaxy S10 Private Node</title>
   <style>
     :root {
@@ -31,8 +34,8 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-      padding: 16px 14px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 14px 14px 40px;
       line-height: 1.4;
       max-width: 480px;
       margin: 0 auto;
@@ -56,6 +59,19 @@
       width: 100%; background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; border: none;
       padding: 16px; border-radius: 16px; font-weight: 800; font-size: 16px; cursor: pointer; min-height: 52px;
       box-shadow: 0 4px 18px rgba(2, 132, 199, 0.4);
+    }
+
+    /* Prominent 1-Tap App Install Banner */
+    .install-banner {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.2), rgba(16, 185, 129, 0.2));
+      border: 1.5px solid var(--cyan); border-radius: 16px; padding: 14px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.2);
+    }
+    .btn-install-app {
+      background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; border: none;
+      padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(16,185,129,0.3);
     }
 
     /* S10 Dynamic AMOLED Header */
@@ -112,7 +128,7 @@
     /* Live Activity Terminal */
     .terminal-box {
       background: #000; border: 1px solid #1e293b; border-radius: 14px; padding: 12px; font-family: Consolas, monospace;
-      font-size: 11.5px; color: #4ade80; height: 150px; overflow-y: auto; line-height: 1.5; margin-bottom: 16px;
+      font-size: 11.5px; color: #4ade80; height: 140px; overflow-y: auto; line-height: 1.5; margin-bottom: 16px;
     }
     
     /* Offline Package Card */
@@ -140,6 +156,17 @@
       <div id="pinError" style="display:none; color:#ef4444; font-size:13px; font-weight:700; margin-top:12px;">Incorrect PIN. Try again.</div>
       <div style="font-size:11.5px; color:#64748b; margin-top:16px;">Founder PIN: <strong>1967</strong> (or 12967)</div>
     </div>
+  </div>
+
+  <!-- S10 Native 1-Tap App Install Prompt Banner -->
+  <div class="install-banner" id="pwaInstallBanner">
+    <div>
+      <div style="font-size:13px; font-weight:800; color:#fff;">📲 Install AI Endurance App</div>
+      <div style="font-size:11px; color:#94a3b8;">Run standalone without browser bars</div>
+    </div>
+    <button class="btn-install-app" id="btnInstallPwa" onclick="triggerPwaInstall()">
+      <span>⬇️</span> Install App
+    </button>
   </div>
 
   <!-- App Header -->
@@ -213,6 +240,45 @@
   </div>
 
   <script>
+    // Register Service Worker for PWA App capability
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./workforce-sw.js')
+        .then(() => console.log('Workforce SW Registered'))
+        .catch(err => console.log('SW error:', err));
+    }
+
+    // Capture Native Android Install Prompt
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const banner = document.getElementById('pwaInstallBanner');
+      if (banner) banner.style.display = 'flex';
+    });
+
+    function triggerPwaInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('User installed AI Endurance app');
+            const banner = document.getElementById('pwaInstallBanner');
+            if (banner) banner.style.display = 'none';
+          }
+          deferredPrompt = null;
+        });
+      } else {
+        alert("To install as an app on your Galaxy S10:\n\n1. Tap the 3 dots (⋮) in Chrome or Samsung Internet.\n2. Tap 'Install app' or 'Add to Home screen'.\n\nAI Endurance will install directly onto your home screen!");
+      }
+    }
+
+    // Check if already running as standalone app
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      const banner = document.getElementById('pwaInstallBanner');
+      if (banner) banner.style.display = 'none';
+    }
+
+    // PIN Verification
     function verifyPin() {
       const pin = document.getElementById('pinInput').value.trim();
       if (pin === '1967' || pin === '12967' || pin === '2026') {
