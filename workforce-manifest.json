@@ -1,0 +1,25 @@
+{
+  "name": "AI Endurance Workforce",
+  "short_name": "Endurance",
+  "description": "Private Autonomous Workforce Command Center for Galaxy S10",
+  "start_url": "./workforce-app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "./cleaner/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./cleaner/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
