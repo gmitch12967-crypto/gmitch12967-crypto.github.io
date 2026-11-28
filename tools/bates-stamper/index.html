@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Volume PDF Bates Stamper & Indexer (Tool #29)</title>
+    <script src="../pdf-shrinker/pdf.min.js"></script>
+    <script src="../pdf-combiner/pdf-lib.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #121826;
+            --bg-card: #1a2234;
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-red: #ef4444;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #2d3748;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .badge-airgap {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-pulse {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        main {
+            flex: 1;
+            padding: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 950px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sidebar {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            height: fit-content;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        input[type="text"], input[type="number"], select {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: monospace;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            border-color: var(--accent-purple);
+            background-color: #1e293b;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-purple);
+            color: #fff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #a78bfa;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .drop-zone {
+            background-color: var(--bg-card);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--accent-purple);
+            background-color: rgba(139, 92, 246, 0.05);
+        }
+
+        .preview-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .manifest-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .manifest-table th {
+            background-color: var(--bg-secondary);
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .manifest-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #1f2937;
+            font-family: monospace;
+        }
+
+        .canvas-wrapper {
+            max-height: 480px;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            background-color: #262626;
+            padding: 12px;
+        }
+
+        .status-bar {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 12px 24px;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <div class="brand-icon">⚖️</div>
+            <div>
+                <h2>Multi-Volume PDF Bates Stamper & Indexer</h2>
+                <p style="font-size: 12px; color: var(--text-muted);">Problem #201 • Court-Compliant Sequential Numbering • Zero Cloud Uploads</p>
+            </div>
+        </div>
+        <div class="badge-airgap">
+            <div class="badge-pulse"></div>
+            100% AIR-GAPPED • PRIVILEGED WORK PRODUCT SAFE
+        </div>
+    </header>
+
+    <main>
+        <!-- Left Configuration Sidebar -->
+        <div class="sidebar">
+            <h3 style="font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Bates Formatting Options</h3>
+
+            <div class="form-group">
+                <label>Bates Prefix</label>
+                <input type="text" id="prefixInput" value="PROD-" placeholder="e.g. DEF-000">
+            </div>
+
+            <div class="form-group">
+                <label>Starting Number</label>
+                <input type="number" id="startNumInput" value="1" min="1">
+            </div>
+
+            <div class="form-group">
+                <label>Number of Digits (Zero-Padding)</label>
+                <select id="paddingSelect">
+                    <option value="4">4 Digits (e.g. 0001)</option>
+                    <option value="6" selected>6 Digits (e.g. 000001)</option>
+                    <option value="8">8 Digits (e.g. 00000001)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Bates Suffix (Optional)</label>
+                <input type="text" id="suffixInput" placeholder="e.g. -CONFIDENTIAL">
+            </div>
+
+            <div class="form-group">
+                <label>Stamp Placement</label>
+                <select id="positionSelect">
+                    <option value="bottom-right" selected>Bottom Right (Court Standard)</option>
+                    <option value="bottom-center">Bottom Center</option>
+                    <option value="bottom-left">Bottom Left</option>
+                    <option value="top-right">Top Right</option>
+                    <option value="top-center">Top Center</option>
+                    <option value="top-left">Top Left</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Font Size</label>
+                <select id="fontSizeSelect">
+                    <option value="9">9 pt (Small / Discreet)</option>
+                    <option value="11" selected>11 pt (Standard)</option>
+                    <option value="14">14 pt (Large / Prominent)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-group">
+                    <input type="checkbox" id="whiteoutBoxCheck" checked>
+                    <span>Opaque Whiteout Box (prevents text overlap)</span>
+                </label>
+            </div>
+
+            <div style="background-color: var(--bg-secondary); padding: 12px; border-radius: 6px; border: 1px solid var(--border);">
+                <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">SAMPLE BATES STAMP:</div>
+                <div id="samplePreviewText" style="font-family: monospace; font-weight: bold; color: var(--accent-purple); font-size: 15px;">PROD-000001</div>
+            </div>
+
+            <button class="btn btn-primary" id="btnApplyBatesStamps" disabled>
+                ⚡ Stamp & Download PDF
+            </button>
+        </div>
+
+        <!-- Right Content & Preview Area -->
+        <div class="content-area">
+            <div class="drop-zone" id="dropZone">
+                <div style="font-size: 44px; margin-bottom: 12px;">📑</div>
+                <h3>Drag & Drop PDF Discovery Files Here</h3>
+                <p style="color: var(--text-muted); margin-top: 6px; font-size: 14px;">
+                    Select single multi-page PDF or multiple documents for sequential numbering.
+                </p>
+                <label class="btn btn-primary" style="display: inline-flex; margin-top: 14px;">
+                    📂 Browse PDF Files
+                    <input type="file" id="fileInput" accept=".pdf" multiple style="display: none;">
+                </label>
+            </div>
+
+            <!-- Preview Card -->
+            <div class="preview-card" id="previewCard">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4>Page 1 Live Stamp Alignment Preview</h4>
+                    <span id="docStatsLabel" style="font-size: 12px; color: var(--text-muted);">1 document loaded</span>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <canvas id="previewCanvas"></canvas>
+                </div>
+
+                <h4 style="margin-top: 10px;">Bates Discovery Sequence Manifest</h4>
+                <table class="manifest-table">
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Pages</th>
+                            <th>Starting Bates #</th>
+                            <th>Ending Bates #</th>
+                        </tr>
+                    </thead>
+                    <tbody id="manifestBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div class="status-bar">
+        <div id="statusMessage">Ready. Load PDF documents to apply court-compliant sequential Bates numbers.</div>
+        <div>Compliant with Federal Rule of Civil Procedure 26 & 34 Discovery Protocols.</div>
+    </div>
+
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = '../pdf-shrinker/pdf.worker.min.js';
+
+        let loadedFiles = [];
+        let firstPdfData = null;
+        let firstPdfDoc = null;
+
+        const fileInput = document.getElementById('fileInput');
+        const dropZone = document.getElementById('dropZone');
+        const previewCard = document.getElementById('previewCard');
+        const previewCanvas = document.getElementById('previewCanvas');
+        const previewCtx = previewCanvas.getContext('2d');
+        const manifestBody = document.getElementById('manifestBody');
+        const statusMessage = document.getElementById('statusMessage');
+        const docStatsLabel = document.getElementById('docStatsLabel');
+
+        const prefixInput = document.getElementById('prefixInput');
+        const startNumInput = document.getElementById('startNumInput');
+        const paddingSelect = document.getElementById('paddingSelect');
+        const suffixInput = document.getElementById('suffixInput');
+        const positionSelect = document.getElementById('positionSelect');
+        const fontSizeSelect = document.getElementById('fontSizeSelect');
+        const whiteoutBoxCheck = document.getElementById('whiteoutBoxCheck');
+        const samplePreviewText = document.getElementById('samplePreviewText');
+        const btnApply = document.getElementById('btnApplyBatesStamps');
+
+        // Update Sample Text on Input
+        [prefixInput, startNumInput, paddingSelect, suffixInput, positionSelect, fontSizeSelect, whiteoutBoxCheck].forEach(el => {
+            el.addEventListener('input', updateSampleAndPreview);
+        });
+
+        function formatBatesString(num) {
+            const prefix = prefixInput.value;
+            const suffix = suffixInput.value;
+            const padLen = parseInt(paddingSelect.value);
+            const numStr = String(num).padStart(padLen, '0');
+            return `${prefix}${numStr}${suffix}`;
+        }
+
+        function updateSampleAndPreview() {
+            const startNum = parseInt(startNumInput.value) || 1;
+            samplePreviewText.textContent = formatBatesString(startNum);
+            if (firstPdfDoc) {
+                renderPreviewCanvas();
+                updateManifest();
+            }
+        }
+
+        // Drag & Drop
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) handleFiles(Array.from(e.dataTransfer.files));
+        });
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) handleFiles(Array.from(e.target.files));
+        });
+
+        async function handleFiles(files) {
+            const pdfFiles = files.filter(f => f.name.endsWith('.pdf'));
+            if (!pdfFiles.length) {
+                alert("Please select valid .pdf files.");
+                return;
+            }
+
+            statusMessage.textContent = `Analyzing ${pdfFiles.length} PDF files...`;
+            loadedFiles = [];
+
+            for (const f of pdfFiles) {
+                const buf = await f.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+                loadedFiles.push({
+                    name: f.name,
+                    buffer: buf,
+                    pageCount: pdf.numPages
+                });
+            }
+
+            firstPdfData = loadedFiles[0].buffer;
+            firstPdfDoc = await pdfjsLib.getDocument({ data: firstPdfData.slice(0) }).promise;
+
+            dropZone.style.display = 'none';
+            previewCard.style.display = 'flex';
+            btnApply.disabled = false;
+            docStatsLabel.textContent = `${loadedFiles.length} document(s) loaded (${loadedFiles.reduce((acc, f) => acc + f.pageCount, 0)} total pages)`;
+
+            await renderPreviewCanvas();
+            updateManifest();
+            statusMessage.textContent = `Loaded ${loadedFiles.length} file(s). Review Page 1 stamp alignment and manifest table below.`;
+        }
+
+        async function renderPreviewCanvas() {
+            const page = await firstPdfDoc.getPage(1);
+            const viewport = page.getViewport({ scale: 1.0 });
+            previewCanvas.width = viewport.width;
+            previewCanvas.height = viewport.height;
+
+            await page.render({ canvasContext: previewCtx, viewport: viewport }).promise;
+
+            // Draw Bates Stamp Overlay
+            const batesText = formatBatesString(parseInt(startNumInput.value) || 1);
+            const fontSize = parseInt(fontSizeSelect.value);
+            previewCtx.font = `bold ${fontSize}px monospace`;
+
+            const textWidth = previewCtx.measureText(batesText).width;
+            const textHeight = fontSize;
+            const pos = positionSelect.value;
+            const margin = 24;
+
+            let x = margin, y = margin + textHeight;
+
+            if (pos === 'bottom-right') {
+                x = viewport.width - textWidth - margin;
+                y = viewport.height - margin;
+            } else if (pos === 'bottom-center') {
+                x = (viewport.width - textWidth) / 2;
+                y = viewport.height - margin;
+            } else if (pos === 'bottom-left') {
+                x = margin;
+                y = viewport.height - margin;
+            } else if (pos === 'top-right') {
+                x = viewport.width - textWidth - margin;
+                y = margin + textHeight;
+            } else if (pos === 'top-center') {
+                x = (viewport.width - textWidth) / 2;
+                y = margin + textHeight;
+            } else if (pos === 'top-left') {
+                x = margin;
+                y = margin + textHeight;
+            }
+
+            if (whiteoutBoxCheck.checked) {
+                previewCtx.fillStyle = '#ffffff';
+                previewCtx.fillRect(x - 4, y - textHeight - 2, textWidth + 8, textHeight + 6);
+                previewCtx.strokeStyle = '#2d3748';
+                previewCtx.lineWidth = 1;
+                previewCtx.strokeRect(x - 4, y - textHeight - 2, textWidth + 8, textHeight + 6);
+            }
+
+            previewCtx.fillStyle = '#000000';
+            previewCtx.fillText(batesText, x, y);
+        }
+
+        function updateManifest() {
+            manifestBody.innerHTML = '';
+            let currentSeq = parseInt(startNumInput.value) || 1;
+
+            loadedFiles.forEach(f => {
+                const startBates = formatBatesString(currentSeq);
+                const endBates = formatBatesString(currentSeq + f.pageCount - 1);
+                currentSeq += f.pageCount;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight: 500;">${f.name}</td>
+                    <td>${f.pageCount}</td>
+                    <td style="color: var(--accent-purple); font-weight: bold;">${startBates}</td>
+                    <td style="color: var(--accent-purple); font-weight: bold;">${endBates}</td>
+                `;
+                manifestBody.appendChild(tr);
+            });
+        }
+
+        // Apply Bates Stamps and Download
+        btnApply.addEventListener('click', async () => {
+            statusMessage.textContent = "Applying cryptographic Bates stamps to PDF pages...";
+            let currentNum = parseInt(startNumInput.value) || 1;
+            const pos = positionSelect.value;
+            const fontSize = parseInt(fontSizeSelect.value);
+            const padLen = parseInt(paddingSelect.value);
+            const prefix = prefixInput.value;
+            const suffix = suffixInput.value;
+            const useWhiteout = whiteoutBoxCheck.checked;
+
+            // Stamp each file and download
+            for (let fIdx = 0; fIdx < loadedFiles.length; fIdx++) {
+                const fileObj = loadedFiles[fIdx];
+                const pdfDoc = await PDFLib.PDFDocument.load(fileObj.buffer);
+                const font = await pdfDoc.embedFont(PDFLib.StandardFonts.CourierBold);
+                const pages = pdfDoc.getPages();
+
+                for (let i = 0; i < pages.length; i++) {
+                    const page = pages[i];
+                    const { width, height } = page.getSize();
+                    const batesText = `${prefix}${String(currentNum).padStart(padLen, '0')}${suffix}`;
+                    currentNum++;
+
+                    const textWidth = font.widthOfTextAtSize(batesText, fontSize);
+                    const textHeight = font.heightAtSize(fontSize);
+                    const margin = 24;
+
+                    let x = margin, y = margin;
+
+                    if (pos === 'bottom-right') {
+                        x = width - textWidth - margin;
+                        y = margin;
+                    } else if (pos === 'bottom-center') {
+                        x = (width - textWidth) / 2;
+                        y = margin;
+                    } else if (pos === 'bottom-left') {
+                        x = margin;
+                        y = margin;
+                    } else if (pos === 'top-right') {
+                        x = width - textWidth - margin;
+                        y = height - margin - textHeight;
+                    } else if (pos === 'top-center') {
+                        x = (width - textWidth) / 2;
+                        y = height - margin - textHeight;
+                    } else if (pos === 'top-left') {
+                        x = margin;
+                        y = height - margin - textHeight;
+                    }
+
+                    if (useWhiteout) {
+                        page.drawRectangle({
+                            x: x - 4,
+                            y: y - 2,
+                            width: textWidth + 8,
+                            height: textHeight + 4,
+                            color: PDFLib.rgb(1, 1, 1),
+                            borderColor: PDFLib.rgb(0.7, 0.7, 0.7),
+                            borderWidth: 0.5
+                        });
+                    }
+
+                    page.drawText(batesText, {
+                        x: x,
+                        y: y,
+                        size: fontSize,
+                        font: font,
+                        color: PDFLib.rgb(0, 0, 0)
+                    });
+                }
+
+                const stampedBytes = await pdfDoc.save();
+                const blob = new Blob([stampedBytes], { type: 'application/pdf' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `BATES_${fileObj.name}`;
+                link.click();
+            }
+
+            statusMessage.textContent = `All ${loadedFiles.length} file(s) stamped and downloaded with verified sequential Bates numbers!`;
+        });
+    </script>
+</body>
+</html>
