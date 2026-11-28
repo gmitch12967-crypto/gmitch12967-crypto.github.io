@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Family Rent Roll CSV Normalizer & Delinquency Flagger (Tool #30)</title>
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #121826;
+            --bg-card: #1a2234;
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #2d3748;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            background: linear-gradient(135deg, #10b981, #047857);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .badge-airgap {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-pulse {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        main {
+            flex: 1;
+            padding: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .kpi-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-value {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: monospace;
+        }
+
+        .controls-panel {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .controls-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            border-color: var(--accent-blue);
+            background-color: #1e293b;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: #064e3b;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #34d399;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .search-box {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            min-width: 250px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .tab-btn.active {
+            background-color: var(--bg-secondary);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .drop-zone {
+            background-color: var(--bg-card);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--accent-green);
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+
+        .table-responsive {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            max-height: 520px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--bg-secondary);
+            color: var(--text-muted);
+            padding: 10px 14px;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            border-bottom: 1px solid var(--border);
+            z-index: 2;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .tag {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .tag-current { background-color: rgba(16, 185, 129, 0.2); color: var(--accent-green); }
+        .tag-warning { background-color: rgba(245, 158, 11, 0.2); color: var(--accent-amber); }
+        .tag-urgent { background-color: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+        .tag-vacant { background-color: rgba(156, 163, 175, 0.2); color: var(--text-muted); }
+
+        .status-bar {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 12px 24px;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <div class="brand-icon">🏢</div>
+            <div>
+                <h2>Multi-Family Rent Roll CSV Normalizer & Delinquency Flagger</h2>
+                <p style="font-size: 12px; color: var(--text-muted);">Problem #301 • Instant Arrears Aging • AppFolio / Yardi / RealPage Compatible</p>
+            </div>
+        </div>
+        <div class="badge-airgap">
+            <div class="badge-pulse"></div>
+            100% AIR-GAPPED • TENANT PRIVACY PRESERVED
+        </div>
+    </header>
+
+    <main>
+        <!-- KPI Metrics Grid -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <span class="kpi-label">Total Units</span>
+                <span class="kpi-value" id="kpiUnits">0</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Physical Occupancy</span>
+                <span class="kpi-value" id="kpiOccupancy" style="color: var(--accent-green);">0%</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Total Monthly Rent Roll</span>
+                <span class="kpi-value" id="kpiGrossRent">$0.00</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Outstanding Delinquency</span>
+                <span class="kpi-value" id="kpiArrears" style="color: var(--accent-red);">$0.00</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">90+ Day Eviction Risk</span>
+                <span class="kpi-value" id="kpiSevereArrears" style="color: var(--accent-amber);">$0.00</span>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-panel">
+            <div class="controls-group">
+                <label class="btn btn-primary">
+                    📂 Load Rent Roll CSV
+                    <input type="file" id="fileInput" accept=".csv,.tsv,.txt" style="display: none;">
+                </label>
+                <button class="btn" id="btnLoadSample">
+                    🧪 Load 25-Unit Sample Data
+                </button>
+                <input type="text" id="searchInput" class="search-box" placeholder="Search tenant, unit, or status..." disabled>
+            </div>
+
+            <div class="controls-group">
+                <button class="btn" id="btnExportCSV" disabled>
+                    📥 Download Clean CSV
+                </button>
+                <button class="btn" id="btnCopyNotices" disabled>
+                    📋 Copy Delinquent Notices
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-filter="all">All Units (<span id="countAll">0</span>)</button>
+            <button class="tab-btn" data-filter="delinquent">Delinquent Only (<span id="countDelinquent">0</span>)</button>
+            <button class="tab-btn" data-filter="vacant">Vacant Units (<span id="countVacant">0</span>)</button>
+            <button class="tab-btn" data-filter="expiring">Expiring in 60 Days (<span id="countExpiring">0</span>)</button>
+        </div>
+
+        <!-- Drop Zone (shown when empty) -->
+        <div class="drop-zone" id="dropZone">
+            <div style="font-size: 44px; margin-bottom: 12px;">📑</div>
+            <h3>Drag & Drop Rent Roll Export (CSV or TSV)</h3>
+            <p style="color: var(--text-muted); margin-top: 8px; font-size: 14px;">
+                Works with exports from AppFolio, Yardi Voyager, RealPage, Buildium, and manual Excel sheets.
+            </p>
+        </div>
+
+        <!-- Table Display -->
+        <div class="table-responsive" id="tableContainer" style="display: none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Unit</th>
+                        <th>Tenant Name</th>
+                        <th>Unit Type</th>
+                        <th>Rent ($)</th>
+                        <th>Balance Due ($)</th>
+                        <th>Delinquency Status</th>
+                        <th>Lease Start</th>
+                        <th>Lease End</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div class="status-bar">
+        <div id="statusMessage">Ready. Load a property rent roll CSV or click "Load 25-Unit Sample Data".</div>
+        <div>No tenant PII, SSNs, or payment records ever touch external servers.</div>
+    </div>
+
+    <script>
+        let rentRollData = [];
+        let currentFilter = 'all';
+
+        const fileInput = document.getElementById('fileInput');
+        const dropZone = document.getElementById('dropZone');
+        const tableContainer = document.getElementById('tableContainer');
+        const tableBody = document.getElementById('tableBody');
+        const btnLoadSample = document.getElementById('btnLoadSample');
+        const searchInput = document.getElementById('searchInput');
+        const btnExportCSV = document.getElementById('btnExportCSV');
+        const btnCopyNotices = document.getElementById('btnCopyNotices');
+        const statusMessage = document.getElementById('statusMessage');
+
+        // Drop zone
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) parseFile(e.dataTransfer.files[0]);
+        });
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) parseFile(e.target.files[0]);
+        });
+
+        function parseFile(file) {
+            statusMessage.textContent = `Reading ${file.name}...`;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                parseCSV(e.target.result);
+            };
+            reader.readAsText(file);
+        }
+
+        // Sample Data Generator
+        btnLoadSample.addEventListener('click', () => {
+            const sampleCSV = `Unit,Tenant Name,Type,Rent,Balance,Lease Start,Lease End
+101,John Doe,1BR/1BA,$1450,$0.00,2025-01-01,2026-01-01
+102,Marcus Vance,2BR/2BA,$1850,$3700.00,2024-06-01,2025-05-31
+103,VACANT,1BR/1BA,$1400,$0.00,,,
+104,Sarah Jenkins,Studio,$1100,$1100.00,2025-02-15,2026-02-14
+105,Robert Chen,2BR/1.5BA,$1750,$0.00,2024-11-01,2025-10-31
+106,Elena Rostova,1BR/1BA,$1450,$2900.00,2024-08-01,2025-07-31
+107,VACANT,2BR/2BA,$1900,$0.00,,,
+108,David Morales,Studio,$1150,$250.00,2025-03-01,2026-02-28
+109,James Wilson,3BR/2BA,$2400,$7200.00,2024-01-01,2024-12-31
+110,Amanda White,1BR/1BA,$1500,$0.00,2024-09-01,2025-08-31
+201,Kevin Patel,2BR/2BA,$1850,$0.00,2025-01-15,2026-01-14
+202,Lisa Simpson,1BR/1BA,$1400,$450.00,2024-05-01,2025-04-30
+203,Brian O'Connor,Studio,$1200,$0.00,2025-02-01,2026-01-31
+204,VACANT,2BR/1BA,$1650,$0.00,,,
+205,Jessica Taylor,1BR/1BA,$1450,$0.00,2024-12-01,2025-11-30`;
+            parseCSV(sampleCSV);
+            statusMessage.textContent = "Loaded 15-unit live sample multifamily rent roll.";
+        });
+
+        function parseCSV(text) {
+            const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+            if (lines.length < 2) return;
+
+            const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/['"]/g, ''));
+            
+            // Auto map column indices
+            const unitIdx = headers.findIndex(h => h.includes('unit') || h.includes('apt'));
+            const tenantIdx = headers.findIndex(h => h.includes('tenant') || h.includes('name') || h.includes('resident'));
+            const typeIdx = headers.findIndex(h => h.includes('type') || h.includes('bed') || h.includes('model'));
+            const rentIdx = headers.findIndex(h => h.includes('rent') || h.includes('charge') || h.includes('rate'));
+            const balanceIdx = headers.findIndex(h => h.includes('balance') || h.includes('due') || h.includes('arrear') || h.includes('owed'));
+            const startIdx = headers.findIndex(h => h.includes('start') || h.includes('begin'));
+            const endIdx = headers.findIndex(h => h.includes('end') || h.includes('expir'));
+
+            rentRollData = [];
+
+            for (let i = 1; i < lines.length; i++) {
+                const parts = splitCSVLine(lines[i]);
+                if (parts.length < 2) continue;
+
+                const unit = unitIdx !== -1 ? parts[unitIdx] : `Unit ${i}`;
+                const tenant = tenantIdx !== -1 ? parts[tenantIdx] : 'Unknown';
+                const type = typeIdx !== -1 ? parts[typeIdx] : 'Standard';
+                const rent = cleanCurrency(rentIdx !== -1 ? parts[rentIdx] : '0');
+                const balance = cleanCurrency(balanceIdx !== -1 ? parts[balanceIdx] : '0');
+                const leaseStart = startIdx !== -1 ? parts[startIdx] : '';
+                const leaseEnd = endIdx !== -1 ? parts[endIdx] : '';
+
+                const isVacant = tenant.toUpperCase().includes('VACANT') || tenant.trim() === '';
+                let status = 'Current';
+                if (isVacant) {
+                    status = 'Vacant';
+                } else if (balance > rent * 2) {
+                    status = '90+ Days (Eviction Risk)';
+                } else if (balance > rent) {
+                    status = '60 Days (Urgent)';
+                } else if (balance > 0) {
+                    status = '30 Days (Warning)';
+                }
+
+                rentRollData.push({
+                    unit,
+                    tenant: isVacant ? 'VACANT' : tenant,
+                    type,
+                    rent,
+                    balance,
+                    status,
+                    leaseStart,
+                    leaseEnd,
+                    isVacant
+                });
+            }
+
+            dropZone.style.display = 'none';
+            tableContainer.style.display = 'block';
+            searchInput.disabled = false;
+            btnExportCSV.disabled = false;
+            btnCopyNotices.disabled = false;
+
+            updateKPIs();
+            renderTable();
+        }
+
+        function cleanCurrency(val) {
+            if (!val) return 0;
+            const clean = String(val).replace(/[\$,]/g, '').trim();
+            const num = parseFloat(clean);
+            return isNaN(num) ? 0 : num;
+        }
+
+        function splitCSVLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const char = line[i];
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            result.push(current.trim());
+            return result;
+        }
+
+        function updateKPIs() {
+            const totalUnits = rentRollData.length;
+            const occupied = rentRollData.filter(r => !r.isVacant).length;
+            const occPct = totalUnits > 0 ? Math.round((occupied / totalUnits) * 100) : 0;
+            const grossRent = rentRollData.reduce((acc, r) => acc + (r.isVacant ? 0 : r.rent), 0);
+            const totalArrears = rentRollData.reduce((acc, r) => acc + r.balance, 0);
+            const severeArrears = rentRollData.filter(r => r.status.includes('90+')).reduce((acc, r) => acc + r.balance, 0);
+
+            document.getElementById('kpiUnits').textContent = totalUnits;
+            document.getElementById('kpiOccupancy').textContent = `${occPct}% (${occupied}/${totalUnits})`;
+            document.getElementById('kpiGrossRent').textContent = `$${grossRent.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+            document.getElementById('kpiArrears').textContent = `$${totalArrears.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+            document.getElementById('kpiSevereArrears').textContent = `$${severeArrears.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+
+            // Tab counters
+            document.getElementById('countAll').textContent = totalUnits;
+            document.getElementById('countDelinquent').textContent = rentRollData.filter(r => r.balance > 0).length;
+            document.getElementById('countVacant').textContent = rentRollData.filter(r => r.isVacant).length;
+            document.getElementById('countExpiring').textContent = rentRollData.filter(r => isExpiringSoon(r.leaseEnd)).length;
+        }
+
+        function isExpiringSoon(dateStr) {
+            if (!dateStr) return false;
+            const end = new Date(dateStr);
+            if (isNaN(end.getTime())) return false;
+            const today = new Date();
+            const diffDays = (end - today) / (1000 * 60 * 60 * 24);
+            return diffDays >= 0 && diffDays <= 60;
+        }
+
+        function renderTable() {
+            tableBody.innerHTML = '';
+            const query = searchInput.value.toLowerCase();
+
+            const filtered = rentRollData.filter(r => {
+                const matchesQuery = r.tenant.toLowerCase().includes(query) || r.unit.toLowerCase().includes(query) || r.status.toLowerCase().includes(query);
+                if (!matchesQuery) return false;
+
+                if (currentFilter === 'delinquent') return r.balance > 0;
+                if (currentFilter === 'vacant') return r.isVacant;
+                if (currentFilter === 'expiring') return isExpiringSoon(r.leaseEnd);
+                return true;
+            });
+
+            filtered.forEach(r => {
+                const tr = document.createElement('tr');
+                let tagClass = 'tag-current';
+                if (r.status === 'Vacant') tagClass = 'tag-vacant';
+                else if (r.status.includes('30 Days')) tagClass = 'tag-warning';
+                else if (r.status.includes('60 Days') || r.status.includes('90+')) tagClass = 'tag-urgent';
+
+                tr.innerHTML = `
+                    <td style="font-weight: bold; font-family: monospace;">${r.unit}</td>
+                    <td style="${r.isVacant ? 'color: var(--text-muted); font-style: italic;' : 'font-weight: 500;'}">${r.tenant}</td>
+                    <td style="color: var(--text-muted);">${r.type}</td>
+                    <td style="font-family: monospace;">$${r.rent.toFixed(2)}</td>
+                    <td style="font-family: monospace; font-weight: bold; color: ${r.balance > 0 ? 'var(--accent-red)' : 'var(--text-muted)'};">
+                        $${r.balance.toFixed(2)}
+                    </td>
+                    <td><span class="tag ${tagClass}">${r.status}</span></td>
+                    <td style="color: var(--text-muted); font-size: 12px;">${r.leaseStart || '-'}</td>
+                    <td style="color: ${isExpiringSoon(r.leaseEnd) ? 'var(--accent-amber)' : 'var(--text-muted)'}; font-size: 12px; font-weight: ${isExpiringSoon(r.leaseEnd) ? 'bold' : 'normal'};">
+                        ${r.leaseEnd || '-'} ${isExpiringSoon(r.leaseEnd) ? '⚠️' : ''}
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderTable();
+            });
+        });
+
+        searchInput.addEventListener('input', renderTable);
+
+        // Export Clean CSV
+        btnExportCSV.addEventListener('click', () => {
+            const headers = ['Unit', 'Tenant Name', 'Unit Type', 'Market Rent', 'Balance Due', 'Status', 'Lease Start', 'Lease End'];
+            const rows = [headers.join(',')];
+
+            rentRollData.forEach(r => {
+                rows.push([
+                    `"${r.unit}"`,
+                    `"${r.tenant}"`,
+                    `"${r.type}"`,
+                    r.rent.toFixed(2),
+                    r.balance.toFixed(2),
+                    `"${r.status}"`,
+                    `"${r.leaseStart}"`,
+                    `"${r.leaseEnd}"`
+                ].join(','));
+            });
+
+            const blob = new Blob([rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `NORMALIZED_RENT_ROLL_${new Date().toISOString().slice(0,10)}.csv`;
+            link.click();
+            statusMessage.textContent = "Normalized Rent Roll CSV exported successfully!";
+        });
+
+        // Copy Notice Summary
+        btnCopyNotices.addEventListener('click', () => {
+            const delinquents = rentRollData.filter(r => r.balance > 0);
+            if (delinquents.length === 0) {
+                alert("No delinquent accounts detected in current rent roll.");
+                return;
+            }
+
+            const lines = delinquents.map(r => 
+                `Unit ${r.unit} | ${r.tenant} | Past Due: $${r.balance.toFixed(2)} | Status: ${r.status}`
+            );
+            const noticeText = `DELINQUENT ARREARS REPORT - ${new Date().toLocaleDateString()}\n--------------------------------------------------\n` + lines.join('\n');
+
+            navigator.clipboard.writeText(noticeText).then(() => {
+                statusMessage.textContent = `Copied ${delinquents.length} delinquent account notices to clipboard!`;
+            });
+        });
+    </script>
+</body>
+</html>
