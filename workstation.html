@@ -226,10 +226,10 @@
       <h2 style="font-size:18px; font-weight:800; color:#fff; margin-bottom:4px;">Sovereign Workstation</h2>
       <p style="font-size:12px; color:#94a3b8;">Enter Security PIN to access linked enterprise telemetry.</p>
       
-      <input type="password" id="pinCode" class="pin-input" maxlength="4" placeholder="••••" autofocus onkeyup="if(event.key==='Enter') unlockWorkstation()">
+      <input type="password" id="pinCode" class="pin-input" maxlength="5" placeholder="••••" autofocus onkeyup="if(event.key==='Enter') unlockWorkstation()">
       <button class="btn-unlock" onclick="unlockWorkstation()">Unlock Workstation &rarr;</button>
       <div id="pinError" style="display:none; color:#ef4444; font-size:12px; font-weight:700; margin-top:12px;">Incorrect PIN. Try again.</div>
-      <div style="margin-top:16px; font-size:11px; color:#64748b;">Your Founder PIN: <strong>1967</strong> (or 2026) (Auto-remembers device)</div>
+      <div style="margin-top:16px; font-size:11px; color:#64748b;">Founder PIN: <strong>1967</strong> (4-digit) or <strong>12967</strong> (5-digit)</div>
     </div>
   </div>
 
@@ -242,7 +242,7 @@
     }
     function unlockWorkstation() {
       const pin = document.getElementById('pinCode').value;
-      if (pin === '1967' || pin === '2026' || pin === '1296') {
+      if (pin === '1967' || pin === '12967' || pin === '2026') {
         localStorage.setItem('sovereign_auth', 'verified');
         document.getElementById('pinLockModal').style.display = 'none';
       } else {
