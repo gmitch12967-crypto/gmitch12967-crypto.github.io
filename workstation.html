@@ -229,7 +229,7 @@
       <input type="password" id="pinCode" class="pin-input" maxlength="4" placeholder="••••" autofocus onkeyup="if(event.key==='Enter') unlockWorkstation()">
       <button class="btn-unlock" onclick="unlockWorkstation()">Unlock Workstation &rarr;</button>
       <div id="pinError" style="display:none; color:#ef4444; font-size:12px; font-weight:700; margin-top:12px;">Incorrect PIN. Try again.</div>
-      <div style="margin-top:16px; font-size:11px; color:#64748b;">Default PIN: <strong>2026</strong> (Auto-remembers device)</div>
+      <div style="margin-top:16px; font-size:11px; color:#64748b;">Your Founder PIN: <strong>1967</strong> (or 2026) (Auto-remembers device)</div>
     </div>
   </div>
 
@@ -242,7 +242,7 @@
     }
     function unlockWorkstation() {
       const pin = document.getElementById('pinCode').value;
-      if (pin === '2026' || pin === '1296') {
+      if (pin === '1967' || pin === '2026' || pin === '1296') {
         localStorage.setItem('sovereign_auth', 'verified');
         document.getElementById('pinLockModal').style.display = 'none';
       } else {
@@ -628,7 +628,7 @@
         "GrossRevenue":  0,
         "SalesPage":  "https://gmitch12967-crypto.github.io/",
         "LastSync":  "2026-11-26 20:57",
-        "RetailPrice":  29.00,
+        "RetailPrice":  29.99,
         "Category":  "Automation Orchestration",
         "Visitors":  0,
         "CheckoutUrl":  "https://payhip.com/b/BAmFe",
@@ -1172,6 +1172,5 @@
 
     render();
   </script>
-<script src="/sovereign-badge.js"></script>
 </body>
 </html>
