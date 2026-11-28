@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White-Label Client Utilities Portal for Agencies & MSPs — SovereignTech</title>
+  <meta name="description" content="Deploy your own branded client productivity toolbox under your custom agency domain. 29 air-gapped utilities for PDFs, CSVs, image resizing, and data sanitization. $0/mo hosting.">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --card-border: #1f293d;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #ffffff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-brand span { color: var(--primary); }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #ffffff; }
+    .hero {
+      text-align: center;
+      max-width: 900px;
+      margin: 80px auto 60px;
+      padding: 0 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.12);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #60a5fa 0%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.hero-sub {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      padding: 16px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid var(--card-border);
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .roi-strip {
+      background: #0f172a;
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+      padding: 40px 20px;
+      margin: 60px 0;
+    }
+    .roi-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+    .roi-item h3 {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .roi-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .section {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .section-title h2 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .f-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 30px;
+    }
+    .f-card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .f-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .pricing-wrap {
+      max-width: 650px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #1e293b 0%, #111827 100%);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 44px 36px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .price-tag {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 15px 0 5px;
+    }
+    .price-sub {
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      margin-bottom: 25px;
+    }
+    .benefit-list {
+      text-align: left;
+      margin: 30px 0;
+      list-style: none;
+    }
+    .benefit-list li {
+      padding: 10px 0;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .benefit-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: bold;
+    }
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    @media(max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .nav { padding: 15px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav-brand"><span>SovereignTech</span> Agency Solutions</a>
+    <div class="nav-links">
+      <a href="index.html">← Back to Free Tools</a>
+      <a href="https://payhip.com/b/XV7ZI" class="btn-primary" style="padding: 8px 18px; font-size: 0.85rem;">Buy License ($149)</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">TURNKEY AGENCY WHITE-LABEL LICENSE</div>
+    <h1>Stop Doing Free File Wrangling For Clients. <span>Give Them Their Own Branded Portal.</span></h1>
+    <p class="hero-sub">
+      Deploy a private, client-facing productivity toolbox under your custom domain (<code>tools.youragency.com</code>). 
+      29 air-gapped tools for PDF manipulation, CSV formatting, image resizing, and EXIF scrubbing. 
+      Zero monthly server fees. Zero database maintenance.
+    </p>
+    <div class="cta-group">
+      <a href="https://payhip.com/b/XV7ZI" class="btn-primary">
+        Get White-Label Developer License &bull; $149
+      </a>
+      <a href="index.html" class="btn-secondary">Test the Live Tools First</a>
+    </div>
+  </header>
+
+  <div class="roi-strip">
+    <div class="roi-grid">
+      <div class="roi-item">
+        <h3>3–5 Hours</h3>
+        <p>Average billable developer & designer time saved per week on client file requests</p>
+      </div>
+      <div class="roi-item">
+        <h3>$0.00 / mo</h3>
+        <p>Hosting overhead. Runs 100% static on Cloudflare Pages, GitHub Pages, or Netlify</p>
+      </div>
+      <div class="roi-item">
+        <h3>100% In-RAM</h3>
+        <p>Zero client data risk. Every conversion runs client-side in the browser</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Everything Your Agency Needs to Launch in 15 Minutes</h2>
+      <p>Clean vanilla ES6 JavaScript & CSS. No Node/npm build dependencies. No API keys required.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="f-card">
+        <h4>🎨 5-Minute Theme Rebranding</h4>
+        <p>A single <code>theme-config.css</code> file controls your agency brand name, logo URL, support email, and primary accent colors across all 29 tools.</p>
+      </div>
+      <div class="f-card">
+        <h4>🔒 Zero Client Data Breach Liability</h4>
+        <p>Clients can upload confidential contracts, payroll spreadsheets, and sensitive customer lists without fear. 0 bytes ever leave their browser memory.</p>
+      </div>
+      <div class="f-card">
+        <h4>🌐 Unlimited Client Distribution</h4>
+        <p>Your license covers unlimited access for all existing and future clients. No per-user seats, no monthly renewal charges.</p>
+      </div>
+      <div class="f-card">
+        <h4>⚡ Deploy Anywhere Free</h4>
+        <p>Ready to deploy on Cloudflare Pages, GitHub Pages, Vercel, AWS S3, or cPanel under your custom sub-domain with full SSL.</p>
+      </div>
+      <div class="f-card">
+        <h4>📄 Full Source Code Included</h4>
+        <p>Full unminified, clean HTML5/CSS3/ES6 source code with clear inline documentation. Modify, extend, or embed into your existing client portal.</p>
+      </div>
+      <div class="f-card">
+        <h4>💼 Commercial Reseller Certificate</h4>
+        <p>Comes with a formal commercial reseller agreement granting legal authorization to rebrand and host for agency operations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="margin-bottom: 100px;">
+    <div class="pricing-wrap">
+      <div class="badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: #34d399;">ONE-TIME LIFETIME PURCHASE</div>
+      <div class="price-tag">$149</div>
+      <div class="price-sub">Agency White-Label & Developer License</div>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">
+        Pays for itself the first week by saving just 2 hours of billable technician time.
+      </p>
+
+      <ul class="benefit-list">
+        <li>Complete 29-Tool Suite Unbranded Source Code</li>
+        <li>Custom Domain Authorization (e.g. <code>tools.youragency.com</code>)</li>
+        <li>Unlimited Active Agency Clients & Retainers</li>
+        <li>Centralized <code>theme-config.css</code> Branding Kit</li>
+        <li>15-Minute Cloudflare / GitHub Pages Setup Guide</li>
+        <li>Perpetual Commercial Reseller Rights</li>
+        <li>Zero Monthly Fees & Lifetime Free Code Updates</li>
+      </ul>
+
+      <a href="https://payhip.com/b/XV7ZI" class="btn-primary" style="width: 100%; justify-content: center; padding: 18px; font-size: 1.15rem;">
+        Get Instant Download Access ($149) &rarr;
+      </a>
+      <p style="margin-top: 15px; font-size: 0.8rem; color: var(--text-muted);">
+        Delivered instantly as a standalone ZIP archive with documentation and deployment manual.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>SovereignTech HQ &bull; Commercial Agency Solutions &bull; Support: sovereigntech.hq@proton.me</p>
+  </footer>
+</body>
+</html>
