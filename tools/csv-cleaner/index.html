@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#0b1120" />
   <link rel="manifest" href="../../manifest.json" />
   <link rel="apple-touch-icon" href="../../icon-256.png" />
-  <title>Tool #1: CSV Duplicate Remover &amp; Cleaner â€” Offline Browser Tool</title>
+  <title>Tool #1: CSV Duplicate Remover &amp; Cleaner — Offline Browser Tool</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -150,9 +150,9 @@
     <div class="topbar">
       <a class="back" href="../../index.html">â† Back to Evergreen Micro-Tools Library</a>
       <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
-        <span class="privacy-pill">100% Local Processing â€¢ Zero Uploads</span>
-        <a href="https://payhip.com/b/XV7ZI" target="_blank" rel="noopener" style="background:#22c55e;color:#052e16;padding:0.3rem 0.75rem;border-radius:999px;font-size:0.82rem;font-weight:700;text-decoration:none;">Get Lifetime Offline Edition ($19.99)</a>
-        <button type="button" id="emtShareBtn" style="background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.45);padding:0.3rem 0.8rem;border-radius:999px;font-size:0.82rem;font-weight:700;cursor:pointer;">Share Tool â†—</button>
+        <span class="privacy-pill">100% Local Processing • Zero Uploads</span>
+        <a href="https://payhip.com/b/XV7ZI" target="_blank" rel="noopener" style="background:#22c55e;color:#052e16;padding:0.3rem 0.75rem;border-radius:999px;font-size:0.82rem;font-weight:700;text-decoration:none;">Get Offline Desktop Pro ($14.99)</a>
+        <button type="button" id="emtShareBtn" style="background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.45);padding:0.3rem 0.8rem;border-radius:999px;font-size:0.82rem;font-weight:700;cursor:pointer;">Share Tool ↗</button>
       </div>
     </div>
 
@@ -161,7 +161,7 @@
 
     <div class="panel">
       <div class="actions">
-        <button type="button" id="loadCsvSampleBtn" onclick="document.getElementById('btnSample').click()" style="background:#38bdf8;color:#0b1120;border:none;padding:0.65rem 1rem;border-radius:8px;font-weight:700;cursor:pointer;font-size:0.9rem;">âš¡ Load Sample CSV</button>
+        <button type="button" id="loadCsvSampleBtn" onclick="document.getElementById('btnSample').click()" style="background:#38bdf8;color:#0b1120;border:none;padding:0.65rem 1rem;border-radius:8px;font-weight:700;cursor:pointer;font-size:0.9rem;">⚡ Load Sample CSV</button>
         <label class="file-label" for="csvInput">1. Pick Your CSV File</label>
         <input type="file" id="csvInput" accept=".csv,text/csv" />
         <button class="secondary" id="btnSample">Try With Sample File</button>
@@ -195,7 +195,7 @@
       <ul style="padding-left:1.25rem;display:grid;gap:0.35rem;">
         <li><strong>Step 1:</strong> Click <em>1. Pick Your CSV File</em> and select any <code>.csv</code> file from Excel, Google Sheets, or your bank.</li>
         <li><strong>Step 2:</strong> Check the cleaned table above. Uncheck any option if you want to keep repeat lines or extra spaces.</li>
-        <li><strong>Step 3:</strong> Click <em>3. Save Clean File</em>. (Free online trial saves up to 25 lines; get the $0.99 Offline Edition for unlimited lines.)</li>
+        <li><strong>Step 3:</strong> Click <em>3. Save Clean File</em>. (Free online trial saves up to 25 lines; get the $14.99 Desktop Pro Edition for unlimited lines.)</li>
       </ul>
     </div>
   </div>
@@ -315,7 +315,7 @@
       });
     });
   </script>
-<p style="text-align:center;color:#94a3b8;font-size:0.8rem;margin:1.75rem auto 0;max-width: 1280px;">100% local in your browser â€” no files or data ever leave your device. Cookie-free page counts via GoatCounter.</p>
+<p style="text-align:center;color:#94a3b8;font-size:0.8rem;margin:1.75rem auto 0;max-width: 1280px;">100% local in your browser — no files or data ever leave your device. Cookie-free page counts via GoatCounter.</p>
 <div id="emtShareModal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.78);z-index:9999;align-items:center;justify-content:center;padding:1rem;">
   <div style="background:#16223a;border:1px solid #38bdf8;border-radius:16px;max-width:480px;width:100%;padding:1.35rem;color:#f8fafc;box-shadow:0 24px 48px rgba(0,0,0,0.5);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
@@ -343,7 +343,7 @@
   document.getElementById("emtShareText").value = adText;
   document.getElementById("emtShareX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(adText);
   document.getElementById("emtShareFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(cleanUrl);
-  document.getElementById("emtShareRd").href = "https://www.reddit.com/submit?url=" + encodeURIComponent(cleanUrl) + "&title=" + encodeURIComponent(title + " â€” 100% Private Browser Tool");
+  document.getElementById("emtShareRd").href = "https://www.reddit.com/submit?url=" + encodeURIComponent(cleanUrl) + "&title=" + encodeURIComponent(title + " — 100% Private Browser Tool");
   btn.addEventListener("click", () => { modal.style.display = "flex"; });
   document.getElementById("emtShareClose").addEventListener("click", () => { modal.style.display = "none"; });
   modal.addEventListener("click", e => { if (e.target === modal) modal.style.display = "none"; });
