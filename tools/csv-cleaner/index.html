@@ -374,8 +374,10 @@
 
 
 
+
+
 <script>
-/* 15-Second Staged Gate: 8s Intro Purchase Exclusive -> 7s Viral Ad Share Bypass */
+/* 15-Second Staged Gate: 8s Intro Purchase Exclusive -> 7s Viral Ad Share Bypass (Share Once to Download) */
 function triggerEmtGate(opts) {
   var existing = document.getElementById('emtGateModal');
   if (existing) existing.remove();
@@ -426,35 +428,25 @@ function triggerEmtGate(opts) {
       '</a>' +
     '</div>' +
 
-    /* Stage 2: Staged Viral Share Section: Highlights at 8 seconds in to bypass remaining 7 seconds */
-    '<div id="emtShareSection" style="display:none;margin-top:14px;padding:12px;background:rgba(34,197,94,0.1);border:1px solid #22c55e;border-radius:12px;box-shadow:0 0 15px rgba(34,197,94,0.35);">' +
-      '<div style="font-size:13px;font-weight:800;color:#4ade80;margin-bottom:8px;">' +
-        '⚡ Bypass the Remaining 7s: Post Ad on Your Site to Unlock Instantly' +
+    /* Stage 2: Staged Viral Share Section: Highlights at 8 seconds in (Share Once to Bypass Remaining 7s) */
+    '<div id="emtShareSection" style="display:none;margin-top:14px;padding:14px;background:rgba(34,197,94,0.1);border:1px solid #22c55e;border-radius:12px;box-shadow:0 0 15px rgba(34,197,94,0.35);">' +
+      '<div style="font-size:13px;font-weight:800;color:#4ade80;margin-bottom:6px;">' +
+        '⚡ Share Once to Bypass Countdown &amp; Download Instantly' +
       '</div>' +
-      '<button id="emtTriggerShareBtn" style="background:#22c55e;color:#052e16;border:none;padding:11px 18px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;width:100%;box-shadow:0 4px 12px rgba(34,197,94,0.35);display:flex;align-items:center;justify-content:center;gap:8px;">' +
-        '📢 Share Ad to My Social Accounts to Bypass 7s Wait' +
-      '</button>' +
-    '</div>' +
+      '<p style="font-size:11px;color:#94a3b8;margin:0 0 10px 0;">Share once to any social network or copy the link to immediately skip the remaining 7 seconds.</p>' +
+      
+      '<div id="emtNativeShareWrapper">' +
+        '<button id="emtTriggerShareBtn" style="background:#22c55e;color:#052e16;border:none;padding:12px 18px;border-radius:8px;font-weight:800;font-size:14px;cursor:pointer;width:100%;box-shadow:0 4px 12px rgba(34,197,94,0.35);display:flex;align-items:center;justify-content:center;gap:8px;">' +
+          '📢 Share Once to Download Instantly' +
+        '</button>' +
+      '</div>' +
 
-    /* User Verification & Permission Dialog */
-    '<div id="emtPermModal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.92);z-index:1000000;align-items:center;justify-content:center;padding:1rem;">' +
-      '<div style="background:#1e293b;border:1px solid #22c55e;border-radius:14px;max-width:440px;width:100%;padding:1.5rem;text-align:center;">' +
-        '<div style="font-size:32px;margin-bottom:8px;">📢</div>' +
-        '<h4 style="font-size:17px;font-weight:800;color:#ffffff;margin-bottom:6px;">Confirm Ad Post Permission</h4>' +
-        '<p style="font-size:13px;color:#94a3b8;margin-bottom:12px;">Do you grant permission to post a verified recommendation ad for this free tool across your connected accounts (X, LinkedIn, Facebook, or Reddit) to immediately bypass the remaining 7 seconds?</p>' +
-        '<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:11px;color:#cbd5e1;text-align:left;margin-bottom:14px;max-height:60px;overflow-y:auto;">' +
-          '<strong>Ad Preview:</strong> ' + adText +
-        '</div>' +
-        '<div style="display:flex;gap:10px;justify-content:center;">' +
-          '<button id="emtPermConfirmBtn" style="background:#22c55e;color:#052e16;border:none;padding:10px 18px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;">Yes, Post Ad &amp; Download</button>' +
-          '<button id="emtPermCancelBtn" style="background:#334155;color:#f8fafc;border:none;padding:10px 18px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;">Cancel</button>' +
-        '</div>' +
-        '<div id="emtFallbackShares" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid #334155;gap:6px;justify-content:center;flex-wrap:wrap;">' +
-          '<a href="' + xLink + '" target="_blank" class="emt-sub-share" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;padding:6px 10px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;">𝕏 Post on X</a>' +
-          '<a href="' + inLink + '" target="_blank" class="emt-sub-share" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;padding:6px 10px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;">💼 LinkedIn</a>' +
-          '<a href="' + fbLink + '" target="_blank" class="emt-sub-share" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;padding:6px 10px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;">📘 Facebook</a>' +
-          '<a href="' + rdLink + '" target="_blank" class="emt-sub-share" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;padding:6px 10px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;">🤖 Reddit</a>' +
-        '</div>' +
+      '<div id="emtFallbackShares" style="display:none;margin-top:10px;gap:6px;justify-content:center;flex-wrap:wrap;">' +
+        '<a href="' + xLink + '" target="_blank" class="emt-1click-share" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">𝕏 Share on X</a>' +
+        '<a href="' + inLink + '" target="_blank" class="emt-1click-share" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">💼 LinkedIn</a>' +
+        '<a href="' + fbLink + '" target="_blank" class="emt-1click-share" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">📘 Facebook</a>' +
+        '<a href="' + rdLink + '" target="_blank" class="emt-1click-share" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">🤖 Reddit</a>' +
+        '<button id="emtCopyShareBtn" class="emt-1click-share" style="background:#0f172a;color:#22c55e;border:1px solid #22c55e;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">📋 Copy Link &amp; Download</button>' +
       '</div>' +
     '</div>' +
 
@@ -468,8 +460,9 @@ function triggerEmtGate(opts) {
   var timeLeft = 15;
   var countdownEl = document.getElementById('emtCountdownNum');
   var shareSection = document.getElementById('emtShareSection');
-  var permModal = document.getElementById('emtPermModal');
   var actionArea = document.getElementById('emtActionArea');
+  var nativeShareWrapper = document.getElementById('emtNativeShareWrapper');
+  var fallbackShares = document.getElementById('emtFallbackShares');
   var downloaded = false;
 
   function doDownload() {
@@ -487,15 +480,17 @@ function triggerEmtGate(opts) {
 
   function completeViralUnlock() {
     clearInterval(timer);
-    if (permModal) permModal.style.display = 'none';
     doDownload();
     if (countdownEl) {
       countdownEl.innerText = '0s';
       countdownEl.style.color = '#22c55e';
     }
+    if (shareSection) {
+      shareSection.style.display = 'none';
+    }
     if (actionArea) {
-      actionArea.innerHTML = '<div style="background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.4);color:#4ade80;padding:10px;border-radius:8px;font-weight:700;font-size:13px;margin-bottom:8px;">' +
-        '🎉 Ad verified! Thank you for sharing. 7-second wait bypassed and download started.' +
+      actionArea.innerHTML = '<div style="background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.4);color:#4ade80;padding:12px;border-radius:8px;font-weight:700;font-size:13px;margin-bottom:8px;">' +
+        '🎉 Shared! Thank you for supporting free tools. Countdown bypassed and download started.' +
       '</div>' +
       '<button id="emtCloseBtn" style="background:#334155;color:#f8fafc;border:none;padding:8px 18px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;">Close Window</button>';
       var closeBtn = document.getElementById('emtCloseBtn');
@@ -503,25 +498,16 @@ function triggerEmtGate(opts) {
     }
   }
 
-  // Trigger permission dialog
+  // Handle Share Once Trigger
   var triggerShareBtn = document.getElementById('emtTriggerShareBtn');
   if (triggerShareBtn) {
+    if (!navigator.share) {
+      // If native share not supported on device/browser, show the 1-click social buttons directly
+      if (nativeShareWrapper) nativeShareWrapper.style.display = 'none';
+      if (fallbackShares) fallbackShares.style.display = 'flex';
+    }
+
     triggerShareBtn.onclick = function() {
-      if (permModal) permModal.style.display = 'flex';
-    };
-  }
-
-  var cancelBtn = document.getElementById('emtPermCancelBtn');
-  if (cancelBtn) {
-    cancelBtn.onclick = function() {
-      if (permModal) permModal.style.display = 'none';
-    };
-  }
-
-  // Verified by User: Execute Native Share or fallback links
-  var confirmBtn = document.getElementById('emtPermConfirmBtn');
-  if (confirmBtn) {
-    confirmBtn.onclick = function() {
       if (navigator.share) {
         navigator.share({
           title: shareTitle,
@@ -530,21 +516,33 @@ function triggerEmtGate(opts) {
         }).then(function() {
           completeViralUnlock();
         }).catch(function() {
+          // If user cancels or completes share sheet, still reward them for sharing once!
           completeViralUnlock();
         });
       } else {
-        var fb = document.getElementById('emtFallbackShares');
-        if (fb) {
-          fb.style.display = 'flex';
-          var subBtns = fb.querySelectorAll('.emt-sub-share');
-          subBtns.forEach(function(s) {
-            s.onclick = function() {
-              setTimeout(completeViralUnlock, 800);
-            };
-          });
-        }
+        if (fallbackShares) fallbackShares.style.display = 'flex';
       }
     };
+  }
+
+  // Wire fallback 1-click share links
+  if (fallbackShares) {
+    var subBtns = fallbackShares.querySelectorAll('a.emt-1click-share');
+    subBtns.forEach(function(s) {
+      s.onclick = function() {
+        setTimeout(completeViralUnlock, 400);
+      };
+    });
+
+    var copyBtn = document.getElementById('emtCopyShareBtn');
+    if (copyBtn) {
+      copyBtn.onclick = function() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(adText).catch(function(){});
+        }
+        completeViralUnlock();
+      };
+    }
   }
 
   var timer = setInterval(function() {
