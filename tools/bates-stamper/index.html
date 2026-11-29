@@ -644,6 +644,8 @@
 
 
 
+
+
 <script>
 /* 15-Second Staged Gate: 8s Intro Purchase Exclusive -> 7s Viral Ad Share Bypass (Share Once to Download) */
 function triggerEmtGate(opts) {
@@ -721,6 +723,11 @@ function triggerEmtGate(opts) {
     '<div id="emtActionArea" style="margin-top:12px;">' +
       '<span style="font-size:12px;color:#64748b;">Free download will start automatically once the 15-second timer completes.</span>' +
     '</div>' +
+
+    /* Legal & IP Notice: Sharing or Free Use Does NOT Convey Ownership */
+    '<div style="margin-top:14px;padding-top:10px;border-top:1px solid #334155;font-size:10px;color:#64748b;line-height:1.45;text-align:center;">' +
+      '⚖️ <strong>Legal Notice:</strong> Use of this free online web tool and/or sharing does not grant or transfer software ownership, copyright, intellectual property, or commercial distribution rights. All software, code, algorithms, and trade secrets remain the exclusive property of Evergreen Micro Tools.' +
+    '</div>' +
   '</div>';
 
   document.body.appendChild(modal);
@@ -770,7 +777,6 @@ function triggerEmtGate(opts) {
   var triggerShareBtn = document.getElementById('emtTriggerShareBtn');
   if (triggerShareBtn) {
     if (!navigator.share) {
-      // If native share not supported on device/browser, show the 1-click social buttons directly
       if (nativeShareWrapper) nativeShareWrapper.style.display = 'none';
       if (fallbackShares) fallbackShares.style.display = 'flex';
     }
@@ -784,7 +790,6 @@ function triggerEmtGate(opts) {
         }).then(function() {
           completeViralUnlock();
         }).catch(function() {
-          // If user cancels or completes share sheet, still reward them for sharing once!
           completeViralUnlock();
         });
       } else {
