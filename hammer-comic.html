@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Hammer Doesn't Hold the Nail — Sovereign Tech</title>
+  <link rel="canonical" href="https://gmitch12967-crypto.github.io/hammer-comic.html" />
+  <meta property="og:title" content="A Hammer Doesn't Hold the Nail While It Does Its Job — Why Should Your Software?" />
+  <meta property="og:description" content="Our products never retain your files. Tools to make and keep said files under your own control only and always." />
+  <meta property="og:image" content="https://gmitch12967-crypto.github.io/hammer_cartoon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://gmitch12967-crypto.github.io/hammer_cartoon.jpg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090d16;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 880px;
+      width: 100%;
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.85), 0 0 40px rgba(56,189,248,0.2);
+      position: relative;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid #ef4444;
+      color: #f87171;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      animation: pulse 2s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.04); opacity: 0.85; }
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    h1 span.cyan {
+      color: #38bdf8;
+      text-shadow: 0 0 25px rgba(56,189,248,0.4);
+    }
+    .comic-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #334155;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      margin-bottom: 1.75rem;
+      background: #000;
+    }
+    .comic-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .comic-frame:hover img {
+      transform: scale(1.02);
+    }
+    .animated-bubble {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #ef4444;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fca5a5;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: bounce 1.8s infinite ease-in-out;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: #ef4444;
+      width: 92%;
+      animation: load 2.5s infinite ease-in-out;
+    }
+    @keyframes load {
+      0% { width: 40%; }
+      50% { width: 95%; }
+      100% { width: 40%; }
+    }
+    .quote-box {
+      background: rgba(15, 23, 42, 0.7);
+      border-left: 4px solid #38bdf8;
+      padding: 1rem 1.25rem;
+      border-radius: 0 12px 12px 0;
+      text-align: left;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 1.75rem;
+    }
+    .quote-box strong {
+      color: #ffffff;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      padding: 16px 36px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(2, 132, 199, 0.45);
+      transition: all 0.2s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.6);
+      background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+    }
+    .features-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .features-row span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">🚨 SaaS Absurdity Exposed</div>
+    <h1>
+      A hammer doesn't hold the nail while it does its job — <span class="cyan">why should your software?</span>
+    </h1>
+
+    <div class="comic-frame">
+      <img src="hammer_cartoon.jpg" alt="Comical Cartoon Carpenter wondering why his hammer is uploading his nail to the cloud" />
+      <div class="animated-bubble">
+        <span>☁️</span>
+        <div>
+          <div>UPLOADING NAIL TO CLOUD...</div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      "Our products never retain your files. These are tools to make and keep said files <strong>under your own control only and always</strong>."
+    </div>
+
+    <a href="https://gmitch12967-crypto.github.io/" class="cta-btn">
+      ⚡ Explore 30+ Free Zero-Upload Privacy Tools &rarr;
+    </a>
+
+    <div class="features-row">
+      <span>📁 100% Local Drive Custody</span>
+      <span>🔒 Zero Cloud Uploads</span>
+      <span>💸 No Monthly Fees</span>
+      <span>💻 Offline Desktop Pro Available</span>
+    </div>
+  </div>
+</body>
+</html>
