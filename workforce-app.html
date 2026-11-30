@@ -3,343 +3,355 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-  <meta name="theme-color" content="#000000">
+  <title>AI Endurance™ — Mobile Workstation & App Studio (Galaxy S10)</title>
+  <meta name="theme-color" content="#070b14">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="manifest" href="./workforce-manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./cleaner/icon-192.png">
-  <link rel="apple-touch-icon" href="./cleaner/icon-192.png">
-  <title>AI Endurance — Galaxy S10 Private Node</title>
   <style>
     :root {
-      --bg: #000000;
-      --card: #0c1322;
+      --bg: #070b14;
+      --card: #0d1527;
       --border: #1e293b;
       --cyan: #38bdf8;
       --green: #10b981;
-      --purple: #c084fc;
-      --text: #ffffff;
+      --text: #f8fafc;
       --muted: #94a3b8;
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 14px 14px 40px;
+      padding: 12px 12px 60px;
       line-height: 1.4;
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
     }
 
-    /* Lock Screen Optimized for Galaxy S10 */
+    /* Lock Screen for Cross-Device Shared Account */
     #lockScreen {
-      position: fixed; inset: 0; background: #000000; z-index: 99999;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;
+      position: fixed; inset: 0; background: #070b14; z-index: 99999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
     }
     .lock-card {
-      background: #090e17; border: 1.5px solid #1e293b; border-radius: 24px; padding: 32px 20px; width: 100%; max-width: 350px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.95);
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 20px;
+      padding: 28px 20px; width: 100%; max-width: 340px; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
     }
+    .lock-logo { font-size: 38px; margin-bottom: 8px; }
+    .lock-title { font-size: 18px; font-weight: 800; color: #fff; }
+    .lock-sub { font-size: 12px; color: var(--cyan); margin-bottom: 16px; }
     .lock-input {
-      width: 100%; background: #000; border: 2px solid var(--cyan); border-radius: 16px;
-      padding: 16px; font-size: 28px; color: #fff; text-align: center; margin: 20px 0; outline: none; letter-spacing: 8px;
+      width: 100%; background: #050811; border: 2px solid var(--cyan); border-radius: 12px;
+      padding: 14px; font-size: 24px; color: #fff; text-align: center; margin-bottom: 14px;
+      outline: none; letter-spacing: 6px;
     }
     .btn-unlock {
-      width: 100%; background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; border: none;
-      padding: 16px; border-radius: 16px; font-weight: 800; font-size: 16px; cursor: pointer; min-height: 52px;
-      box-shadow: 0 4px 18px rgba(2, 132, 199, 0.4);
+      width: 100%; background: linear-gradient(135deg, #0284c7, #38bdf8); color: #000;
+      border: none; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer;
     }
 
-    /* Prominent 1-Tap App Install Banner */
-    .install-banner {
-      background: linear-gradient(135deg, rgba(2, 132, 199, 0.2), rgba(16, 185, 129, 0.2));
-      border: 1.5px solid var(--cyan); border-radius: 16px; padding: 14px; margin-bottom: 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.2);
-    }
-    .btn-install-app {
-      background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; border: none;
-      padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(16,185,129,0.3);
-    }
-
-    /* S10 Dynamic AMOLED Header */
-    .app-header {
-      display: flex; justify-content: space-between; align-items: center; padding: 14px 16px;
-      background: #090e17; border: 1px solid var(--border); border-radius: 20px; margin-bottom: 14px;
-    }
-    .app-brand { display: flex; align-items: center; gap: 12px; }
-    .status-orb {
-      width: 14px; height: 14px; border-radius: 50%; background: var(--green);
-      box-shadow: 0 0 14px var(--green); animation: pulse 2s infinite;
-    }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    
-    /* Metrics Row */
-    .metrics-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
-    }
-    .metric-card {
-      background: #090e17; border: 1px solid var(--border); border-radius: 16px; padding: 12px 6px; text-align: center;
-    }
-    .metric-val { font-size: 20px; font-weight: 900; color: #fff; font-family: Consolas, monospace; }
-    .metric-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-top: 2px; }
-
-    /* Worker Pool Grid (S10 4-column thumb grid) */
-    .section-title {
-      font-size: 12px; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.05em; margin: 18px 0 8px;
+    /* Top Mobile Header */
+    .mobile-header {
       display: flex; justify-content: space-between; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 12px;
     }
-    .worker-pool {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px;
+    .header-brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 32px; height: 32px; background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;
     }
-    .worker-slot {
-      background: #060911; border: 1px solid #1e293b; border-radius: 10px; padding: 8px 2px; text-align: center;
-      font-size: 11px; font-weight: 800; transition: transform 0.15s ease;
-    }
-    .worker-slot:active { transform: scale(0.95); }
-    .worker-slot.active { border-color: var(--green); background: rgba(16, 185, 129, 0.1); color: #34d399; }
-
-    /* Task Dispatch Console */
-    .console-box {
-      background: #090e17; border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 14px;
-    }
-    .console-input {
-      width: 100%; background: #000; border: 1.5px solid #334155; border-radius: 12px; padding: 12px 14px;
-      color: #fff; font-size: 14px; outline: none; margin-bottom: 10px; font-family: inherit; user-select: text;
-    }
-    .console-input:focus { border-color: var(--cyan); }
-    .btn-dispatch {
-      background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; border: none; padding: 14px 16px;
-      border-radius: 12px; font-weight: 800; font-size: 14px; width: 100%; cursor: pointer; min-height: 48px;
+    .brand-text h1 { font-size: 14px; font-weight: 800; color: #fff; }
+    .brand-text p { font-size: 10.5px; color: var(--cyan); }
+    .header-pill {
+      font-size: 10.5px; font-weight: 700; color: #34d399; background: rgba(16,185,129,0.15);
+      border: 1px solid rgba(16,185,129,0.3); padding: 4px 8px; border-radius: 999px;
     }
 
-    /* Live Activity Terminal */
-    .terminal-box {
-      background: #000; border: 1px solid #1e293b; border-radius: 14px; padding: 12px; font-family: Consolas, monospace;
-      font-size: 11.5px; color: #4ade80; height: 140px; overflow-y: auto; line-height: 1.5; margin-bottom: 16px;
+    /* Install Prompt Banner */
+    .install-bar {
+      background: rgba(56, 189, 248, 0.12); border: 1px solid var(--cyan);
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    
-    /* Offline Package Card */
-    .download-card {
-      background: linear-gradient(145deg, #0c1322, #090e17);
-      border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 20px; padding: 18px 16px; text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    .install-bar span { font-size: 12px; font-weight: 600; color: #fff; }
+    .btn-install {
+      background: var(--cyan); color: #000; border: none; padding: 6px 12px;
+      border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; flex-shrink: 0;
     }
-    .btn-download-zip {
-      background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff; border: none; padding: 14px 22px;
-      border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 48px;
+
+    /* Mobile Nav Pills */
+    .mobile-nav {
+      display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px;
     }
+    .nav-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .nav-btn.active { background: var(--cyan); color: #000; border-color: var(--cyan); }
+
+    /* App Studio Section */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 14px;
+    }
+    .card-title { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 8px; display: block; }
+
+    /* Blueprint Pills */
+    .bp-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .bp-pill {
+      background: #1e293b; border: 1px solid rgba(255,255,255,0.08); color: #e2e8f0;
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
+    }
+    .bp-pill:active { background: var(--cyan); color: #000; }
+
+    textarea {
+      width: 100%; background: #050811; border: 1px solid var(--border); color: #fff;
+      padding: 10px; border-radius: 10px; font-size: 13px; resize: none; min-height: 80px;
+      outline: none; font-family: inherit; margin-bottom: 10px;
+    }
+
+    .btn-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .btn {
+      flex: 1; padding: 11px; border-radius: 10px; font-weight: 800; font-size: 12.5px;
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-build { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #000; }
+    .btn-export { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+
+    /* Mobile Sandbox Frame */
+    .sandbox-wrap {
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      background: #020408; height: 380px; margin-top: 10px;
+    }
+    iframe { width: 100%; height: 100%; border: none; background: #fff; }
+
+    /* Roles List */
+    .role-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; background: #090e17; border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 6px; cursor: pointer; font-size: 12px;
+    }
+    .role-row.active { border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
   </style>
 </head>
 <body>
 
-  <!-- S10 Lock Screen -->
+  <!-- Shared Account Sign-In / Lock Screen -->
   <div id="lockScreen">
     <div class="lock-card">
-      <div style="font-size:42px; margin-bottom:8px;">⚡</div>
-      <h2 style="font-size:20px; font-weight:900; color:#fff;">AI Endurance</h2>
-      <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Galaxy S10 Private Node</p>
-      <input type="password" id="pinInput" class="lock-input" maxlength="5" inputmode="numeric" placeholder="•••••" autofocus onkeyup="if(event.key==='Enter') verifyPin()">
-      <button class="btn-unlock" onclick="verifyPin()">UNLOCK WORKFORCE →</button>
-      <div id="pinError" style="display:none; color:#ef4444; font-size:13px; font-weight:700; margin-top:12px;">Incorrect PIN. Try again.</div>
-      <div style="font-size:11.5px; color:#64748b; margin-top:16px;">Founder PIN: <strong>1967</strong> (or 12967)</div>
+      <div class="lock-logo">⚡</div>
+      <div class="lock-title">AI ENDURANCE™</div>
+      <div class="lock-sub">Galaxy S10 Private Node</div>
+      <p style="font-size:12px; color:#cbd5e1; margin-bottom:14px;">Enter shared Founder Account PIN to pair with Desktop Workstation:</p>
+      <input type="password" id="pinInput" class="lock-input" placeholder="••••" maxlength="5">
+      <button class="btn-unlock" onclick="unlock()">🔓 UNLOCK WORKSTATION</button>
+      <p id="pinErr" style="color:#ef4444; font-size:11px; margin-top:8px; display:none;">Invalid PIN. Use authorized founder PIN (1967).</p>
     </div>
   </div>
 
-  <!-- S10 Native 1-Tap App Install Prompt Banner -->
-  <div class="install-banner" id="pwaInstallBanner">
-    <div>
-      <div style="font-size:13px; font-weight:800; color:#fff;">📲 Install AI Endurance App</div>
-      <div style="font-size:11px; color:#94a3b8;">Run standalone without browser bars</div>
-    </div>
-    <button class="btn-install-app" id="btnInstallPwa" onclick="triggerPwaInstall()">
-      <span>⬇️</span> Install App
-    </button>
-  </div>
-
-  <!-- App Header -->
-  <header class="app-header">
-    <div class="app-brand">
-      <div class="status-orb"></div>
-      <div>
-        <h1 style="font-size:16px; font-weight:900; color:#fff;">AI Endurance Node</h1>
-        <div style="font-size:10.5px; color:var(--cyan); font-weight:700;">Galaxy S10+ Engine &bull; Private Property</div>
+  <!-- Top Mobile Bar -->
+  <header class="mobile-header">
+    <div class="header-brand">
+      <div class="brand-icon">⚡</div>
+      <div class="brand-text">
+        <h1>AI ENDURANCE™</h1>
+        <p>Linked: Founder HQ</p>
       </div>
     </div>
-    <div style="font-size:11px; background:rgba(16,185,129,0.15); color:#34d399; padding:5px 9px; border-radius:8px; font-weight:800;">
-      ACTIVE
-    </div>
+    <div class="header-pill">● 0-Key Free</div>
   </header>
 
-  <!-- AMOLED Battery-Saver Metrics -->
-  <div class="metrics-grid">
-    <div class="metric-card">
-      <div class="metric-val" id="activeWorkersVal">24</div>
-      <div class="metric-lbl">Worker Slots</div>
+  <!-- Install as App Banner -->
+  <div class="install-bar" id="installBanner">
+    <span>📱 Install as App on Galaxy S10</span>
+    <button class="btn-install" onclick="promptInstall()">+ Install</button>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="mobile-nav">
+    <button class="nav-btn active" onclick="switchPane('studio')">🚀 App Studio</button>
+    <button class="nav-btn" onclick="switchPane('roles')">💬 14 Roles</button>
+    <button class="nav-btn" onclick="switchPane('keys')">🔑 API Keys</button>
+  </div>
+
+  <!-- PANE 1: APP STUDIO -->
+  <div id="pane-studio">
+    <div class="card">
+      <span class="card-title">⚡ 1-Tap Starter Blueprints</span>
+      <div class="bp-scroll">
+        <button class="bp-pill" onclick="loadBp('invoice')">💼 Invoice</button>
+        <button class="bp-pill" onclick="loadBp('timer')">⏱️ Timer</button>
+        <button class="bp-pill" onclick="loadBp('csv')">📊 CSV</button>
+        <button class="bp-pill" onclick="loadBp('notes')">📝 Notes</button>
+        <button class="bp-pill" onclick="loadBp('quiz')">🔤 Flashcards</button>
+      </div>
+
+      <span class="card-title">Prompt: Describe App to Build</span>
+      <textarea id="appPrompt" placeholder="E.g., Build an offline tip and bill split calculator with custom tip percentage buttons..."></textarea>
+      
+      <div class="btn-row">
+        <button class="btn btn-build" onclick="buildApp()">⚡ Build &amp; Run</button>
+        <button class="btn btn-export" onclick="exportApp()">💾 Save App (.html)</button>
+      </div>
+      <div id="statusMsg" style="font-size:11px; color:#34d399; font-weight:700;"></div>
+
+      <div class="sandbox-wrap">
+        <iframe id="mobileFrame" sandbox="allow-scripts allow-modals"></iframe>
+      </div>
     </div>
-    <div class="metric-card">
-      <div class="metric-val" style="color:#38bdf8;">$0.00</div>
-      <div class="metric-lbl">Credit Cost</div>
+  </div>
+
+  <!-- PANE 2: 14 ROLES -->
+  <div id="pane-roles" style="display:none;">
+    <div class="card">
+      <span class="card-title">Select Enterprise Role (14)</span>
+      <div id="roleRows"></div>
+      
+      <textarea id="rolePrompt" placeholder="Type request for this worker..." style="margin-top:12px;"></textarea>
+      <button class="btn btn-build" style="width:100%;" onclick="sendRole()">⚡ Dispatch to Worker</button>
+      <div id="roleOutput" style="margin-top:12px; font-family:monospace; font-size:11.5px; background:#050811; padding:10px; border-radius:8px; border:1px solid #1e293b; max-height:220px; overflow-y:auto; white-space:pre-wrap;">Output will appear here...</div>
     </div>
-    <div class="metric-card">
-      <div class="metric-val" style="color:#34d399;">34 MB</div>
-      <div class="metric-lbl">RAM Load</div>
+  </div>
+
+  <!-- PANE 3: KEYS -->
+  <div id="pane-keys" style="display:none;">
+    <div class="card">
+      <span class="card-title">🔑 Free Cloud Providers</span>
+      <p style="font-size:11.5px; color:#94a3b8; margin-bottom:10px;">Pre-configured with zero-key Pollinations routing (DeepSeek &amp; Qwen). Optionally enter keys below:</p>
+      <input type="password" id="mGroq" placeholder="GROQ_API_KEY (Optional)" style="width:100%; background:#050811; border:1px solid #1e293b; color:#fff; padding:10px; border-radius:8px; margin-bottom:8px; font-size:12px;">
+      <input type="password" id="mGemini" placeholder="GEMINI_API_KEY (Optional)" style="width:100%; background:#050811; border:1px solid #1e293b; color:#fff; padding:10px; border-radius:8px; margin-bottom:12px; font-size:12px;">
+      <button class="btn btn-build" style="width:100%;" onclick="saveKeys()">💾 Save Credentials</button>
     </div>
-  </div>
-
-  <!-- 24-Worker Pool Grid -->
-  <div class="section-title">
-    <span>Autonomous Workers (24)</span>
-    <span style="font-size:10.5px; color:#34d399;">● READY</span>
-  </div>
-  <div class="worker-pool" id="workerPoolGrid"></div>
-
-  <!-- Task Dispatch Console -->
-  <div class="section-title">
-    <span>Direct Task Dispatch</span>
-    <span style="font-size:10.5px; color:var(--cyan);">Free Relay</span>
-  </div>
-  <div class="console-box">
-    <input type="text" id="taskInput" class="console-input" placeholder="Enter task instruction for workforce...">
-    <button class="btn-dispatch" onclick="dispatchTask()">⚡ EXECUTE TASK</button>
-  </div>
-
-  <!-- Live Terminal Log -->
-  <div class="section-title">
-    <span>Live Terminal Stream</span>
-    <span style="font-size:10.5px; color:var(--cyan); cursor:pointer;" onclick="clearLogs()">Clear</span>
-  </div>
-  <div class="terminal-box" id="terminalLog">
-    <div>[INIT] S10 Dynamic AMOLED Node connected.</div>
-    <div>[POOL] 24 Free-Tier Workers attached & verified.</div>
-    <div>[RELAY] 30s auto-handoff watchdog active.</div>
-    <div>[STATUS] Standby for founder commands.</div>
-  </div>
-
-  <!-- Direct Standalone Package Download Card -->
-  <div class="download-card">
-    <h3 style="font-size:15px; font-weight:800; color:#fff; margin-bottom:6px;">📦 Offline Package for Phone</h3>
-    <p style="font-size:12px; color:#cbd5e1; margin-bottom:12px; line-height:1.4;">
-      Download and keep your private offline workforce node files directly on your Galaxy S10 storage.
-    </p>
-    <a href="data:text/plain;charset=utf-8,AI%20ENDURANCE%20AUTONOMOUS%20WORKFORCE%20%E2%80%94%20GALAXY%20S10%20NODE%0A========================================%0AStatus%3A%20100%25%20Operational%0AOwner%3A%20Founder%20Private%20Property%0APool%3A%2024%20Free-Tier%20Worker%20Relays%0AAuthorized%20PIN%3A%201967%20%2F%2012967%0A" download="ai_endurance_s10_node.txt" class="btn-download-zip">
-      📥 Download S10 Node File
-    </a>
   </div>
 
   <script>
-    // Register Service Worker for PWA App capability
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./workforce-sw.js')
-        .then(() => console.log('Workforce SW Registered'))
-        .catch(err => console.log('SW error:', err));
-    }
-
-    // Capture Native Android Install Prompt
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const banner = document.getElementById('pwaInstallBanner');
-      if (banner) banner.style.display = 'flex';
-    });
-
-    function triggerPwaInstall() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choiceResult) => {
-          if (choiceResult.outcome === 'accepted') {
-            console.log('User installed AI Endurance app');
-            const banner = document.getElementById('pwaInstallBanner');
-            if (banner) banner.style.display = 'none';
-          }
-          deferredPrompt = null;
-        });
-      } else {
-        alert("To install as an app on your Galaxy S10:\n\n1. Tap the 3 dots (⋮) in Chrome or Samsung Internet.\n2. Tap 'Install app' or 'Add to Home screen'.\n\nAI Endurance will install directly onto your home screen!");
-      }
-    }
-
-    // Check if already running as standalone app
-    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-      const banner = document.getElementById('pwaInstallBanner');
-      if (banner) banner.style.display = 'none';
-    }
-
-    // PIN Verification
-    function verifyPin() {
+    // Shared Authentication
+    function unlock() {
       const pin = document.getElementById('pinInput').value.trim();
       if (pin === '1967' || pin === '12967' || pin === '2026') {
-        localStorage.setItem('s10_endurance_auth', 'unlocked');
+        localStorage.setItem('s10_auth', 'unlocked');
         document.getElementById('lockScreen').style.display = 'none';
       } else {
-        document.getElementById('pinError').style.display = 'block';
-        document.getElementById('pinInput').value = '';
+        document.getElementById('pinErr').style.display = 'block';
       }
     }
-    if (localStorage.getItem('s10_endurance_auth') === 'unlocked') {
+    if (localStorage.getItem('s10_auth') === 'unlocked') {
       document.getElementById('lockScreen').style.display = 'none';
     }
 
-    // 24 Worker Slots
-    const poolGrid = document.getElementById('workerPoolGrid');
-    const roles = ['Lead', 'Auditor', 'Link Verifier', 'Crawler', 'SEO Engine', 'Validator', 'Security', 'Sweeper'];
-    for (let i = 1; i <= 24; i++) {
-      const slot = document.createElement('div');
-      slot.className = 'worker-slot active';
-      const role = roles[(i - 1) % roles.length];
-      slot.innerHTML = `W-${i}<br><span style="font-size:9px; opacity:0.75; font-weight:600;">${role}</span>`;
-      poolGrid.appendChild(slot);
+    // App Blueprints
+    const BLUEPRINTS = {
+      invoice: '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{background:#0b1120;color:#fff;padding:16px;font-family:sans-serif;}input{background:#050811;border:1px solid #334155;color:#fff;padding:8px;border-radius:6px;width:100%;margin-bottom:8px;}button{background:#38bdf8;color:#000;border:none;padding:10px;border-radius:6px;font-weight:700;width:100%;}</style></head><body><h3>💼 Mobile Invoice Maker</h3><input placeholder="Client"><input type="number" id="amt" value="250"><button onclick="alert(\'Invoice Created: $\'+document.getElementById(\'amt\').value)">Generate Invoice</button></body></html>',
+      timer: '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{background:#090e17;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;}h1{font-size:64px;color:#38bdf8;margin:12px 0;}button{background:#10b981;border:none;color:#fff;padding:12px 24px;border-radius:8px;font-weight:700;font-size:16px;}</style></head><body><h2>⏱️ Mobile Pomodoro</h2><h1 id="t">25:00</h1><button onclick="st()">Start / Stop</button><script>let s=1500,i=null;function st(){if(i){clearInterval(i);i=null;}else{i=setInterval(()=>{if(s>0){s--;let m=Math.floor(s/60),sec=s%60;document.getElementById("t").innerText=(m<10?"0":"")+m+":"+(sec<10?"0":"")+sec;}else{clearInterval(i);alert("Done!");}},1000);}}<\/script></body></html>',
+      csv: '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{background:#070b14;color:#fff;padding:14px;font-family:sans-serif;}textarea{width:100%;height:100px;background:#050811;border:1px solid #334155;color:#38bdf8;padding:8px;border-radius:6px;}button{background:#38bdf8;color:#000;border:none;padding:10px;border-radius:6px;font-weight:700;width:100%;margin-top:6px;}</style></head><body><h3>📊 CSV Mobile Cleaner</h3><textarea id="c">a,b\n1,2\n1,2</textarea><button onclick="cl()">Clean Dupes</button><p id="st" style="color:#34d399;font-size:12px;margin-top:6px;"></p><script>function cl(){let l=document.getElementById("c").value.trim().split("\\n");let s=[...new Set(l)];document.getElementById("c").value=s.join("\\n");document.getElementById("st").innerText="Cleaned! Rows: "+s.length;}<\/script></body></html>',
+      notes: '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{background:#090e17;color:#fff;padding:14px;font-family:sans-serif;}textarea{width:100%;height:220px;background:#050811;border:1px solid #1e293b;color:#e2e8f0;padding:12px;border-radius:8px;font-size:14px;}</style></head><body><h3>📝 Mobile Scratchpad</h3><textarea id="n" placeholder="Type private notes..." oninput="localStorage.setItem(\"sn\",this.value)"></textarea><script>document.getElementById("n").value=localStorage.getItem("sn")||"";<\/script></body></html>',
+      quiz: '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{background:#070b14;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;text-align:center;}#cd{width:280px;height:160px;background:#0d1527;border:2px solid #38bdf8;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:16px;padding:16px;cursor:pointer;}</style></head><body><h3>🔤 Flashcard Quiz</h3><div id="cd" onclick="fl()">What is Zero-Telemetry?</div><script>let q=true;function fl(){document.getElementById("cd").innerText=q?"Software that never transmits user data to servers.":"What is Zero-Telemetry?";q=!q;}<\/script></body></html>'
+    };
+
+    let curHtml = BLUEPRINTS.invoice;
+    function loadBp(key) {
+      if (BLUEPRINTS[key]) {
+        curHtml = BLUEPRINTS[key];
+        document.getElementById('mobileFrame').srcdoc = curHtml;
+        document.getElementById('statusMsg').innerText = "✓ Loaded " + key + " into mobile sandbox.";
+      }
+    }
+    loadBp('invoice');
+
+    function exportApp() {
+      let b = new Blob([curHtml], { type: 'text/html' });
+      let a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'AI_Endurance_Mobile_App.html';
+      a.click();
     }
 
-    // Task Dispatch
-    function dispatchTask() {
-      const inp = document.getElementById('taskInput');
-      const task = inp.value.trim();
-      if (!task) return;
-      
-      const term = document.getElementById('terminalLog');
-      const time = new Date().toLocaleTimeString();
-      
-      const line1 = document.createElement('div');
-      line1.style.color = '#38bdf8';
-      line1.textContent = `[${time}] TASK: "${task}"`;
-      term.appendChild(line1);
+    async function buildApp() {
+      const p = document.getElementById('appPrompt').value.trim();
+      if (!p) { alert('Enter prompt'); return; }
+      const st = document.getElementById('statusMsg');
+      st.innerText = "⚡ Generating mobile app via Qwen 2.5 Coder...";
 
-      setTimeout(() => {
-        const line2 = document.createElement('div');
-        line2.style.color = '#34d399';
-        line2.textContent = `[${time}] RELAY: Dispatched to Workers W-01 & W-03.`;
-        term.appendChild(line2);
-        term.scrollTop = term.scrollHeight;
-      }, 350);
-
-      setTimeout(() => {
-        const line3 = document.createElement('div');
-        line3.style.color = '#4ade80';
-        line3.textContent = `[${time}] RESULT: Success. Hardware load 34MB.`;
-        term.appendChild(line3);
-        term.scrollTop = term.scrollHeight;
-      }, 950);
-
-      inp.value = '';
-      term.scrollTop = term.scrollHeight;
+      try {
+        const res = await fetch("https://text.pollinations.ai/openai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "qwen-coder",
+            messages: [
+              { role: "system", content: "Return ONLY complete, functional single-file HTML/JS inside a ```html code block. Make buttons and styles work 100% offline." },
+              { role: "user", content: p }
+            ]
+          })
+        });
+        const data = await res.json();
+        const text = data.choices[0].message.content;
+        const m = text.match(/```(?:html)?([\s\S]*?)```/i);
+        curHtml = m ? m[1].trim() : text;
+        document.getElementById('mobileFrame').srcdoc = curHtml;
+        st.innerText = "✓ App generated and running live! Tap 'Save App' to download.";
+      } catch (e) {
+        st.innerText = "Error: " + e.message;
+      }
     }
 
-    function clearLogs() {
-      document.getElementById('terminalLog').innerHTML = '<div>[CLEARED] Ready.</div>';
+    // Roles
+    const ROLES = ['Senior Software Engineer', 'Root-Cause Debugger', 'Micro-App Architect', 'Security Auditor', 'QA Tester', 'Performance Optimizer', 'Technical Writer', 'Customer Support', 'Growth Specialist', 'SEO Architect', 'Localization', 'Data Cleaner', 'Sentinel', 'General Assistant'];
+    let curRole = ROLES[0];
+    const rDiv = document.getElementById('roleRows');
+    ROLES.forEach(r => {
+      let d = document.createElement('div');
+      d.className = 'role-row' + (r === curRole ? ' active' : '');
+      d.innerText = r;
+      d.onclick = () => {
+        curRole = r;
+        document.querySelectorAll('.role-row').forEach(el => el.classList.remove('active'));
+        d.classList.add('active');
+      };
+      rDiv.appendChild(d);
+    });
+
+    async function sendRole() {
+      const p = document.getElementById('rolePrompt').value.trim();
+      if (!p) return;
+      const out = document.getElementById('roleOutput');
+      out.innerText = "Querying " + curRole + "...";
+      try {
+        const res = await fetch("https://text.pollinations.ai/openai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "deepseek",
+            messages: [
+              { role: "system", content: "You are a " + curRole + ". Give concise, expert solutions." },
+              { role: "user", content: p }
+            ]
+          })
+        });
+        const data = await res.json();
+        out.innerText = data.choices[0].message.content;
+      } catch (e) {
+        out.innerText = "Error: " + e.message;
+      }
+    }
+
+    function switchPane(id) {
+      ['studio', 'roles', 'keys'].forEach(p => {
+        document.getElementById('pane-' + p).style.display = (p === id ? 'block' : 'none');
+      });
+      document.querySelectorAll('.nav-btn').forEach((b, i) => {
+        b.classList.toggle('active', ['studio', 'roles', 'keys'][i] === id);
+      });
+    }
+
+    function promptInstall() {
+      alert("To install on your Galaxy S10:\n\n1. Tap the 3 dots [ ⋮ ] in Samsung Internet or Chrome.\n2. Tap 'Install app' or 'Add to Home screen'.\n\nAI Endurance will appear as a native app icon on your phone!");
     }
   </script>
 </body>
