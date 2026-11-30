@@ -3508,12 +3508,18 @@ function closeTryFreeModal() {
   if (modal) modal.style.display = 'none';
 }
 
+var tfShareStartTime = 0;
+var tfIsSharing = false;
+
 function tfTriggerShare() {
+  tfShareStartTime = Date.now();
+  tfIsSharing = true;
+
   var shareUrl = "https://gmitch12967-crypto.github.io/hammer-comic.html";
   var fbShareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl);
   
-  // 1-Click Facebook Share Dialog
-  window.open(fbShareUrl, "_blank", "width=600,height=500,menubar=no,toolbar=no,status=no");
+  // 1-Click Facebook Share Dialog popup
+  window.open(fbShareUrl, "_blank", "width=620,height=580,menubar=no,toolbar=no,status=no");
 
   if (navigator.share) {
     navigator.share({
@@ -3523,26 +3529,68 @@ function tfTriggerShare() {
     }).catch(function() {});
   }
 
-  // Bypass countdown immediately upon 1-click share
-  clearInterval(tfTimer);
-  tfSecondsLeft = 0;
-  var freeBtn = document.getElementById('tfModalFreeBtn');
   var shareBtn = document.getElementById('tfModalShareBtn');
   if (shareBtn) {
-    shareBtn.style.background = 'rgba(16, 185, 129, 0.2)';
-    shareBtn.style.color = '#34d399';
-    shareBtn.style.border = '1px solid #10b981';
-    shareBtn.innerHTML = '✓ Shared! Countdown Bypassed';
+    shareBtn.disabled = true;
+    shareBtn.style.cursor = 'wait';
+    shareBtn.style.background = 'rgba(234, 179, 8, 0.15)';
+    shareBtn.style.color = '#fbbf24';
+    shareBtn.style.border = '1px solid #f59e0b';
+    shareBtn.innerHTML = '⏳ Verifying share... Return here after posting';
   }
-  if (freeBtn) {
-    freeBtn.disabled = false;
-    freeBtn.style.cursor = 'pointer';
-    freeBtn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
-    freeBtn.style.color = '#ffffff';
-    freeBtn.style.border = '1px solid #34d399';
-    freeBtn.style.boxShadow = '0 4px 16px rgba(16, 185, 129, 0.45)';
-    freeBtn.innerHTML = '⚡ Unlocked! Launch Free Web Tool Now &rarr;';
-  }
+
+  // Verification listener: checks elapsed time when user returns to this window
+  var verifyReturn = function() {
+    if (!tfIsSharing) return;
+    var elapsedSeconds = (Date.now() - tfShareStartTime) / 1000;
+
+    // Minimum time required to actually review and click "Post to Facebook" is 5 seconds
+    if (elapsedSeconds >= 5) {
+      tfIsSharing = false;
+      window.removeEventListener('focus', verifyReturn);
+      clearInterval(tfTimer);
+      tfSecondsLeft = 0;
+
+      if (shareBtn) {
+        shareBtn.style.cursor = 'default';
+        shareBtn.style.background = 'rgba(16, 185, 129, 0.2)';
+        shareBtn.style.color = '#34d399';
+        shareBtn.style.border = '1px solid #10b981';
+        shareBtn.innerHTML = '✓ Share Verified! Countdown Bypassed';
+      }
+
+      var freeBtn = document.getElementById('tfModalFreeBtn');
+      if (freeBtn) {
+        freeBtn.disabled = false;
+        freeBtn.style.cursor = 'pointer';
+        freeBtn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
+        freeBtn.style.color = '#ffffff';
+        freeBtn.style.border = '1px solid #34d399';
+        freeBtn.style.boxShadow = '0 4px 16px rgba(16, 185, 129, 0.45)';
+        freeBtn.innerHTML = '⚡ Verified! Launch Free Web Tool Now &rarr;';
+      }
+    } else {
+      // User closed the share dialog too quickly without posting!
+      if (shareBtn) {
+        shareBtn.style.background = 'rgba(239, 68, 68, 0.15)';
+        shareBtn.style.color = '#f87171';
+        shareBtn.style.border = '1px solid #ef4444';
+        shareBtn.innerHTML = '⚠️ Share not completed. Please post on Facebook to skip';
+        setTimeout(function() {
+          if (shareBtn && tfSecondsLeft > 0) {
+            shareBtn.disabled = false;
+            shareBtn.style.cursor = 'pointer';
+            shareBtn.style.background = 'rgba(168, 85, 247, 0.15)';
+            shareBtn.style.color = '#c084fc';
+            shareBtn.style.border = '1px solid #a855f7';
+            shareBtn.innerHTML = '📢 Share Once on Social Media to Skip Timer &rarr;';
+          }
+        }, 3000);
+      }
+    }
+  };
+
+  window.addEventListener('focus', verifyReturn);
 }
 
 function tfLaunchTool() {
