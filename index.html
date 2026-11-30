@@ -3509,23 +3509,31 @@ function closeTryFreeModal() {
 }
 
 function tfTriggerShare() {
-  var shareText = "A hammer doesn't hold the nail while it does its job — why should your software? Check out 30+ zero-cloud offline tools:";
   var shareUrl = "https://gmitch12967-crypto.github.io/hammer-comic.html";
+  var fbShareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl);
+  
+  // 1-Click Facebook Share Dialog
+  window.open(fbShareUrl, "_blank", "width=600,height=500,menubar=no,toolbar=no,status=no");
 
   if (navigator.share) {
     navigator.share({
-      title: "Sovereign Micro Tools",
-      text: shareText,
+      title: "A Hammer Doesn't Hold The Nail While Doing Its Job",
+      text: "A hammer doesn't hold the nail while it does its job — why should your software? Zero-cloud local file tools:",
       url: shareUrl
     }).catch(function() {});
-  } else {
-    window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl), "_blank");
   }
 
-  // Bypass countdown immediately on share
+  // Bypass countdown immediately upon 1-click share
   clearInterval(tfTimer);
   tfSecondsLeft = 0;
   var freeBtn = document.getElementById('tfModalFreeBtn');
+  var shareBtn = document.getElementById('tfModalShareBtn');
+  if (shareBtn) {
+    shareBtn.style.background = 'rgba(16, 185, 129, 0.2)';
+    shareBtn.style.color = '#34d399';
+    shareBtn.style.border = '1px solid #10b981';
+    shareBtn.innerHTML = '✓ Shared! Countdown Bypassed';
+  }
   if (freeBtn) {
     freeBtn.disabled = false;
     freeBtn.style.cursor = 'pointer';
@@ -3533,7 +3541,7 @@ function tfTriggerShare() {
     freeBtn.style.color = '#ffffff';
     freeBtn.style.border = '1px solid #34d399';
     freeBtn.style.boxShadow = '0 4px 16px rgba(16, 185, 129, 0.45)';
-    freeBtn.innerHTML = '⚡ Verified! Launch Free Web Tool Now &rarr;';
+    freeBtn.innerHTML = '⚡ Unlocked! Launch Free Web Tool Now &rarr;';
   }
 }
 
