@@ -1,10 +1,8 @@
-// Sovereign Tech - Offline PWA Service Worker (v6-network-first-html)
-const CACHE_NAME = 'sovereign-offline-v6';
+// Sovereign Tech - Offline PWA Service Worker (v7-zero-vault-cache)
+const CACHE_NAME = 'sovereign-offline-v7';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
-  '/panel.html',
-  '/panel-manifest.json',
   '/checkout.html',
   '/cleaner/',
   '/cleaner/index.html',
@@ -36,13 +34,11 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // Never intercept live analytics, Payhip, or external origins
-  if (url.origin !== self.location.origin) {
+  // Never intercept external origins or the encrypted Founder Vault shell
+  if (url.origin !== self.location.origin || url.pathname === '/panel.html' || url.pathname === '/panel-manifest.json') {
     return;
   }
 
-  // Network-first for HTML pages so Galaxy S10 always gets updates immediately when online,
-  // while falling back cleanly to cache when offline.
   const isHtml = event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
   if (isHtml) {
     event.respondWith(
@@ -57,7 +53,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for static icons/manifests
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       const fetchPromise = fetch(event.request).then((networkResponse) => {
