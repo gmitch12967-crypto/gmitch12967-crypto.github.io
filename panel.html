@@ -2,799 +2,900 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Sovereign Founder Command Hub</title>
-  <meta name="description" content="Dedicated standalone Master Control Panel for Sovereign Tech Founder. Full device authority, catalog retail pricing, and 100% free owner access.">
-  <meta property="og:title" content="Sovereign Founder Command Hub — Sovereign Tech">
-  <meta property="og:description" content="Master Control Panel for Sovereign Tech Founder. Catalog retail pricing with 100% free owner access.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://gmitch12967-crypto.github.io/panel.html">
-  <meta property="og:image" content="https://gmitch12967-crypto.github.io/cleaner/icon-512.png">
+  <meta name="description" content="Master Control Panel for Sovereign Tech Founder. Full 35-tool suite, GA4 & Payhip live command, and Galaxy S10 privacy hub.">
   <link rel="manifest" href="./panel-manifest.json">
-  <meta name="theme-color" content="#0b1120">
+  <meta name="theme-color" content="#070b14">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./cleaner/icon-192.png">
-  <!-- Sovereign Tech Privacy-First Live Web Counter (Zero-Cookie, Zero-PII) -->
-  <script src="https://cdn.counter.dev/script.js" data-id="e17fc30a-5210-435d-9c71-b5ebfc373834" data-utcoffset="-5"></script>
   <style>
     :root {
-      --bg: #0b1120;
-      --card-bg: #0f172a;
-      --card-inner: #1e293b;
-      --border: #334155;
+      --bg: #070b14;
+      --card: #0d1527;
+      --card-2: #111c33;
+      --border: #1e293b;
       --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
       --emerald: #10b981;
-      --gold: #f59e0b;
+      --amber: #f59e0b;
       --rose: #f43f5e;
+      --indigo: #6366f1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
+    html, body {
+      height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 16px 14px 90px 14px;
-      line-height: 1.5;
-      user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
     }
-    .header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    #app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-width: 720px;
+      margin: 0 auto;
     }
-    .header-brand { display: flex; align-items: center; gap: 10px; }
-    .header-brand h1 { font-size: 17px; font-weight: 800; color: #fff; letter-spacing: 0.04em; }
-    .header-brand p { font-size: 11px; color: var(--emerald); font-weight: 700; text-transform: uppercase; }
+    header {
+      background: rgba(13, 21, 39, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.03em; color: #fff; }
+    .brand p { font-size: 10.5px; color: var(--emerald); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .device-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 14px 24px 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    footer.nav-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #0a1020;
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      flex-shrink: 0;
+    }
+    footer.nav-bar button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 10px 4px;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer.nav-bar button .nav-ic { font-size: 18px; line-height: 1; }
+    footer.nav-bar button.active {
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+      border-top: 2px solid var(--cyan);
+    }
 
-    /* Install Banner */
-    .install-bar {
-      background: linear-gradient(135deg, #0284c7, #10b981);
-      border-radius: 14px; padding: 14px 16px; margin-bottom: 18px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
     }
-    .install-bar span { font-size: 13.5px; font-weight: 800; color: #fff; display: block; }
-    .install-bar small { font-size: 11px; color: #e0f2fe; }
-    .install-btn {
-      background: #0b1120; color: #34d399; border: 1.5px solid #34d399;
-      padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 12px;
-      cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    }
-
-    /* Founder Card */
-    .founder-card {
-      background: linear-gradient(145deg, #09261a 0%, #0f172a 100%);
+    .card-hero {
+      background: linear-gradient(145deg, #09261a 0%, #0d1527 100%);
       border: 1.5px solid var(--emerald);
-      border-radius: 14px; padding: 18px; margin-bottom: 20px;
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.2);
     }
-    .founder-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .founder-name { font-size: 18px; font-weight: 800; color: #fff; }
-    .founder-badge-pill {
-      background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981;
-      padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800;
-      letter-spacing: 0.04em;
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .founder-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: rgba(15, 23, 42, 0.8); padding: 12px; border-radius: 10px; font-size: 11.5px;
-    }
-    .founder-grid div span { color: var(--text-muted); display: block; font-size: 10px; }
-    .founder-grid div strong { color: #f8fafc; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
 
-    /* Founder Privilege Alert */
-    .privilege-banner {
-      background: rgba(245, 158, 11, 0.12); border: 1px solid var(--gold); border-radius: 12px;
-      padding: 12px 14px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+    .install-banner {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .privilege-icon { font-size: 24px; }
-    .privilege-text strong { color: var(--gold); font-size: 12.5px; display: block; }
-    .privilege-text span { font-size: 11px; color: #cbd5e1; }
-
-    /* Search & Filter Bar */
-    .search-box {
-      width: 100%; background: #1e293b; border: 1px solid #334155; border-radius: 10px;
-      padding: 10px 14px; color: #fff; font-size: 13px; margin-bottom: 14px; outline: none;
+    .install-banner strong { font-size: 13px; color: #fff; display: block; }
+    .install-banner small { font-size: 11px; color: #e0f2fe; }
+    .install-btn {
+      background: #070b14;
+      color: #34d399;
+      border: 1.5px solid #34d399;
+      border-radius: 10px;
+      padding: 9px 14px;
+      min-height: 44px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .search-box:focus { border-color: var(--accent); }
 
-    /* Filter Tabs */
-    .category-tabs {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px;
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(7, 11, 20, 0.55);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 11.5px;
+    }
+    .stat-grid span { display: block; font-size: 10px; color: var(--muted); }
+    .stat-grid strong { color: #f8fafc; }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .action-tile {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 12px;
+      min-height: 82px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .action-tile:active { transform: scale(0.98); border-color: var(--cyan); }
+    .action-tile .t-ic { font-size: 20px; }
+    .action-tile .t-name { font-size: 13px; font-weight: 800; color: #fff; }
+    .action-tile .t-desc { font-size: 11px; color: var(--muted); }
+
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 11px 14px;
+      cursor: pointer;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #070b14;
+    }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .link-stack { display: flex; flex-direction: column; gap: 9px; }
+    .link-row {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-height: 54px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .link-row:active { border-color: var(--cyan); }
+    .link-row strong { font-size: 13px; color: #fff; display: block; }
+    .link-row small { font-size: 11px; color: var(--muted); display: block; }
+    .pill-go {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      min-height: 44px;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+
+    .cat-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
-    .category-tabs::-webkit-scrollbar { display: none; }
-    .cat-tab {
-      background: #1e293b; color: var(--text-muted); border: 1px solid #334155; border-radius: 8px;
-      padding: 6px 12px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 13px;
+      min-height: 38px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
     }
-    .cat-tab.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
-
-    /* Action Grid */
-    .section-title { font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
-    .action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 22px; }
-    .action-card {
-      background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; text-decoration: none; color: inherit; display: block;
-      cursor: pointer; transition: all 0.15s ease;
-    }
-    .action-card:active { border-color: var(--accent); background: #131d31; transform: scale(0.98); }
-    .action-icon { font-size: 24px; margin-bottom: 6px; }
-    .action-name { font-size: 13px; font-weight: 700; color: #fff; }
-    .action-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-
-    /* Product Launcher List */
-    .product-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
-    .product-row {
-      background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
-      text-decoration: none; color: inherit; transition: all 0.15s ease; flex-wrap: wrap; gap: 10px;
-    }
-    .product-row:active { background: #131d31; border-color: var(--emerald); transform: scale(0.99); }
-    .product-info { flex: 1; min-width: 200px; }
-    .product-info strong { font-size: 13.5px; color: #fff; display: block; margin-bottom: 2px; }
-    .product-info span { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 6px; }
-    
-    /* Price display badges */
-    .price-pill-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .retail-badge {
-      font-size: 11px; font-weight: 800; color: #94a3b8; background: #1e293b;
-      padding: 2px 8px; border-radius: 6px; border: 1px solid #334155; font-family: Consolas, monospace;
-    }
-    .founder-free-badge {
-      font-size: 10px; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.16);
-      padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.4);
-      letter-spacing: 0.03em;
+    .cat-pill.active {
+      background: var(--cyan);
+      color: #070b14;
+      border-color: var(--cyan);
     }
 
-    .launch-tag {
-      background: linear-gradient(135deg, #059669, #10b981); color: #fff; font-size: 11px; font-weight: 800;
-      padding: 8px 14px; border-radius: 8px; border: 1px solid #34d399;
-      white-space: nowrap; text-align: center; box-shadow: 0 4px 12px rgba(16,185,129,0.3);
+    .tool-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .download-tag {
-      background: linear-gradient(135deg, #0284c7, #38bdf8); color: #0b1120; font-size: 11px; font-weight: 800;
-      padding: 8px 14px; border-radius: 8px; border: 1px solid #38bdf8;
-      white-space: nowrap; text-align: center; box-shadow: 0 4px 12px rgba(56,189,248,0.3);
+    .tool-main {
+      flex: 1;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+    }
+    .tool-main strong { font-size: 13px; color: #fff; display: block; }
+    .tool-meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+    .price-tag {
+      font-size: 10.5px;
+      font-family: Consolas, monospace;
+      color: var(--muted);
+      background: #1e293b;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .free-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .star-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--amber);
+      border-radius: 10px;
+      min-width: 44px;
+      min-height: 44px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .open-btn {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
     }
 
-    /* Modals */
-    .modal {
-      display: none; position: fixed; inset: 0;
-      background: rgba(11, 17, 32, 0.88); backdrop-filter: blur(8px);
-      align-items: center; justify-content: center; padding: 16px; z-index: 99999;
+    .exif-box {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
     }
-    .modal-box {
-      background: #0f172a; border: 1.5px solid var(--accent); border-radius: 18px;
-      padding: 22px; max-width: 420px; width: 100%; text-align: center;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.8); max-height: 90vh; overflow-y: auto;
+    .exif-item {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      color: #34d399;
+    }
+    .note-amber {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: #fde68a;
+      margin-bottom: 12px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #059669;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 9999;
+      white-space: nowrap;
     }
   </style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
-
-  <!-- Top Header -->
-  <header class="header">
-    <div class="header-brand">
-      <div>
+  <div id="app">
+    <header>
+      <div class="brand">
         <h1>SOVEREIGN TECH</h1>
-        <p>Founder Mobile Control Panel</p>
+        <p>Founder Command Hub v2.0</p>
       </div>
-    </div>
-    <div style="font-size:11px; background:#1e293b; color:#34d399; padding:4px 10px; border-radius:999px; border:1px solid #10b981; font-weight:700;">
-      👑 S10+ Master Device
-    </div>
-  </header>
+      <div class="device-pill" id="devicePill">Galaxy S10 Master</div>
+    </header>
 
-  <!-- PWA Install Banner -->
-  <div id="panelInstallBar" class="install-bar">
-    <div>
-      <span>📲 Install App to S10+ Home Screen</span>
-      <small>Permanent standalone app icon with instant offline access</small>
-    </div>
-    <button id="btnInstallPanel" class="install-btn" onclick="triggerAppInstall()">INSTALL APP</button>
-  </div>
+    <main id="content"></main>
 
-  <!-- Founder Identity Card -->
-  <div class="founder-card">
-    <div class="founder-card-top">
-      <div>
-        <div class="founder-name">Sovereign Founder</div>
-        <div style="font-size:11px; color:#94a3b8;">Principal Software Architect &bull; Master Hardware Authority</div>
-      </div>
-      <span class="founder-badge-pill">FOUNDER PERPETUAL</span>
-    </div>
-
-    <div class="founder-grid">
-      <div><span>Access Scope:</span> <strong>All 29 Products 100% Free</strong></div>
-      <div><span>Pricing View:</span> <strong>Public Retail Tags Visible</strong></div>
-      <div><span>Device Status:</span> <strong>S10+ Authenticated</strong></div>
-      <div><span>Payment Prompt:</span> <strong>Bypassed ($0.00 Founder)</strong></div>
-    </div>
-  </div>
-
-  <!-- Founder Privilege Notice -->
-  <div class="privilege-banner">
-    <div class="privilege-icon">👑</div>
-    <div class="privilege-text">
-      <strong>Founder Master Authority Active</strong>
-      <span>You see the full public retail price for each tool below, but your device is permanently exempted from payment. Tap any product to launch or download 100% free.</span>
-    </div>
-  </div>
-
-  <!-- Quick Management Controls -->
-  <div class="section-title">
-    <span>⚡ Quick Management Controls</span>
-  </div>
-  <div class="action-grid">
-    <div class="action-card" onclick="openTesterModal()">
-      <div class="action-icon">🧪</div>
-      <div class="action-name">Appoint Tester</div>
-      <div class="action-desc">Display QR or invite link</div>
-    </div>
-    <a href="./badge.html?founder=true&auth=SOVEREIGN-FOUNDER-2026" class="action-card">
-      <div class="action-icon">💻</div>
-      <div class="action-name">Device Pairing</div>
-      <div class="action-desc">Pair Laptop / desktop screens</div>
-    </a>
-    <a href="https://counter.dev/dashboard.html?user=sovereigntech-hq" target="_blank" rel="noopener" class="action-card">
-      <div class="action-icon">📊</div>
-      <div class="action-name">Live Traffic</div>
-      <div class="action-desc">Real-time visitor analytics</div>
-    </a>
-    <a href="./index.html?founder=true&auth=SOVEREIGN-FOUNDER-2026" class="action-card">
-      <div class="action-icon">🏪</div>
-      <div class="action-name">Live Storefront</div>
-      <div class="action-desc">Browse store with Free Founder Access</div>
-    </a>
-  </div>
-
-  <!-- Direct Standalone Packages -->
-  <div class="section-title">
-    <span>📦 Flagship Standalone Downloads (Direct Founder Access)</span>
-  </div>
-  <div class="product-list" style="margin-bottom: 22px;">
-    <a href="https://payhip.com/product/download/6zYQJErbzq" class="product-row" download>
-      <div class="product-info">
-        <strong>Sovereign Care™ Pro (Desktop Standalone .ZIP)</strong>
-        <span>1-Click PC Cleaner, RAM Purge &amp; Watchdog (.exe package)</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Public Retail: $49.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER ($0)</span>
-        </div>
-      </div>
-      <span class="download-tag">⬇️ DIRECT DOWNLOAD</span>
-    </a>
-    <a href="./cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row">
-      <div class="product-info">
-        <strong>Sovereign Care™ Pro (Web Workstation Edition)</strong>
-        <span>Full Web Suite with Active Memory Watchdog Unlocked</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Public Retail: $49.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER ($0)</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ OPEN FULL PRO &rarr;</span>
-    </a>
-  </div>
-
-  <!-- Complete Catalog Header -->
-  <div class="section-title">
-    <span>🚀 Complete Sovereign Product Suite (All 29 Tools)</span>
-    <span style="font-size:11px; color:#34d399; font-weight:700;">29 Products</span>
-  </div>
-
-  <!-- Search & Category Filters -->
-  <input type="text" id="toolSearch" class="search-box" placeholder="🔍 Search any product, tool, or price..." oninput="filterTools()">
-  <div class="category-tabs">
-    <button class="cat-tab active" onclick="setCategory('all', this)">All Products (29)</button>
-    <button class="cat-tab" onclick="setCategory('privacy', this)">System &amp; Privacy</button>
-    <button class="cat-tab" onclick="setCategory('business', this)">Business &amp; Finance</button>
-    <button class="cat-tab" onclick="setCategory('document', this)">PDF &amp; Documents</button>
-    <button class="cat-tab" onclick="setCategory('media', this)">Media &amp; Utilities</button>
-  </div>
-
-  <!-- Full Products Catalog with Public Retail Prices + Free Founder Launch -->
-  <div class="product-list" id="productList">
-    <!-- System & Privacy -->
-    <a href="./cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="privacy">
-      <div class="product-info">
-        <strong>Sovereign Care™ Pro Workstation</strong>
-        <span>System Optimizer &bull; Memory Purge &bull; Zero-Cloud Airgap</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $49.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/photo-privacy-cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="privacy">
-      <div class="product-info">
-        <strong>Photo Privacy Cleaner (EXIF &amp; GPS Scrubber)</strong>
-        <span>Wipe Camera Metadata, GPS Geotags &amp; Device Serial #s</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/photo-redactor/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="privacy">
-      <div class="product-info">
-        <strong>Permanent Photo Privacy Redactor</strong>
-        <span>Blackout Sensitive Faces, Badges, Credit Cards &amp; PII</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/heic-jpg-converter/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="privacy">
-      <div class="product-info">
-        <strong>HEIC &amp; WebP to Clean JPG Converter</strong>
-        <span>Fast Offline Photo Converter with Metadata Stripping</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $7.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./guides/windows-pc-privacy-cleanup.html?founder=true" class="product-row" data-cat="privacy">
-      <div class="product-info">
-        <strong>Windows PC Privacy &amp; Maintenance Field Guide</strong>
-        <span>Complete Manual &bull; Zero-Cloud Enterprise Standards</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $14.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-
-    <!-- Business & Finance -->
-    <a href="./tools/hipaa-pii-redactor/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="business">
-      <div class="product-info">
-        <strong>HIPAA &amp; Legal PII Redactor</strong>
-        <span>Auto-Scrub SSNs, Patient Records, Financial Details &amp; Names</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $49.00</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/receipt-cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="business">
-      <div class="product-info">
-        <strong>Tax Receipt Privacy Scrubber</strong>
-        <span>Sanitize Expense Slips, Crop Invoices &amp; Redact CC Info</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/ats-resume-checker/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="business">
-      <div class="product-info">
-        <strong>ATS Resume Keyword Studio</strong>
-        <span>AI Keyword Density Analyzer &bull; Private Client-Side Scoring</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $29.00</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/invoice-maker/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="business">
-      <div class="product-info">
-        <strong>Freelance Invoice &amp; Receipt Generator</strong>
-        <span>Zero-Subscription Clean PDF Billing &bull; Tax Auto-Calc</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $14.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/quote-maker/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="business">
-      <div class="product-info">
-        <strong>Contractor &amp; Job Quote Estimator</strong>
-        <span>Generate Professional Client Estimates in Seconds</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $12.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/bank-csv-summary/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="business">
-      <div class="product-info">
-        <strong>Bank CSV Expense Summary Analyzer</strong>
-        <span>Local Offline Bank Statement Totals &bull; Category Tally</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/csv-cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="business">
-      <div class="product-info">
-        <strong>Clean Spreadsheet CSV Tool</strong>
-        <span>Strip Ghost Rows, Trailing Commas &amp; BOM Headers</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/csv-global-fixer/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="business">
-      <div class="product-info">
-        <strong>International CSV Delimiter &amp; Date Fixer</strong>
-        <span>Convert Semicolons to Commas &bull; Standardize Dates</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/email-list-cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="business">
-      <div class="product-info">
-        <strong>Bulk Email List Sanitizer</strong>
-        <span>Deduplicate Leads, Validate Syntax &amp; Remove Spam Traps</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $12.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/text-diff/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="business">
-      <div class="product-info">
-        <strong>Contract Text Diff Comparator</strong>
-        <span>Side-by-Side Redline Diff &bull; Track Contract Clause Changes</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $14.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-
-    <!-- PDF & Documents -->
-    <a href="./tools/pdf-password-protector/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="document">
-      <div class="product-info">
-        <strong>Offline PDF Password Protector</strong>
-        <span>128-bit AES Local Encryption &bull; Prevent Unauthorized Opens</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $12.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/pdf-combiner/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="document">
-      <div class="product-info">
-        <strong>PDF Combiner &amp; Page Splitter</strong>
-        <span>Merge Multiple PDFs into 1 File &bull; Reorder Pages Locally</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/pdf-shrinker/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="document">
-      <div class="product-info">
-        <strong>PDF File Compressor &amp; Shrinker</strong>
-        <span>Reduce Large Scans for Email &bull; Zero Quality Loss</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/pdf-signer/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="document">
-      <div class="product-info">
-        <strong>Offline PDF Signer &amp; Date Stamper</strong>
-        <span>Sign Contracts with Touch or Pen &bull; Add Secure Initials</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $12.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/qr-sign-maker/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="document">
-      <div class="product-info">
-        <strong>Forever Static QR &amp; Wi-Fi Sign Maker</strong>
-        <span>Zero-Redirect Printable QR Table Tents &amp; Wi-Fi Signs</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $7.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/address-label-sheet/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="document">
-      <div class="product-info">
-        <strong>Peel-and-Stick Address Label Sheet Generator</strong>
-        <span>Format 30-up Avery 5160 Labels Instantly</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $7.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/id-card-sheet/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="document">
-      <div class="product-info">
-        <strong>Official ID Card Print Sheet Formatter</strong>
-        <span>Print-Ready Dual-Sided ID Cards on Standard 8.5x11</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/passport-photo/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="document">
-      <div class="product-info">
-        <strong>Passport &amp; Visa 2x2 Photo Framer</strong>
-        <span>Official Biometric 2x2 Inch Crop Grid &bull; Printable Sheet</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-
-    <!-- Media & Utilities -->
-    <a href="./tools/image-shrinker/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="media">
-      <div class="product-info">
-        <strong>Image Resizer &amp; Megabyte Shrinker</strong>
-        <span>Fast Multi-File Batch Compressor for Web &amp; Attachments</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $7.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/batch-watermarker/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="media">
-      <div class="product-info">
-        <strong>Bulk Proof &amp; Copyright Watermarker</strong>
-        <span>Stamp Copyrights &amp; Draft Watermarks on Batches of Photos</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/audio-converter/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="media">
-      <div class="product-info">
-        <strong>Local Audio Format Converter</strong>
-        <span>Convert WAV, MP3, M4A, OGG &bull; Clean In-Browser Transcoding</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $9.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./tools/video-joiner/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="media">
-      <div class="product-info">
-        <strong>Video Clip Merger &amp; Joiner</strong>
-        <span>Combine Short Video Takes into 1 File &bull; Zero Server Uploads</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $12.99</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-    <a href="./endurance/?founder=true&key=SOVEREIGN-FOUNDER-2026" class="product-row" data-cat="media">
-      <div class="product-info">
-        <strong>AI Endurance 24-Worker Multi-Agent Fleet</strong>
-        <span>Autonomous Relay Engine &bull; Zero Paid Credits Cluster</span>
-        <div class="price-pill-row">
-          <span class="retail-badge">Retail: $299.00</span>
-          <span class="founder-free-badge">FREE FOR FOUNDER</span>
-        </div>
-      </div>
-      <span class="launch-tag">⚡ LAUNCH PRO</span>
-    </a>
-  </div>
-
-  <!-- Appoint Tester Modal -->
-  <div id="testerModal" class="modal">
-    <div class="modal-box">
-      <h3 style="font-size:17px; color:var(--accent); margin-bottom:6px;">🧪 Appoint Authorized Beta Tester</h3>
-      <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Hold this screen up for your tester to scan, or copy the invite link:</p>
-      
-      <div style="background:#fff; padding:14px; border-radius:12px; display:inline-block; margin-bottom:14px; box-shadow:0 4px 16px rgba(0,0,0,0.4);">
-        <div id="modalTesterQr"></div>
-      </div>
-
-      <button onclick="copyTesterLink()" style="width:100%; background:var(--accent); color:#0b1120; border:none; padding:11px; border-radius:10px; font-weight:800; font-size:13px; margin-bottom:8px; cursor:pointer;">
-        📋 COPY TESTER INVITE LINK
+    <footer class="nav-bar" role="tablist">
+      <button id="tab-cmd" class="active" type="button" onclick="setActiveTab('cmd')">
+        <span class="nav-ic">⚡</span>
+        <span>Command</span>
       </button>
-      <button onclick="closeTesterModal()" style="width:100%; background:transparent; border:1px solid #475569; color:#94a3b8; padding:8px; border-radius:10px; font-size:12px; cursor:pointer;">
-        Close
+      <button id="tab-priv" type="button" onclick="setActiveTab('priv')">
+        <span class="nav-ic">🛡️</span>
+        <span>Privacy</span>
       </button>
-    </div>
+      <button id="tab-tools" type="button" onclick="setActiveTab('tools')">
+        <span class="nav-ic">🧰</span>
+        <span>Tools (35)</span>
+      </button>
+      <button id="tab-share" type="button" onclick="setActiveTab('share')">
+        <span class="nav-ic">📤</span>
+        <span>Share</span>
+      </button>
+    </footer>
   </div>
 
-  <!-- Install Instructions Modal -->
-  <div id="installGuideModal" class="modal">
-    <div class="modal-box" style="text-align:left;">
-      <h3 style="font-size:17px; color:#fff; margin-bottom:6px; text-align:center;">📲 Add Control Panel to S10+</h3>
-      <p style="font-size:12px; color:var(--text-muted); text-align:center; margin-bottom:14px;">
-        Google's in-app viewer blocks the installation menu. Tap below to launch directly in your real phone browser:
-      </p>
-
-      <!-- Action: 1-Tap Copy Link -->
-      <button onclick="copyPanelUrl()" style="width:100%; display:flex; align-items:center; justify-content:space-between; background:linear-gradient(135deg, #0284c7, #10b981); color:#fff; border:none; padding:14px 16px; border-radius:12px; margin-bottom:12px; font-weight:800; font-size:13.5px; cursor:pointer; box-shadow:0 4px 14px rgba(2,132,199,0.4);">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-size:22px;">📋</span>
-          <div style="text-align:left;">
-            <div id="copyBtnTitle" style="color:#fff;">1-Tap Copy Link to Clipboard</div>
-            <div id="copyBtnSub" style="font-size:11px; color:#e0f2fe; font-weight:500;">Copies URL to paste in Samsung Internet / Chrome</div>
-          </div>
-        </div>
-        <span style="font-size:16px;">TAP 📋</span>
-      </button>
-
-      <!-- Easy 2-Step Guide -->
-      <div style="background:#1e293b; border:1px solid #334155; border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:12px; line-height:1.5;">
-        <strong style="color:var(--accent); display:block; margin-bottom:6px;">Next: Open in Your Real Phone Browser</strong>
-        1. Tap the <strong>Copy Link</strong> button above.<br>
-        2. Open <strong>Samsung Internet</strong> (purple planet icon) or <strong>Chrome</strong>.<br>
-        3. Tap the address bar at the top, select <strong>Paste</strong> and press Enter.<br>
-        4. Tap <strong>[ ≡ ]</strong> or <strong>[ ⋮ ]</strong> &rarr; <strong>"Add to Home screen"</strong>.
-      </div>
-
-      <button onclick="closeInstallGuideModal()" style="width:100%; background:transparent; border:1px solid #475569; color:#94a3b8; padding:8px; border-radius:10px; font-size:12px; cursor:pointer;">
-        Close Modal
-      </button>
-    </div>
-  </div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    // Stamp Founder identity permanently into localStorage across this device
-    try {
-      localStorage.setItem('sovereign_founder_authenticated', 'true');
-      localStorage.setItem('sovereign_pro_license', 'FOUNDER_LIFETIME');
-      localStorage.setItem('sovereign_founder_pin', '2026');
-      const fData = {
-        role: 'FOUNDER',
-        title: 'Founder & Principal Architect',
-        status: 'Active Perpetual Authority',
-        grantedAt: Date.now(),
-        deviceId: 'S10-FOUNDER-MASTER'
+    (function () {
+      'use strict';
+
+      // Stamp Founder Identity in localStorage
+      try {
+        localStorage.setItem('sovereign_founder_authenticated', 'true');
+        localStorage.setItem('sovereign_pro_license', 'FOUNDER_LIFETIME');
+        localStorage.setItem('sovereign_founder_pin', '2026');
+        localStorage.setItem('sovereign_identity', JSON.stringify({
+          role: 'FOUNDER',
+          title: 'Founder & Principal Architect',
+          status: 'Active Perpetual Authority',
+          grantedAt: Date.now(),
+          deviceId: 'S10-FOUNDER-MASTER'
+        }));
+      } catch (e) {}
+
+      // Register offline-capable Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+
+      var deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (currentTab === 'cmd') renderCurrentTab();
+      });
+
+      function isStandalone() {
+        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      }
+
+      var TOOLS = [
+        // Privacy & Security (8)
+        { slug: 'photo-privacy-cleaner', name: 'Photo Privacy Cleaner (EXIF & GPS)', cat: 'privacy', price: '$9.99' },
+        { slug: 'photo-redactor', name: 'Permanent Photo Privacy Redactor', cat: 'privacy', price: '$9.99' },
+        { slug: 'document-redactor', name: 'Air-Gapped Document Redactor', cat: 'privacy', price: '$19.99' },
+        { slug: 'hipaa-pii-redactor', name: 'HIPAA & Legal PII Redactor', cat: 'privacy', price: '$49.00' },
+        { slug: 'scam-link-decrypter', name: 'Scam & Phishing Link Decrypter', cat: 'privacy', price: '$9.99' },
+        { slug: 'decloud-folder-restorer', name: 'OneDrive De-Cloud Folder Restorer', cat: 'privacy', price: '$12.99' },
+        { slug: 'hash-manifest', name: 'Cryptographic Hash Manifest Generator', cat: 'privacy', price: '$14.99' },
+        { slug: 'heic-jpg-converter', name: 'HEIC & WebP to Clean JPG Converter', cat: 'privacy', price: '$7.99' },
+
+        // Business & Finance (13)
+        { slug: 'subscription-destroyer', name: 'Subscription Destroyer & Recurring Audit', cat: 'business', price: '$12.99' },
+        { slug: 'bank-statement-extractor', name: 'Bank Statement PDF to CSV Extractor', cat: 'business', price: '$14.99' },
+        { slug: 'bank-csv-summary', name: 'Bank CSV Expense Summary Analyzer', cat: 'business', price: '$9.99' },
+        { slug: 'rent-roll-normalizer', name: 'Rent Roll CSV Normalizer', cat: 'business', price: '$14.99' },
+        { slug: 'invoice-maker', name: 'Freelance Invoice & Receipt Generator', cat: 'business', price: '$14.99' },
+        { slug: 'quote-maker', name: 'Contractor & Job Quote Estimator', cat: 'business', price: '$12.99' },
+        { slug: 'receipt-cleaner', name: 'Tax Receipt Privacy Scrubber', cat: 'business', price: '$9.99' },
+        { slug: 'csv-cleaner', name: 'Clean Spreadsheet CSV Tool', cat: 'business', price: '$9.99' },
+        { slug: 'csv-global-fixer', name: 'International CSV Delimiter & Date Fixer', cat: 'business', price: '$9.99' },
+        { slug: 'email-list-cleaner', name: 'Bulk Email List Sanitizer', cat: 'business', price: '$12.99' },
+        { slug: 'ats-resume-checker', name: 'ATS Resume Keyword Studio', cat: 'business', price: '$29.00' },
+        { slug: 'resume-anonymizer', name: 'Resume Blind-Hiring Anonymizer', cat: 'business', price: '$14.99' },
+        { slug: 'text-diff', name: 'Contract Text Diff Comparator', cat: 'business', price: '$14.99' },
+
+        // PDF & Documents (9)
+        { slug: 'pdf-password-protector', name: 'Offline PDF Password Protector', cat: 'document', price: '$12.99' },
+        { slug: 'pdf-combiner', name: 'PDF Combiner & Page Splitter', cat: 'document', price: '$9.99' },
+        { slug: 'pdf-shrinker', name: 'PDF File Compressor & Shrinker', cat: 'document', price: '$9.99' },
+        { slug: 'pdf-signer', name: 'Offline PDF Signer & Date Stamper', cat: 'document', price: '$12.99' },
+        { slug: 'bates-stamper', name: 'Multi-Volume Legal Bates Stamper', cat: 'document', price: '$19.99' },
+        { slug: 'qr-sign-maker', name: 'Forever Static QR & Wi-Fi Sign Maker', cat: 'document', price: '$7.99' },
+        { slug: 'address-label-sheet', name: 'Peel-and-Stick Address Label Sheet', cat: 'document', price: '$7.99' },
+        { slug: 'id-card-sheet', name: 'Official ID Card Print Sheet Formatter', cat: 'document', price: '$9.99' },
+        { slug: 'passport-photo', name: 'Passport & Visa 2x2 Photo Framer', cat: 'document', price: '$9.99' },
+
+        // Media & Utilities (5)
+        { slug: 'image-shrinker', name: 'Image Resizer & Megabyte Shrinker', cat: 'media', price: '$7.99' },
+        { slug: 'batch-watermarker', name: 'Bulk Proof & Copyright Watermarker', cat: 'media', price: '$9.99' },
+        { slug: 'duplicate-media-sweeper', name: 'Duplicate Media Sweeper', cat: 'media', price: '$12.99' },
+        { slug: 'audio-converter', name: 'Local Audio Format Converter', cat: 'media', price: '$9.99' },
+        { slug: 'video-joiner', name: 'Video Clip Merger & Joiner', cat: 'media', price: '$12.99' }
+      ];
+
+      var currentTab = 'cmd';
+      var currentCat = 'all';
+      var currentSearch = '';
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () { el.style.display = 'none'; }, 2400);
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return '0 B';
+        var units = ['B', 'KB', 'MB', 'GB'];
+        var v = bytes;
+        var i = 0;
+        while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+        return (i === 0 ? v : v.toFixed(2)) + ' ' + units[i];
+      }
+
+      function getPinned() {
+        try {
+          var raw = localStorage.getItem('sovereign_pinned_tools');
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) { return []; }
+      }
+
+      function savePinned(list) {
+        try { localStorage.setItem('sovereign_pinned_tools', JSON.stringify(list)); } catch (e) {}
+      }
+
+      window.togglePin = function (slug) {
+        var list = getPinned();
+        var idx = list.indexOf(slug);
+        if (idx >= 0) {
+          list.splice(idx, 1);
+          showToast('Removed from Pinned');
+        } else {
+          list.push(slug);
+          showToast('Pinned to Favorites');
+        }
+        savePinned(list);
+        if (currentTab === 'tools') renderToolsList();
       };
-      localStorage.setItem('sovereign_identity', JSON.stringify(fData));
-      localStorage.setItem('sovereign_badge_data', JSON.stringify({
-        role: 'FOUNDER',
-        title: 'Founder & Principal Architect',
-        authKey: 'SOVEREIGN-FOUNDER-2026',
-        createdAt: Date.now()
-      }));
-    } catch(e) {}
 
-    // Tool Filtering
-    let currentCategory = 'all';
+      window.triggerInstall = function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () {
+            deferredPrompt = null;
+            renderCurrentTab();
+          });
+        } else {
+          showToast('Use Browser Menu -> Add to Home screen');
+        }
+      };
 
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      filterTools();
-    }
+      window.forceRefreshHub = async function () {
+        showToast('Checking for latest Founder Hub...');
+        try {
+          if ('caches' in window) {
+            var keys = await caches.keys();
+            await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+          }
+          if ('serviceWorker' in navigator) {
+            var regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map(function (r) { return r.unregister(); }));
+          }
+        } catch (e) {}
+        window.location.reload();
+      };
 
-    function filterTools() {
-      const q = document.getElementById('toolSearch').value.toLowerCase().trim();
-      const rows = document.querySelectorAll('#productList .product-row');
-      rows.forEach(r => {
-        const cat = r.getAttribute('data-cat');
-        const text = r.innerText.toLowerCase();
-        const matchesCat = currentCategory === 'all' || cat === currentCategory;
-        const matchesSearch = !q || text.includes(q);
-        r.style.display = (matchesCat && matchesSearch) ? 'flex' : 'none';
-      });
-    }
+      window.copyText = function (text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Copied ' + label);
+          }).catch(function () {
+            prompt('Copy ' + label + ':', text);
+          });
+        } else {
+          prompt('Copy ' + label + ':', text);
+        }
+      };
 
-    // PWA Service Worker Registration
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function() {
-        navigator.serviceWorker.register('./sw.js').catch(function() {});
-      });
-    }
+      window.shareTesterInvite = async function () {
+        var link = 'https://gmitch12967-crypto.github.io/index.html?badge=tester&auth=SOVEREIGN-TESTER-INVITE-2026';
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'Sovereign Tech Authorized Beta Tester Invite',
+              text: 'Tap to activate your Sovereign Tech Authorized Beta Tester badge:',
+              url: link
+            });
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+        }
+        window.copyText(link, 'Tester Invite Link');
+      };
 
-    // PWA Installation handling
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', function(e) {
-      e.preventDefault();
-      deferredPrompt = e;
-      const bar = document.getElementById('panelInstallBar');
-      if (bar) bar.style.display = 'flex';
-    });
+      window.handleExifFiles = async function (files) {
+        var out = document.getElementById('exifOut');
+        if (!files || !files.length || !out) return;
+        out.innerHTML = '<div class="exif-item" style="color:#38bdf8;">Scrubbing EXIF &amp; GPS metadata in offline canvas memory...</div>';
 
-    function triggerAppInstall() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function() {
-          deferredPrompt = null;
+        var lines = [];
+        for (var i = 0; i < files.length; i++) {
+          var file = files[i];
+          try {
+            var objUrl = URL.createObjectURL(file);
+            var img = new Image();
+            await new Promise(function (resolve, reject) {
+              img.onload = resolve;
+              img.onerror = function () { reject(new Error('Unsupported image')); };
+              img.src = objUrl;
+            });
+
+            var canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            canvas.getContext('2d').drawImage(img, 0, 0);
+            URL.revokeObjectURL(objUrl);
+
+            var rawExt = (file.name.split('.').pop() || 'jpg').toLowerCase();
+            var isPng = (rawExt === 'png');
+            var isWebp = (rawExt === 'webp');
+            var mime = isPng ? 'image/png' : (isWebp ? 'image/webp' : 'image/jpeg');
+            var outExt = isPng ? 'png' : (isWebp ? 'webp' : 'jpg');
+            var quality = isPng ? undefined : 0.94;
+
+            var blob = await new Promise(function (resolve) { canvas.toBlob(resolve, mime, quality); });
+            if (!blob) throw new Error('Export failed');
+
+            var cleanName = file.name.replace(/\.[^.]+$/, '') + '_clean.' + outExt;
+            var dlUrl = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = dlUrl;
+            a.download = cleanName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function (u) { return function () { URL.revokeObjectURL(u); }; }(dlUrl), 4000);
+
+            lines.push('✓ ' + cleanName + ' (' + formatBytes(file.size) + ' -> ' + formatBytes(blob.size) + ', ' + img.naturalWidth + 'x' + img.naturalHeight + ' — EXIF/GPS stripped)');
+          } catch (err) {
+            lines.push('⚠ ' + file.name + ': ' + err.message);
+          }
+        }
+
+        out.innerHTML = '';
+        lines.forEach(function (txt) {
+          var d = document.createElement('div');
+          d.className = 'exif-item';
+          if (txt.indexOf('⚠') === 0) d.style.color = '#fbbf24';
+          d.textContent = txt;
+          out.appendChild(d);
         });
-      } else {
-        const modal = document.getElementById('installGuideModal');
-        if (modal) modal.style.display = 'flex';
+      };
+
+      function renderCommand(root) {
+        var pinned = getPinned();
+        var html = '';
+
+        if (!isStandalone()) {
+          html +=
+            '<div class="install-banner">' +
+              '<div><strong>Add Hub to S10 Home Screen</strong><small>Instant full-screen launch &amp; offline access</small></div>' +
+              '<button class="install-btn" type="button" onclick="triggerInstall()">INSTALL</button>' +
+            '</div>';
+        }
+
+        html +=
+          '<div class="card card-hero">' +
+            '<div class="card-title"><span>Sovereign Founder Authority</span><span class="free-tag">FOUNDER $0.00</span></div>' +
+            '<div class="stat-grid">' +
+              '<div><span>Live Web Tools</span><strong>35 Tools + Mobile Care</strong></div>' +
+              '<div><span>GA4 Analytics ID</span><strong>G-K65MWK50CP</strong></div>' +
+              '<div><span>Pinned Favorites</span><strong>' + pinned.length + ' Pinned</strong></div>' +
+              '<div><span>Telemetry on Hub</span><strong>0 Trackers (Clean)</strong></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<div class="card-title"><span>Live Store &amp; Analytics Command</span></div>' +
+            '<div class="action-grid">' +
+              '<a class="action-tile" href="https://analytics.google.com/analytics/web/#/a417877340p566478403/realtime/overview" target="_blank" rel="noopener">' +
+                '<span class="t-ic">📊</span>' +
+                '<span class="t-name">GA4 Live Clicks</span>' +
+                '<span class="t-desc">Realtime views &amp; stay-time</span>' +
+              '</a>' +
+              '<a class="action-tile" href="https://payhip.com/dashboard" target="_blank" rel="noopener">' +
+                '<span class="t-ic">💳</span>' +
+                '<span class="t-name">Payhip Dashboard</span>' +
+                '<span class="t-desc">Live store views &amp; revenue</span>' +
+              '</a>' +
+              '<a class="action-tile" href="https://payhip.com/sales" target="_blank" rel="noopener">' +
+                '<span class="t-ic">🧾</span>' +
+                '<span class="t-name">Payhip Orders</span>' +
+                '<span class="t-desc">Completed sales &amp; buyers</span>' +
+              '</a>' +
+              '<a class="action-tile" href="./index.html?founder=true&key=SOVEREIGN-FOUNDER-2026">' +
+                '<span class="t-ic">🏪</span>' +
+                '<span class="t-name">Live Storefront</span>' +
+                '<span class="t-desc">Founder free access view</span>' +
+              '</a>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<div class="card-title"><span>Flagship Apps &amp; Guides</span></div>' +
+            '<div class="link-stack">' +
+              '<a class="link-row" href="./cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026">' +
+                '<div><strong>Sovereign Mobile Care (Galaxy S10)</strong><small>On-device EXIF stripper, tracker sweep &amp; privacy shortcuts</small></div>' +
+                '<span class="pill-go">OPEN</span>' +
+              '</a>' +
+              '<a class="link-row" href="https://payhip.com/EvergreenMicroTools" target="_blank" rel="noopener">' +
+                '<div><strong>Public Payhip Storefront</strong><small>Verify live customer product listings &amp; checkout</small></div>' +
+                '<span class="pill-go">VIEW</span>' +
+              '</a>' +
+              '<a class="link-row" href="./guides/index.html">' +
+                '<div><strong>Field Guides &amp; Documentation</strong><small>Windows PC privacy guide &amp; tool playbooks</small></div>' +
+                '<span class="pill-go">READ</span>' +
+              '</a>' +
+            '</div>' +
+          '</div>' +
+
+          '<button class="btn-secondary" type="button" onclick="forceRefreshHub()">🔄 Clear Cache &amp; Load Latest Hub Update</button>';
+
+        root.innerHTML = html;
       }
-    }
 
-    function closeInstallGuideModal() {
-      const modal = document.getElementById('installGuideModal');
-      if (modal) modal.style.display = 'none';
-    }
+      function renderPrivacy(root) {
+        root.innerHTML =
+          '<div class="card">' +
+            '<div class="card-title"><span>Galaxy S10 Privacy Controls</span><span class="free-tag">ANDROID OS</span></div>' +
+            '<div class="note-amber">Android security blocks websites and standard apps from resetting your Google Advertising ID silently. Use the 1-tap launchers below to jump straight to your real Google &amp; Android controls.</div>' +
+            '<div class="link-stack">' +
+              '<a class="link-row" href="./cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026">' +
+                '<div><strong>Sovereign Mobile Care Suite</strong><small>Full S10 privacy checklist, large files &amp; cache sweep</small></div>' +
+                '<span class="pill-go">OPEN</span>' +
+              '</a>' +
+              '<a class="link-row" href="https://myadcenter.google.com/controls" target="_blank" rel="noopener">' +
+                '<div><strong>Google Ad Privacy &amp; Ad ID Controls</strong><small>Disable personalized ad tracking (or S10 Settings -> Google -> Ads)</small></div>' +
+                '<span class="pill-go">1-TAP</span>' +
+              '</a>' +
+              '<a class="link-row" href="https://myactivity.google.com/" target="_blank" rel="noopener">' +
+                '<div><strong>Google Activity &amp; Location Auto-Delete</strong><small>Wipe search, Maps timeline, and web activity</small></div>' +
+                '<span class="pill-go">1-TAP</span>' +
+              '</a>' +
+              '<a class="link-row" href="https://play.google.com/store/apps" target="_blank" rel="noopener">' +
+                '<div><strong>Play Store Uninstalled App History</strong><small>Manage apps -> Not installed -> Remove old app history</small></div>' +
+                '<span class="pill-go">1-TAP</span>' +
+              '</a>' +
+              '<a class="link-row" href="https://myaccount.google.com/connections" target="_blank" rel="noopener">' +
+                '<div><strong>Revoke Third-Party Connected Apps</strong><small>Cut off old apps with background Google access</small></div>' +
+                '<span class="pill-go">1-TAP</span>' +
+              '</a>' +
+              '<a class="link-row" href="./guides/windows-pc-privacy-cleanup.html">' +
+                '<div><strong>Windows PC Privacy Field Guide</strong><small>Desktop maintenance &amp; Sovereign PC Care Pro companion guide</small></div>' +
+                '<span class="pill-go">GUIDE</span>' +
+              '</a>' +
+            '</div>' +
+          '</div>' +
 
-    function copyPanelUrl() {
-      const url = "https://gmitch12967-crypto.github.io/panel.html";
-      const t = document.getElementById('copyBtnTitle');
-      const s = document.getElementById('copyBtnSub');
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function() {
-          if (t) t.textContent = "✓ Link Copied to Clipboard!";
-          if (s) s.textContent = "Now open Samsung Internet & tap Paste";
-          alert("✓ LINK COPIED!\n\n1. Press your phone's Home button\n2. Open Samsung Internet (or Chrome)\n3. Tap the address bar & tap Paste");
+          '<div class="card">' +
+            '<div class="card-title"><span>Quick Photo EXIF &amp; GPS Scrubber</span><span class="free-tag">100% ON-DEVICE</span></div>' +
+            '<p class="card-sub">Re-encodes photos in local memory to permanently strip GPS coordinates and camera serial numbers before sharing. Zero uploads.</p>' +
+            '<input type="file" id="hubExifInput" accept="image/jpeg,image/png,image/webp" multiple style="display:none;" onchange="handleExifFiles(this.files); this.value=\'\';">' +
+            '<button class="btn-primary" type="button" onclick="document.getElementById(\'hubExifInput\').click()">📷 Select Photo(s) to Scrub &amp; Download Clean Copy</button>' +
+            '<div id="exifOut" class="exif-box"></div>' +
+          '</div>';
+      }
+
+      window.setToolCat = function (cat) {
+        currentCat = cat;
+        document.querySelectorAll('.cat-pill').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-cat') === cat);
         });
-      } else {
-        prompt("Copy this link:", url);
-      }
-    }
+        renderToolsList();
+      };
 
-    // Tester QR Modal
-    function openTesterModal() {
-      const modal = document.getElementById('testerModal');
-      if (modal) modal.style.display = 'flex';
-      const container = document.getElementById('modalTesterQr');
-      if (container) {
-        container.innerHTML = '';
-        const link = window.location.origin + '/index.html?badge=tester&auth=SOVEREIGN-TESTER-INVITE-2026';
-        new QRCode(container, {
-          text: link,
-          width: 180,
-          height: 180,
-          colorDark: "#000000",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.H
+      window.onToolSearch = function (val) {
+        currentSearch = (val || '').toLowerCase().trim();
+        renderToolsList();
+      };
+
+      function renderToolsList() {
+        var listEl = document.getElementById('toolsList');
+        if (!listEl) return;
+        var pinned = getPinned();
+
+        var filtered = TOOLS.filter(function (t) {
+          var okCat = (currentCat === 'all') ||
+                      (currentCat === 'pinned' ? pinned.indexOf(t.slug) >= 0 : t.cat === currentCat);
+          var okSearch = !currentSearch ||
+                         t.name.toLowerCase().indexOf(currentSearch) >= 0 ||
+                         t.slug.toLowerCase().indexOf(currentSearch) >= 0;
+          return okCat && okSearch;
         });
-      }
-    }
 
-    function closeTesterModal() {
-      const modal = document.getElementById('testerModal');
-      if (modal) modal.style.display = 'none';
-    }
+        // Sort pinned tools first when viewing All
+        if (currentCat === 'all') {
+          filtered.sort(function (a, b) {
+            var ap = pinned.indexOf(a.slug) >= 0 ? 0 : 1;
+            var bp = pinned.indexOf(b.slug) >= 0 ? 0 : 1;
+            return ap - bp;
+          });
+        }
 
-    function copyTesterLink() {
-      const link = window.location.origin + '/index.html?badge=tester&auth=SOVEREIGN-TESTER-INVITE-2026';
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText("You have been appointed as an Authorized Beta Tester for Sovereign Tech. Tap to activate testing badge: " + link).then(function() {
-          alert("✓ Tester Invite Link Copied to Clipboard!");
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="card" style="text-align:center; color:#94a3b8;">No matching tools. Tap ☆ on any tool to pin it here.</div>';
+          return;
+        }
+
+        var html = '';
+        filtered.forEach(function (t) {
+          var isPin = pinned.indexOf(t.slug) >= 0;
+          var href = './tools/' + t.slug + '/?founder=true&key=SOVEREIGN-FOUNDER-2026';
+          html +=
+            '<div class="tool-row">' +
+              '<button class="star-btn" type="button" aria-label="Pin tool" onclick="togglePin(\'' + t.slug + '\')">' + (isPin ? '★' : '☆') + '</button>' +
+              '<a class="tool-main" href="' + href + '">' +
+                '<strong>' + t.name + '</strong>' +
+                '<div class="tool-meta">' +
+                  '<span class="price-tag">Retail ' + t.price + '</span>' +
+                  '<span class="free-tag">FOUNDER $0</span>' +
+                '</div>' +
+              '</a>' +
+              '<a class="open-btn" href="' + href + '">OPEN</a>' +
+            '</div>';
         });
-      } else {
-        prompt("Copy tester invite link:", link);
+        listEl.innerHTML = html;
       }
-    }
+
+      function renderTools(root) {
+        root.innerHTML =
+          '<input type="search" class="search-input" placeholder="Search all 35 tools (PDF, EXIF, CSV, Bank, HIPAA...)" value="' + currentSearch.replace(/"/g, '&quot;') + '" oninput="onToolSearch(this.value)">' +
+          '<div class="cat-bar">' +
+            '<button class="cat-pill' + (currentCat === 'all' ? ' active' : '') + '" data-cat="all" type="button" onclick="setToolCat(\'all\')">All (35)</button>' +
+            '<button class="cat-pill' + (currentCat === 'pinned' ? ' active' : '') + '" data-cat="pinned" type="button" onclick="setToolCat(\'pinned\')">★ Pinned</button>' +
+            '<button class="cat-pill' + (currentCat === 'privacy' ? ' active' : '') + '" data-cat="privacy" type="button" onclick="setToolCat(\'privacy\')">Privacy (8)</button>' +
+            '<button class="cat-pill' + (currentCat === 'business' ? ' active' : '') + '" data-cat="business" type="button" onclick="setToolCat(\'business\')">Business (13)</button>' +
+            '<button class="cat-pill' + (currentCat === 'document' ? ' active' : '') + '" data-cat="document" type="button" onclick="setToolCat(\'document\')">PDF &amp; Docs (9)</button>' +
+            '<button class="cat-pill' + (currentCat === 'media' ? ' active' : '') + '" data-cat="media" type="button" onclick="setToolCat(\'media\')">Media (5)</button>' +
+          '</div>' +
+          '<div id="toolsList"></div>';
+        renderToolsList();
+      }
+
+      function renderShare(root) {
+        root.innerHTML =
+          '<div class="card">' +
+            '<div class="card-title"><span>Appoint Authorized Beta Tester</span></div>' +
+            '<p class="card-sub">Share an official beta tester invite via SMS, Email, or WhatsApp directly from your Galaxy S10 without exposing your private Founder Hub URL.</p>' +
+            '<button class="btn-primary" type="button" onclick="shareTesterInvite()">📤 Share Beta Tester Invite</button>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<div class="card-title"><span>1-Tap Copy Public &amp; Admin Links</span></div>' +
+            '<div class="link-stack">' +
+              '<button class="btn-secondary" type="button" onclick="copyText(\'https://payhip.com/EvergreenMicroTools\', \'Payhip Store URL\')">📋 Copy Payhip Store URL</button>' +
+              '<button class="btn-secondary" type="button" onclick="copyText(\'https://gmitch12967-crypto.github.io/\', \'GitHub Storefront URL\')">📋 Copy GitHub Storefront URL</button>' +
+              '<button class="btn-secondary" type="button" onclick="copyText(\'https://gmitch12967-crypto.github.io/index.html?badge=tester&auth=SOVEREIGN-TESTER-INVITE-2026\', \'Beta Tester Invite Link\')">📋 Copy Beta Tester Invite Link</button>' +
+              '<button class="btn-secondary" type="button" onclick="copyText(\'https://gmitch12967-crypto.github.io/panel.html\', \'Founder Hub URL\')">📋 Copy Private Founder Hub URL</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<div class="card-title"><span>Galaxy S10 Home Screen Setup</span></div>' +
+            '<p class="card-sub" style="margin-bottom:0;">If not yet installed: open this link in <strong>Chrome</strong> or <strong>Samsung Internet</strong>, tap the menu (<strong>⋮</strong> or <strong>≡</strong>), and choose <strong>Add to Home screen</strong>. Once installed, the top install banner hides automatically.</p>' +
+          '</div>';
+      }
+
+      function renderCurrentTab() {
+        var root = document.getElementById('content');
+        if (!root) return;
+        root.scrollTop = 0;
+        if (currentTab === 'cmd') renderCommand(root);
+        else if (currentTab === 'priv') renderPrivacy(root);
+        else if (currentTab === 'tools') renderTools(root);
+        else if (currentTab === 'share') renderShare(root);
+      }
+
+      window.setActiveTab = function (tab) {
+        currentTab = tab;
+        ['cmd', 'priv', 'tools', 'share'].forEach(function (t) {
+          var btn = document.getElementById('tab-' + t);
+          if (btn) btn.classList.toggle('active', t === tab);
+        });
+        renderCurrentTab();
+      };
+
+      renderCurrentTab();
+    })();
   </script>
 </body>
 </html>
