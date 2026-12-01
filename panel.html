@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Sovereign Founder Command Hub</title>
-  <meta name="description" content="Master Control Panel for Sovereign Tech Founder. Full 35-tool suite, GA4 & Payhip live command, and Galaxy S10 privacy hub.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none';">
+  <title>Restricted Vault</title>
   <link rel="manifest" href="./panel-manifest.json">
-  <meta name="theme-color" content="#070b14">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#050811">
   <link rel="apple-touch-icon" href="./cleaner/icon-192.png">
   <style>
     :root {
-      --bg: #070b14;
-      --card: #0d1527;
-      --card-2: #111c33;
+      --bg: #050811;
+      --card: #0c1324;
+      --card-2: #111b31;
       --border: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -22,7 +22,6 @@
       --emerald: #10b981;
       --amber: #f59e0b;
       --rose: #f43f5e;
-      --indigo: #6366f1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -32,34 +31,156 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.45;
     }
-    #app {
+
+    /* LOCK SCREEN */
+    #lockScreen {
+      min-height: 100%;
       display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .vault-gate {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1.5px solid #1e3a5f;
+      border-radius: 18px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+    }
+    .vault-emblem {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px auto;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
+    }
+    .vault-gate h1 { font-size: 18px; font-weight: 800; text-align: center; color: #fff; margin-bottom: 6px; }
+    .vault-gate p.sub { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 16px; }
+    .crypto-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .crypto-pill {
+      font-size: 10px;
+      font-weight: 800;
+      font-family: Consolas, monospace;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .pass-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .pass-input {
+      width: 100%;
+      min-height: 48px;
+      background: #070b14;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 52px 12px 14px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+    .pass-input:focus { border-color: var(--cyan); }
+    .toggle-vis {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      min-width: 40px;
+      min-height: 40px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn-unlock {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+    }
+    .btn-unlock:disabled { opacity: 0.55; cursor: not-allowed; }
+    .gate-status {
+      margin-top: 12px;
+      min-height: 18px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+    .gate-status.err { color: var(--rose); }
+    .gate-status.ok { color: var(--emerald); }
+    .gate-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+    }
+
+    /* UNLOCKED HUB APP */
+    #app {
+      display: none;
       flex-direction: column;
       height: 100%;
       max-width: 720px;
       margin: 0 auto;
     }
     header {
-      background: rgba(13, 21, 39, 0.96);
+      background: rgba(12, 19, 36, 0.96);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
-    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.03em; color: #fff; }
-    .brand p { font-size: 10.5px; color: var(--emerald); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-    .device-pill {
+    .brand h1 { font-size: 15px; font-weight: 800; letter-spacing: 0.03em; color: #fff; }
+    .brand p { font-size: 10px; color: var(--emerald); font-weight: 700; font-family: Consolas, monospace; }
+    .sec-actions { display: flex; gap: 6px; align-items: center; }
+    .btn-mini-lock, .btn-mini-wipe {
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 9px;
       font-size: 11px;
       font-weight: 800;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      padding: 5px 10px;
-      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid;
       white-space: nowrap;
+    }
+    .btn-mini-lock {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .btn-mini-wipe {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.45);
     }
     main {
       flex: 1;
@@ -70,7 +191,7 @@
     footer.nav-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: #0a1020;
+      background: #090f1e;
       border-top: 1px solid var(--border);
       padding-bottom: env(safe-area-inset-bottom, 0px);
       flex-shrink: 0;
@@ -105,7 +226,7 @@
       margin-bottom: 14px;
     }
     .card-hero {
-      background: linear-gradient(145deg, #09261a 0%, #0d1527 100%);
+      background: linear-gradient(145deg, #09261a 0%, #0c1324 100%);
       border: 1.5px solid var(--emerald);
     }
     .card-title {
@@ -119,49 +240,18 @@
       gap: 8px;
     }
     .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
-
-    .install-banner {
-      background: linear-gradient(135deg, #0284c7, #059669);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .install-banner strong { font-size: 13px; color: #fff; display: block; }
-    .install-banner small { font-size: 11px; color: #e0f2fe; }
-    .install-btn {
-      background: #070b14;
-      color: #34d399;
-      border: 1.5px solid #34d399;
-      border-radius: 10px;
-      padding: 9px 14px;
-      min-height: 44px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
     .stat-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: rgba(7, 11, 20, 0.55);
+      background: rgba(5, 8, 17, 0.55);
       border-radius: 10px;
       padding: 10px;
       font-size: 11.5px;
     }
     .stat-grid span { display: block; font-size: 10px; color: var(--muted); }
     .stat-grid strong { color: #f8fafc; }
-
-    .action-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .action-tile {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -174,10 +264,8 @@
       flex-direction: column;
       justify-content: center;
       gap: 4px;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
     }
-    .action-tile:active { transform: scale(0.98); border-color: var(--cyan); }
+    .action-tile:active { border-color: var(--cyan); transform: scale(0.98); }
     .action-tile .t-ic { font-size: 20px; }
     .action-tile .t-name { font-size: 13px; font-weight: 800; color: #fff; }
     .action-tile .t-desc { font-size: 11px; color: var(--muted); }
@@ -197,19 +285,8 @@
       gap: 8px;
       text-decoration: none;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, #059669, #10b981);
-      color: #fff;
-    }
-    .btn-cyan {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #070b14;
-    }
-    .btn-secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .btn-primary { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
 
     .link-stack { display: flex; flex-direction: column; gap: 9px; }
     .link-row {
@@ -225,7 +302,6 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .link-row:active { border-color: var(--cyan); }
     .link-row strong { font-size: 13px; color: #fff; display: block; }
     .link-row small { font-size: 11px; color: var(--muted); display: block; }
     .pill-go {
@@ -252,7 +328,6 @@
       margin-bottom: 10px;
     }
     .search-input:focus { border-color: var(--cyan); }
-
     .cat-bar {
       display: flex;
       gap: 6px;
@@ -274,11 +349,7 @@
       white-space: nowrap;
       cursor: pointer;
     }
-    .cat-pill.active {
-      background: var(--cyan);
-      color: #070b14;
-      border-color: var(--cyan);
-    }
+    .cat-pill.active { background: var(--cyan); color: #050811; border-color: var(--cyan); }
 
     .tool-row {
       background: var(--card);
@@ -291,12 +362,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .tool-main {
-      flex: 1;
-      min-width: 0;
-      text-decoration: none;
-      color: inherit;
-    }
+    .tool-main { flex: 1; min-width: 0; text-decoration: none; color: inherit; }
     .tool-main strong { font-size: 13px; color: #fff; display: block; }
     .tool-meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
     .price-tag {
@@ -342,21 +408,8 @@
       display: flex;
       align-items: center;
     }
-
-    .exif-box {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 12px;
-    }
-    .exif-item {
-      background: #070b14;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      color: #34d399;
-    }
+    .exif-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+    .exif-item { background: #050811; border: 1px solid var(--border); border-radius: 10px; padding: 10px; color: #34d399; }
     .note-amber {
       background: rgba(245, 158, 11, 0.1);
       border: 1px solid rgba(245, 158, 11, 0.35);
@@ -377,7 +430,7 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
       display: none;
       z-index: 9999;
       white-space: nowrap;
@@ -385,17 +438,42 @@
   </style>
 </head>
 <body>
+  <!-- ZERO-KNOWLEDGE ENCRYPTED VAULT GATE -->
+  <section id="lockScreen">
+    <div class="vault-gate">
+      <div class="vault-emblem">🔐</div>
+      <h1>Restricted Command Vault</h1>
+      <p class="sub">Zero-knowledge client-side encrypted container. Plaintext does not exist on the server.</p>
+      <div class="crypto-pills">
+        <span class="crypto-pill">AES-256-GCM</span>
+        <span class="crypto-pill">PBKDF2-SHA256 600K</span>
+        <span class="crypto-pill">RAM-ONLY</span>
+      </div>
+      <div class="pass-wrap">
+        <input type="password" id="vaultPass" class="pass-input" placeholder="Enter Master Passphrase" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <button type="button" id="btnVis" class="toggle-vis" aria-label="Toggle visibility">👁️</button>
+      </div>
+      <button type="button" id="btnUnlock" class="btn-unlock">🔓 DECRYPT &amp; UNLOCK VAULT</button>
+      <div id="gateStatus" class="gate-status"></div>
+      <div class="gate-foot">
+        Zero-referrer &bull; Strict CSP (`connect-src 'none'`) &bull; Auto-locks after 5 min idle or 60s hidden
+      </div>
+    </div>
+  </section>
+
+  <!-- RAM-ONLY DECRYPTED WORKSPACE (EMPTY IN SOURCE CODE) -->
   <div id="app">
     <header>
       <div class="brand">
-        <h1>SOVEREIGN TECH</h1>
-        <p>Founder Command Hub v2.0</p>
+        <h1 id="hubTitle">VAULT</h1>
+        <p id="lockCountdown">AUTO-LOCK 05:00</p>
       </div>
-      <div class="device-pill" id="devicePill">Galaxy S10 Master</div>
+      <div class="sec-actions">
+        <button type="button" class="btn-mini-lock" onclick="lockVaultNow('Manual lock activated.')">🔒 LOCK</button>
+        <button type="button" class="btn-mini-wipe" onclick="panicWipeNow()">🚨 WIPE</button>
+      </div>
     </header>
-
     <main id="content"></main>
-
     <footer class="nav-bar" role="tablist">
       <button id="tab-cmd" class="active" type="button" onclick="setActiveTab('cmd')">
         <span class="nav-ic">⚡</span>
@@ -407,7 +485,7 @@
       </button>
       <button id="tab-tools" type="button" onclick="setActiveTab('tools')">
         <span class="nav-ic">🧰</span>
-        <span>Tools (35)</span>
+        <span id="toolsTabLabel">Tools</span>
       </button>
       <button id="tab-share" type="button" onclick="setActiveTab('share')">
         <span class="nav-ic">📤</span>
@@ -422,94 +500,45 @@
     (function () {
       'use strict';
 
-      // Stamp Founder Identity in localStorage
+      // Anti-clickjacking frame guard
       try {
-        localStorage.setItem('sovereign_founder_authenticated', 'true');
-        localStorage.setItem('sovereign_pro_license', 'FOUNDER_LIFETIME');
-        localStorage.setItem('sovereign_founder_pin', '2026');
-        localStorage.setItem('sovereign_identity', JSON.stringify({
-          role: 'FOUNDER',
-          title: 'Founder & Principal Architect',
-          status: 'Active Perpetual Authority',
-          grantedAt: Date.now(),
-          deviceId: 'S10-FOUNDER-MASTER'
-        }));
+        if (window.top !== window.self) { window.top.location = window.self.location; }
       } catch (e) {}
 
-      // Register offline-capable Service Worker
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').catch(function () {});
-        });
-      }
+      // Ciphertext-only envelope injected by local offline Vault Sealer (zero plaintext secrets)
+      var VAULT_ENVELOPE = null;
 
-      var deferredPrompt = null;
-      window.addEventListener('beforeinstallprompt', function (e) {
-        e.preventDefault();
-        deferredPrompt = e;
-        if (currentTab === 'cmd') renderCurrentTab();
-      });
+      var IDLE_LOCK_MS = 5 * 60 * 1000;
+      var HIDDEN_LOCK_MS = 60 * 1000;
 
-      function isStandalone() {
-        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      }
-
-      var TOOLS = [
-        // Privacy & Security (8)
-        { slug: 'photo-privacy-cleaner', name: 'Photo Privacy Cleaner (EXIF & GPS)', cat: 'privacy', price: '$9.99' },
-        { slug: 'photo-redactor', name: 'Permanent Photo Privacy Redactor', cat: 'privacy', price: '$9.99' },
-        { slug: 'document-redactor', name: 'Air-Gapped Document Redactor', cat: 'privacy', price: '$19.99' },
-        { slug: 'hipaa-pii-redactor', name: 'HIPAA & Legal PII Redactor', cat: 'privacy', price: '$49.00' },
-        { slug: 'scam-link-decrypter', name: 'Scam & Phishing Link Decrypter', cat: 'privacy', price: '$9.99' },
-        { slug: 'decloud-folder-restorer', name: 'OneDrive De-Cloud Folder Restorer', cat: 'privacy', price: '$12.99' },
-        { slug: 'hash-manifest', name: 'Cryptographic Hash Manifest Generator', cat: 'privacy', price: '$14.99' },
-        { slug: 'heic-jpg-converter', name: 'HEIC & WebP to Clean JPG Converter', cat: 'privacy', price: '$7.99' },
-
-        // Business & Finance (13)
-        { slug: 'subscription-destroyer', name: 'Subscription Destroyer & Recurring Audit', cat: 'business', price: '$12.99' },
-        { slug: 'bank-statement-extractor', name: 'Bank Statement PDF to CSV Extractor', cat: 'business', price: '$14.99' },
-        { slug: 'bank-csv-summary', name: 'Bank CSV Expense Summary Analyzer', cat: 'business', price: '$9.99' },
-        { slug: 'rent-roll-normalizer', name: 'Rent Roll CSV Normalizer', cat: 'business', price: '$14.99' },
-        { slug: 'invoice-maker', name: 'Freelance Invoice & Receipt Generator', cat: 'business', price: '$14.99' },
-        { slug: 'quote-maker', name: 'Contractor & Job Quote Estimator', cat: 'business', price: '$12.99' },
-        { slug: 'receipt-cleaner', name: 'Tax Receipt Privacy Scrubber', cat: 'business', price: '$9.99' },
-        { slug: 'csv-cleaner', name: 'Clean Spreadsheet CSV Tool', cat: 'business', price: '$9.99' },
-        { slug: 'csv-global-fixer', name: 'International CSV Delimiter & Date Fixer', cat: 'business', price: '$9.99' },
-        { slug: 'email-list-cleaner', name: 'Bulk Email List Sanitizer', cat: 'business', price: '$12.99' },
-        { slug: 'ats-resume-checker', name: 'ATS Resume Keyword Studio', cat: 'business', price: '$29.00' },
-        { slug: 'resume-anonymizer', name: 'Resume Blind-Hiring Anonymizer', cat: 'business', price: '$14.99' },
-        { slug: 'text-diff', name: 'Contract Text Diff Comparator', cat: 'business', price: '$14.99' },
-
-        // PDF & Documents (9)
-        { slug: 'pdf-password-protector', name: 'Offline PDF Password Protector', cat: 'document', price: '$12.99' },
-        { slug: 'pdf-combiner', name: 'PDF Combiner & Page Splitter', cat: 'document', price: '$9.99' },
-        { slug: 'pdf-shrinker', name: 'PDF File Compressor & Shrinker', cat: 'document', price: '$9.99' },
-        { slug: 'pdf-signer', name: 'Offline PDF Signer & Date Stamper', cat: 'document', price: '$12.99' },
-        { slug: 'bates-stamper', name: 'Multi-Volume Legal Bates Stamper', cat: 'document', price: '$19.99' },
-        { slug: 'qr-sign-maker', name: 'Forever Static QR & Wi-Fi Sign Maker', cat: 'document', price: '$7.99' },
-        { slug: 'address-label-sheet', name: 'Peel-and-Stick Address Label Sheet', cat: 'document', price: '$7.99' },
-        { slug: 'id-card-sheet', name: 'Official ID Card Print Sheet Formatter', cat: 'document', price: '$9.99' },
-        { slug: 'passport-photo', name: 'Passport & Visa 2x2 Photo Framer', cat: 'document', price: '$9.99' },
-
-        // Media & Utilities (5)
-        { slug: 'image-shrinker', name: 'Image Resizer & Megabyte Shrinker', cat: 'media', price: '$7.99' },
-        { slug: 'batch-watermarker', name: 'Bulk Proof & Copyright Watermarker', cat: 'media', price: '$9.99' },
-        { slug: 'duplicate-media-sweeper', name: 'Duplicate Media Sweeper', cat: 'media', price: '$12.99' },
-        { slug: 'audio-converter', name: 'Local Audio Format Converter', cat: 'media', price: '$9.99' },
-        { slug: 'video-joiner', name: 'Video Clip Merger & Joiner', cat: 'media', price: '$12.99' }
-      ];
-
+      var vaultData = null; // Held strictly in RAM while unlocked
       var currentTab = 'cmd';
       var currentCat = 'all';
       var currentSearch = '';
+      var failedAttempts = 0;
+      var cooldownUntil = 0;
+      var lastActivityTs = 0;
+      var hiddenSinceTs = 0;
+      var idleInterval = null;
+
+      function b64ToBytes(b64) {
+        var bin = atob(b64);
+        var out = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      function escHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
 
       function showToast(msg) {
         var el = document.getElementById('toast');
         if (!el) return;
         el.textContent = msg;
         el.style.display = 'block';
-        clearTimeout(el._timer);
-        el._timer = setTimeout(function () { el.style.display = 'none'; }, 2400);
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.style.display = 'none'; }, 2400);
       }
 
       function formatBytes(bytes) {
@@ -521,45 +550,53 @@
         return (i === 0 ? v : v.toFixed(2)) + ' ' + units[i];
       }
 
-      function getPinned() {
-        try {
-          var raw = localStorage.getItem('sovereign_pinned_tools');
-          return raw ? JSON.parse(raw) : [];
-        } catch (e) { return []; }
+      function setStatus(msg, cls) {
+        var el = document.getElementById('gateStatus');
+        if (!el) return;
+        el.textContent = msg || '';
+        el.className = 'gate-status' + (cls ? ' ' + cls : '');
       }
 
-      function savePinned(list) {
-        try { localStorage.setItem('sovereign_pinned_tools', JSON.stringify(list)); } catch (e) {}
+      function touchActivity() {
+        if (!vaultData) return;
+        lastActivityTs = Date.now();
       }
 
-      window.togglePin = function (slug) {
-        var list = getPinned();
-        var idx = list.indexOf(slug);
-        if (idx >= 0) {
-          list.splice(idx, 1);
-          showToast('Removed from Pinned');
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+        window.addEventListener(ev, touchActivity, { passive: true });
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (!vaultData) return;
+        if (document.hidden) {
+          hiddenSinceTs = Date.now();
         } else {
-          list.push(slug);
-          showToast('Pinned to Favorites');
+          if (hiddenSinceTs && (Date.now() - hiddenSinceTs) >= HIDDEN_LOCK_MS) {
+            window.lockVaultNow('Auto-locked after leaving app.');
+          }
+          hiddenSinceTs = 0;
         }
-        savePinned(list);
-        if (currentTab === 'tools') renderToolsList();
+      });
+
+      window.lockVaultNow = function (reason) {
+        vaultData = null;
+        currentSearch = '';
+        if (idleInterval) { clearInterval(idleInterval); idleInterval = null; }
+        var content = document.getElementById('content');
+        if (content) content.innerHTML = '';
+        var appEl = document.getElementById('app');
+        var lockEl = document.getElementById('lockScreen');
+        if (appEl) appEl.style.display = 'none';
+        if (lockEl) lockEl.style.display = 'flex';
+        document.title = 'Restricted Vault';
+        var inp = document.getElementById('vaultPass');
+        if (inp) { inp.value = ''; inp.focus(); }
+        setStatus(reason || 'Vault locked. Decrypted RAM cleared.', 'ok');
       };
 
-      window.triggerInstall = function () {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          deferredPrompt.userChoice.then(function () {
-            deferredPrompt = null;
-            renderCurrentTab();
-          });
-        } else {
-          showToast('Use Browser Menu -> Add to Home screen');
-        }
-      };
-
-      window.forceRefreshHub = async function () {
-        showToast('Checking for latest Founder Hub...');
+      window.panicWipeNow = async function () {
+        try { localStorage.clear(); } catch (e) {}
+        try { sessionStorage.clear(); } catch (e) {}
         try {
           if ('caches' in window) {
             var keys = await caches.keys();
@@ -570,43 +607,147 @@
             await Promise.all(regs.map(function (r) { return r.unregister(); }));
           }
         } catch (e) {}
-        window.location.reload();
+        window.lockVaultNow('PANIC WIPE COMPLETE: Device storage, cache & RAM cleared.');
+      };
+
+      function startAutoLockTimer() {
+        lastActivityTs = Date.now();
+        hiddenSinceTs = 0;
+        if (idleInterval) clearInterval(idleInterval);
+        idleInterval = setInterval(function () {
+          if (!vaultData) return;
+          var remaining = IDLE_LOCK_MS - (Date.now() - lastActivityTs);
+          if (remaining <= 0) {
+            window.lockVaultNow('Session timed out (5 min idle auto-lock).');
+            return;
+          }
+          var sec = Math.ceil(remaining / 1000);
+          var mm = String(Math.floor(sec / 60)).padStart(2, '0');
+          var ss = String(sec % 60).padStart(2, '0');
+          var cd = document.getElementById('lockCountdown');
+          if (cd) cd.textContent = 'AES-256-GCM • LOCK ' + mm + ':' + ss;
+        }, 1000);
+      }
+
+      async function unlockVault() {
+        var inp = document.getElementById('vaultPass');
+        var btn = document.getElementById('btnUnlock');
+        if (!VAULT_ENVELOPE || !VAULT_ENVELOPE.ct) {
+          setStatus('Vault has not been sealed yet. Run Seal_Founder_Vault on your laptop first.', 'err');
+          return;
+        }
+        if (!window.crypto || !window.crypto.subtle) {
+          setStatus('Web Crypto API requires HTTPS or localhost.', 'err');
+          return;
+        }
+        var now = Date.now();
+        if (now < cooldownUntil) {
+          setStatus('Rate limit active. Wait ' + Math.ceil((cooldownUntil - now) / 1000) + 's...', 'err');
+          return;
+        }
+        var pass = inp ? inp.value : '';
+        if (!pass || pass.length < 8) {
+          setStatus('Enter your Master Passphrase.', 'err');
+          return;
+        }
+
+        if (btn) btn.disabled = true;
+        setStatus('Deriving 256-bit key (600,000 PBKDF2-SHA256 rounds)...', '');
+
+        try {
+          var enc = new TextEncoder();
+          var passBytes = enc.encode(pass);
+          if (inp) inp.value = ''; // Clear input buffer immediately
+
+          var baseKey = await crypto.subtle.importKey('raw', passBytes, { name: 'PBKDF2' }, false, ['deriveKey']);
+          var salt = b64ToBytes(VAULT_ENVELOPE.salt);
+          var iv = b64ToBytes(VAULT_ENVELOPE.iv);
+          var ct = b64ToBytes(VAULT_ENVELOPE.ct);
+
+          var aesKey = await crypto.subtle.deriveKey(
+            { name: 'PBKDF2', salt: salt, iterations: VAULT_ENVELOPE.iter || 600000, hash: 'SHA-256' },
+            baseKey,
+            { name: 'AES-GCM', length: 256 },
+            false,
+            ['decrypt']
+          );
+
+          var plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv, tagLength: 128 }, aesKey, ct);
+          var jsonStr = new TextDecoder().decode(plainBuf);
+          vaultData = JSON.parse(jsonStr);
+
+          failedAttempts = 0;
+          cooldownUntil = 0;
+          document.getElementById('lockScreen').style.display = 'none';
+          document.getElementById('app').style.display = 'flex';
+          document.title = vaultData.title || 'Founder Command Hub';
+          var titleEl = document.getElementById('hubTitle');
+          if (titleEl) titleEl.textContent = vaultData.brand || 'SOVEREIGN TECH';
+          var toolsLbl = document.getElementById('toolsTabLabel');
+          if (toolsLbl && vaultData.tools) toolsLbl.textContent = 'Tools (' + vaultData.tools.length + ')';
+
+          currentTab = 'cmd';
+          startAutoLockTimer();
+          window.setActiveTab('cmd');
+        } catch (err) {
+          failedAttempts++;
+          var waitSec = Math.min(30, Math.pow(2, failedAttempts));
+          cooldownUntil = Date.now() + waitSec * 1000;
+          setStatus('Authentication failed (attempt #' + failedAttempts + '). Cooldown: ' + waitSec + 's.', 'err');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      // Pin helpers (stores only non-secret tool slugs locally)
+      function getPinned() {
+        try {
+          var raw = localStorage.getItem('sv_pinned_v2');
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) { return []; }
+      }
+      function savePinned(arr) {
+        try { localStorage.setItem('sv_pinned_v2', JSON.stringify(arr)); } catch (e) {}
+      }
+
+      window.togglePin = function (slug) {
+        touchActivity();
+        var list = getPinned();
+        var idx = list.indexOf(slug);
+        if (idx >= 0) { list.splice(idx, 1); showToast('Unpinned'); }
+        else { list.push(slug); showToast('Pinned'); }
+        savePinned(list);
+        if (currentTab === 'tools') renderToolsList();
       };
 
       window.copyText = function (text, label) {
+        touchActivity();
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast('Copied ' + label);
-          }).catch(function () {
-            prompt('Copy ' + label + ':', text);
-          });
+          navigator.clipboard.writeText(text).then(function () { showToast('Copied ' + label); })
+            .catch(function () { prompt('Copy ' + label + ':', text); });
         } else {
           prompt('Copy ' + label + ':', text);
         }
       };
 
       window.shareTesterInvite = async function () {
-        var link = 'https://gmitch12967-crypto.github.io/index.html?badge=tester&auth=SOVEREIGN-TESTER-INVITE-2026';
+        touchActivity();
+        if (!vaultData) return;
+        var link = vaultData.testerInviteUrl;
         if (navigator.share) {
           try {
-            await navigator.share({
-              title: 'Sovereign Tech Authorized Beta Tester Invite',
-              text: 'Tap to activate your Sovereign Tech Authorized Beta Tester badge:',
-              url: link
-            });
+            await navigator.share({ title: 'Sovereign Tech Beta Tester Invite', text: 'Activate Authorized Beta Tester access:', url: link });
             return;
-          } catch (e) {
-            if (e && e.name === 'AbortError') return;
-          }
+          } catch (e) { if (e && e.name === 'AbortError') return; }
         }
         window.copyText(link, 'Tester Invite Link');
       };
 
       window.handleExifFiles = async function (files) {
+        touchActivity();
         var out = document.getElementById('exifOut');
         if (!files || !files.length || !out) return;
         out.innerHTML = '<div class="exif-item" style="color:#38bdf8;">Scrubbing EXIF &amp; GPS metadata in offline canvas memory...</div>';
-
         var lines = [];
         for (var i = 0; i < files.length; i++) {
           var file = files[i];
@@ -618,7 +759,6 @@
               img.onerror = function () { reject(new Error('Unsupported image')); };
               img.src = objUrl;
             });
-
             var canvas = document.createElement('canvas');
             canvas.width = img.naturalWidth;
             canvas.height = img.naturalHeight;
@@ -630,10 +770,8 @@
             var isWebp = (rawExt === 'webp');
             var mime = isPng ? 'image/png' : (isWebp ? 'image/webp' : 'image/jpeg');
             var outExt = isPng ? 'png' : (isWebp ? 'webp' : 'jpg');
-            var quality = isPng ? undefined : 0.94;
-
-            var blob = await new Promise(function (resolve) { canvas.toBlob(resolve, mime, quality); });
-            if (!blob) throw new Error('Export failed');
+            var blob = await new Promise(function (resolve) { canvas.toBlob(resolve, mime, isPng ? undefined : 0.94); });
+            if (!blob) throw new Error('Canvas export failed');
 
             var cleanName = file.name.replace(/\.[^.]+$/, '') + '_clean.' + outExt;
             var dlUrl = URL.createObjectURL(blob);
@@ -650,7 +788,6 @@
             lines.push('⚠ ' + file.name + ': ' + err.message);
           }
         }
-
         out.innerHTML = '';
         lines.forEach(function (txt) {
           var d = document.createElement('div');
@@ -662,120 +799,95 @@
       };
 
       function renderCommand(root) {
+        var d = vaultData;
         var pinned = getPinned();
-        var html = '';
 
-        if (!isStandalone()) {
-          html +=
-            '<div class="install-banner">' +
-              '<div><strong>Add Hub to S10 Home Screen</strong><small>Instant full-screen launch &amp; offline access</small></div>' +
-              '<button class="install-btn" type="button" onclick="triggerInstall()">INSTALL</button>' +
-            '</div>';
+        function buildTiles(items) {
+          var out = '';
+          (items || []).forEach(function (item) {
+            var targetAttr = item.external ? ' target="_blank" rel="noopener noreferrer"' : ' rel="noreferrer"';
+            out +=
+              '<a class="action-tile" href="' + escHtml(item.url) + '"' + targetAttr + '>' +
+                '<span class="t-ic">' + escHtml(item.icon) + '</span>' +
+                '<span class="t-name">' + escHtml(item.name) + '</span>' +
+                '<span class="t-desc">' + escHtml(item.desc) + '</span>' +
+              '</a>';
+          });
+          return out;
         }
 
-        html +=
+        function buildRows(items) {
+          var out = '';
+          (items || []).forEach(function (item) {
+            var targetAttr = item.external ? ' target="_blank" rel="noopener noreferrer"' : ' rel="noreferrer"';
+            out +=
+              '<a class="link-row" href="' + escHtml(item.url) + '"' + targetAttr + '>' +
+                '<div><strong>' + escHtml(item.name) + '</strong><small>' + escHtml(item.desc) + '</small></div>' +
+                '<span class="pill-go">' + escHtml(item.badge || 'OPEN') + '</span>' +
+              '</a>';
+          });
+          return out;
+        }
+
+        var dossierHtml = '';
+        (d.companyDossier || []).forEach(function (row) {
+          dossierHtml += '<div><span>' + escHtml(row.label) + '</span><strong style="word-break:break-all;">' + escHtml(row.value) + '</strong></div>';
+        });
+
+        var sectionsHtml = '';
+        (d.commandSections || []).forEach(function (sec) {
+          sectionsHtml +=
+            '<div class="card">' +
+              '<div class="card-title"><span>' + escHtml(sec.title) + '</span>' + (sec.badge ? '<span class="free-tag">' + escHtml(sec.badge) + '</span>' : '') + '</div>' +
+              (sec.layout === 'rows'
+                ? '<div class="link-stack">' + buildRows(sec.items) + '</div>'
+                : '<div class="action-grid">' + buildTiles(sec.items) + '</div>') +
+            '</div>';
+        });
+
+        root.innerHTML =
           '<div class="card card-hero">' +
-            '<div class="card-title"><span>Sovereign Founder Authority</span><span class="free-tag">FOUNDER $0.00</span></div>' +
+            '<div class="card-title"><span>' + escHtml(d.ownerLabel || 'Founder Vault Unlocked') + '</span><span class="free-tag">ZERO-KNOWLEDGE</span></div>' +
             '<div class="stat-grid">' +
-              '<div><span>Live Web Tools</span><strong>35 Tools + Mobile Care</strong></div>' +
-              '<div><span>GA4 Analytics ID</span><strong>G-K65MWK50CP</strong></div>' +
-              '<div><span>Pinned Favorites</span><strong>' + pinned.length + ' Pinned</strong></div>' +
-              '<div><span>Telemetry on Hub</span><strong>0 Trackers (Clean)</strong></div>' +
+              '<div><span>Encryption</span><strong>AES-256-GCM (RAM)</strong></div>' +
+              '<div><span>Key Derivation</span><strong>PBKDF2 600K</strong></div>' +
+              '<div><span>Sealed Date</span><strong>' + escHtml(d.sealedAt || 'Verified') + '</strong></div>' +
+              '<div><span>Pinned Tools</span><strong>' + pinned.length + ' / ' + (d.tools ? d.tools.length : 0) + '</strong></div>' +
             '</div>' +
           '</div>' +
-
-          '<div class="card">' +
-            '<div class="card-title"><span>Live Store &amp; Analytics Command</span></div>' +
-            '<div class="action-grid">' +
-              '<a class="action-tile" href="https://analytics.google.com/analytics/web/#/a417877340p566478403/realtime/overview" target="_blank" rel="noopener">' +
-                '<span class="t-ic">📊</span>' +
-                '<span class="t-name">GA4 Live Clicks</span>' +
-                '<span class="t-desc">Realtime views &amp; stay-time</span>' +
-              '</a>' +
-              '<a class="action-tile" href="https://payhip.com/dashboard" target="_blank" rel="noopener">' +
-                '<span class="t-ic">💳</span>' +
-                '<span class="t-name">Payhip Dashboard</span>' +
-                '<span class="t-desc">Live store views &amp; revenue</span>' +
-              '</a>' +
-              '<a class="action-tile" href="https://payhip.com/sales" target="_blank" rel="noopener">' +
-                '<span class="t-ic">🧾</span>' +
-                '<span class="t-name">Payhip Orders</span>' +
-                '<span class="t-desc">Completed sales &amp; buyers</span>' +
-              '</a>' +
-              '<a class="action-tile" href="./index.html?founder=true&key=SOVEREIGN-FOUNDER-2026">' +
-                '<span class="t-ic">🏪</span>' +
-                '<span class="t-name">Live Storefront</span>' +
-                '<span class="t-desc">Founder free access view</span>' +
-              '</a>' +
-            '</div>' +
-          '</div>' +
-
-          '<div class="card">' +
-            '<div class="card-title"><span>Flagship Apps &amp; Guides</span></div>' +
-            '<div class="link-stack">' +
-              '<a class="link-row" href="./cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026">' +
-                '<div><strong>Sovereign Mobile Care (Galaxy S10)</strong><small>On-device EXIF stripper, tracker sweep &amp; privacy shortcuts</small></div>' +
-                '<span class="pill-go">OPEN</span>' +
-              '</a>' +
-              '<a class="link-row" href="https://payhip.com/EvergreenMicroTools" target="_blank" rel="noopener">' +
-                '<div><strong>Public Payhip Storefront</strong><small>Verify live customer product listings &amp; checkout</small></div>' +
-                '<span class="pill-go">VIEW</span>' +
-              '</a>' +
-              '<a class="link-row" href="./guides/index.html">' +
-                '<div><strong>Field Guides &amp; Documentation</strong><small>Windows PC privacy guide &amp; tool playbooks</small></div>' +
-                '<span class="pill-go">READ</span>' +
-              '</a>' +
-            '</div>' +
-          '</div>' +
-
-          '<button class="btn-secondary" type="button" onclick="forceRefreshHub()">🔄 Clear Cache &amp; Load Latest Hub Update</button>';
-
-        root.innerHTML = html;
+          sectionsHtml +
+          (dossierHtml
+            ? '<div class="card"><div class="card-title"><span>Encrypted Company Dossier &amp; Assets</span><span class="free-tag">CONFIDENTIAL</span></div><div class="stat-grid">' + dossierHtml + '</div></div>'
+            : '');
       }
 
       function renderPrivacy(root) {
+        var rows = '';
+        (vaultData.privacyLinks || []).forEach(function (item) {
+          var targetAttr = item.external ? ' target="_blank" rel="noopener noreferrer"' : ' rel="noreferrer"';
+          rows +=
+            '<a class="link-row" href="' + escHtml(item.url) + '"' + targetAttr + '>' +
+              '<div><strong>' + escHtml(item.name) + '</strong><small>' + escHtml(item.desc) + '</small></div>' +
+              '<span class="pill-go">' + escHtml(item.badge || '1-TAP') + '</span>' +
+            '</a>';
+        });
         root.innerHTML =
           '<div class="card">' +
-            '<div class="card-title"><span>Galaxy S10 Privacy Controls</span><span class="free-tag">ANDROID OS</span></div>' +
-            '<div class="note-amber">Android security blocks websites and standard apps from resetting your Google Advertising ID silently. Use the 1-tap launchers below to jump straight to your real Google &amp; Android controls.</div>' +
-            '<div class="link-stack">' +
-              '<a class="link-row" href="./cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026">' +
-                '<div><strong>Sovereign Mobile Care Suite</strong><small>Full S10 privacy checklist, large files &amp; cache sweep</small></div>' +
-                '<span class="pill-go">OPEN</span>' +
-              '</a>' +
-              '<a class="link-row" href="https://myadcenter.google.com/controls" target="_blank" rel="noopener">' +
-                '<div><strong>Google Ad Privacy &amp; Ad ID Controls</strong><small>Disable personalized ad tracking (or S10 Settings -> Google -> Ads)</small></div>' +
-                '<span class="pill-go">1-TAP</span>' +
-              '</a>' +
-              '<a class="link-row" href="https://myactivity.google.com/" target="_blank" rel="noopener">' +
-                '<div><strong>Google Activity &amp; Location Auto-Delete</strong><small>Wipe search, Maps timeline, and web activity</small></div>' +
-                '<span class="pill-go">1-TAP</span>' +
-              '</a>' +
-              '<a class="link-row" href="https://play.google.com/store/apps" target="_blank" rel="noopener">' +
-                '<div><strong>Play Store Uninstalled App History</strong><small>Manage apps -> Not installed -> Remove old app history</small></div>' +
-                '<span class="pill-go">1-TAP</span>' +
-              '</a>' +
-              '<a class="link-row" href="https://myaccount.google.com/connections" target="_blank" rel="noopener">' +
-                '<div><strong>Revoke Third-Party Connected Apps</strong><small>Cut off old apps with background Google access</small></div>' +
-                '<span class="pill-go">1-TAP</span>' +
-              '</a>' +
-              '<a class="link-row" href="./guides/windows-pc-privacy-cleanup.html">' +
-                '<div><strong>Windows PC Privacy Field Guide</strong><small>Desktop maintenance &amp; Sovereign PC Care Pro companion guide</small></div>' +
-                '<span class="pill-go">GUIDE</span>' +
-              '</a>' +
-            '</div>' +
+            '<div class="card-title"><span>Galaxy S10 Privacy Controls</span><span class="free-tag">NO-REFERRER</span></div>' +
+            '<div class="note-amber">Android OS isolates Google Advertising ID inside System Settings. Tap any shortcut below to jump directly to your real Google &amp; S10 privacy controls.</div>' +
+            '<div class="link-stack">' + rows + '</div>' +
           '</div>' +
-
           '<div class="card">' +
-            '<div class="card-title"><span>Quick Photo EXIF &amp; GPS Scrubber</span><span class="free-tag">100% ON-DEVICE</span></div>' +
-            '<p class="card-sub">Re-encodes photos in local memory to permanently strip GPS coordinates and camera serial numbers before sharing. Zero uploads.</p>' +
+            '<div class="card-title"><span>On-Device Photo EXIF &amp; GPS Scrubber</span><span class="free-tag">ZERO NETWORK</span></div>' +
+            '<p class="card-sub">Strips GPS coordinates and camera serial numbers offline in RAM via canvas re-encoding and downloads a clean copy.</p>' +
             '<input type="file" id="hubExifInput" accept="image/jpeg,image/png,image/webp" multiple style="display:none;" onchange="handleExifFiles(this.files); this.value=\'\';">' +
-            '<button class="btn-primary" type="button" onclick="document.getElementById(\'hubExifInput\').click()">📷 Select Photo(s) to Scrub &amp; Download Clean Copy</button>' +
+            '<button class="btn-primary" type="button" onclick="document.getElementById(\'hubExifInput\').click()">📷 Select Photo(s) to Scrub &amp; Save Clean Copy</button>' +
             '<div id="exifOut" class="exif-box"></div>' +
           '</div>';
       }
 
       window.setToolCat = function (cat) {
+        touchActivity();
         currentCat = cat;
         document.querySelectorAll('.cat-pill').forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-cat') === cat);
@@ -784,117 +896,139 @@
       };
 
       window.onToolSearch = function (val) {
+        touchActivity();
         currentSearch = (val || '').toLowerCase().trim();
         renderToolsList();
       };
 
       function renderToolsList() {
         var listEl = document.getElementById('toolsList');
-        if (!listEl) return;
+        if (!listEl || !vaultData) return;
         var pinned = getPinned();
+        var tools = vaultData.tools || [];
 
-        var filtered = TOOLS.filter(function (t) {
-          var okCat = (currentCat === 'all') ||
-                      (currentCat === 'pinned' ? pinned.indexOf(t.slug) >= 0 : t.cat === currentCat);
-          var okSearch = !currentSearch ||
-                         t.name.toLowerCase().indexOf(currentSearch) >= 0 ||
-                         t.slug.toLowerCase().indexOf(currentSearch) >= 0;
+        var filtered = tools.filter(function (t) {
+          var okCat = (currentCat === 'all') || (currentCat === 'pinned' ? pinned.indexOf(t.slug) >= 0 : t.cat === currentCat);
+          var okSearch = !currentSearch || t.name.toLowerCase().indexOf(currentSearch) >= 0 || t.slug.toLowerCase().indexOf(currentSearch) >= 0;
           return okCat && okSearch;
         });
 
-        // Sort pinned tools first when viewing All
         if (currentCat === 'all') {
           filtered.sort(function (a, b) {
-            var ap = pinned.indexOf(a.slug) >= 0 ? 0 : 1;
-            var bp = pinned.indexOf(b.slug) >= 0 ? 0 : 1;
-            return ap - bp;
+            return (pinned.indexOf(a.slug) >= 0 ? 0 : 1) - (pinned.indexOf(b.slug) >= 0 ? 0 : 1);
           });
         }
 
         if (filtered.length === 0) {
-          listEl.innerHTML = '<div class="card" style="text-align:center; color:#94a3b8;">No matching tools. Tap ☆ on any tool to pin it here.</div>';
+          listEl.innerHTML = '<div class="card" style="text-align:center; color:#94a3b8;">No matching tools. Tap ☆ to pin favorites.</div>';
           return;
         }
 
         var html = '';
         filtered.forEach(function (t) {
           var isPin = pinned.indexOf(t.slug) >= 0;
-          var href = './tools/' + t.slug + '/?founder=true&key=SOVEREIGN-FOUNDER-2026';
+          var href = './tools/' + encodeURIComponent(t.slug) + '/';
           html +=
             '<div class="tool-row">' +
-              '<button class="star-btn" type="button" aria-label="Pin tool" onclick="togglePin(\'' + t.slug + '\')">' + (isPin ? '★' : '☆') + '</button>' +
-              '<a class="tool-main" href="' + href + '">' +
-                '<strong>' + t.name + '</strong>' +
-                '<div class="tool-meta">' +
-                  '<span class="price-tag">Retail ' + t.price + '</span>' +
-                  '<span class="free-tag">FOUNDER $0</span>' +
-                '</div>' +
+              '<button class="star-btn" type="button" aria-label="Pin tool" onclick="togglePin(\'' + escHtml(t.slug) + '\')">' + (isPin ? '★' : '☆') + '</button>' +
+              '<a class="tool-main" href="' + href + '" rel="noreferrer">' +
+                '<strong>' + escHtml(t.name) + '</strong>' +
+                '<div class="tool-meta"><span class="price-tag">Retail ' + escHtml(t.price) + '</span><span class="free-tag">FOUNDER $0</span></div>' +
               '</a>' +
-              '<a class="open-btn" href="' + href + '">OPEN</a>' +
+              '<a class="open-btn" href="' + href + '" rel="noreferrer">OPEN</a>' +
             '</div>';
         });
         listEl.innerHTML = html;
       }
 
       function renderTools(root) {
+        var total = (vaultData.tools || []).length;
         root.innerHTML =
-          '<input type="search" class="search-input" placeholder="Search all 35 tools (PDF, EXIF, CSV, Bank, HIPAA...)" value="' + currentSearch.replace(/"/g, '&quot;') + '" oninput="onToolSearch(this.value)">' +
+          '<input type="search" class="search-input" placeholder="Search all ' + total + ' tools..." value="' + escHtml(currentSearch) + '" oninput="onToolSearch(this.value)">' +
           '<div class="cat-bar">' +
-            '<button class="cat-pill' + (currentCat === 'all' ? ' active' : '') + '" data-cat="all" type="button" onclick="setToolCat(\'all\')">All (35)</button>' +
+            '<button class="cat-pill' + (currentCat === 'all' ? ' active' : '') + '" data-cat="all" type="button" onclick="setToolCat(\'all\')">All (' + total + ')</button>' +
             '<button class="cat-pill' + (currentCat === 'pinned' ? ' active' : '') + '" data-cat="pinned" type="button" onclick="setToolCat(\'pinned\')">★ Pinned</button>' +
-            '<button class="cat-pill' + (currentCat === 'privacy' ? ' active' : '') + '" data-cat="privacy" type="button" onclick="setToolCat(\'privacy\')">Privacy (8)</button>' +
-            '<button class="cat-pill' + (currentCat === 'business' ? ' active' : '') + '" data-cat="business" type="button" onclick="setToolCat(\'business\')">Business (13)</button>' +
-            '<button class="cat-pill' + (currentCat === 'document' ? ' active' : '') + '" data-cat="document" type="button" onclick="setToolCat(\'document\')">PDF &amp; Docs (9)</button>' +
-            '<button class="cat-pill' + (currentCat === 'media' ? ' active' : '') + '" data-cat="media" type="button" onclick="setToolCat(\'media\')">Media (5)</button>' +
+            '<button class="cat-pill' + (currentCat === 'privacy' ? ' active' : '') + '" data-cat="privacy" type="button" onclick="setToolCat(\'privacy\')">Privacy</button>' +
+            '<button class="cat-pill' + (currentCat === 'business' ? ' active' : '') + '" data-cat="business" type="button" onclick="setToolCat(\'business\')">Business</button>' +
+            '<button class="cat-pill' + (currentCat === 'document' ? ' active' : '') + '" data-cat="document" type="button" onclick="setToolCat(\'document\')">PDF &amp; Docs</button>' +
+            '<button class="cat-pill' + (currentCat === 'media' ? ' active' : '') + '" data-cat="media" type="button" onclick="setToolCat(\'media\')">Media</button>' +
           '</div>' +
           '<div id="toolsList"></div>';
         renderToolsList();
       }
 
       function renderShare(root) {
+        var d = vaultData;
+        var btns = '';
+        (d.copyLinks || []).forEach(function (item, idx) {
+          btns += '<button class="btn-secondary" type="button" data-copy-idx="' + idx + '">📋 Copy ' + escHtml(item.label) + '</button>';
+        });
         root.innerHTML =
           '<div class="card">' +
-            '<div class="card-title"><span>Appoint Authorized Beta Tester</span></div>' +
-            '<p class="card-sub">Share an official beta tester invite via SMS, Email, or WhatsApp directly from your Galaxy S10 without exposing your private Founder Hub URL.</p>' +
+            '<div class="card-title"><span>Appoint Authorized Beta Tester</span><span class="free-tag">ROTATED KEY</span></div>' +
+            '<p class="card-sub">Shares a rotated beta tester link without exposing your Founder Vault or Master Passphrase.</p>' +
             '<button class="btn-primary" type="button" onclick="shareTesterInvite()">📤 Share Beta Tester Invite</button>' +
           '</div>' +
-
           '<div class="card">' +
-            '<div class="card-title"><span>1-Tap Copy Public &amp; Admin Links</span></div>' +
-            '<div class="link-stack">' +
-              '<button class="btn-secondary" type="button" onclick="copyText(\'https://payhip.com/EvergreenMicroTools\', \'Payhip Store URL\')">📋 Copy Payhip Store URL</button>' +
-              '<button class="btn-secondary" type="button" onclick="copyText(\'https://gmitch12967-crypto.github.io/\', \'GitHub Storefront URL\')">📋 Copy GitHub Storefront URL</button>' +
-              '<button class="btn-secondary" type="button" onclick="copyText(\'https://gmitch12967-crypto.github.io/index.html?badge=tester&auth=SOVEREIGN-TESTER-INVITE-2026\', \'Beta Tester Invite Link\')">📋 Copy Beta Tester Invite Link</button>' +
-              '<button class="btn-secondary" type="button" onclick="copyText(\'https://gmitch12967-crypto.github.io/panel.html\', \'Founder Hub URL\')">📋 Copy Private Founder Hub URL</button>' +
-            '</div>' +
+            '<div class="card-title"><span>1-Tap Copy Links</span></div>' +
+            '<div class="link-stack" id="copyStack">' + btns + '</div>' +
           '</div>' +
-
           '<div class="card">' +
-            '<div class="card-title"><span>Galaxy S10 Home Screen Setup</span></div>' +
-            '<p class="card-sub" style="margin-bottom:0;">If not yet installed: open this link in <strong>Chrome</strong> or <strong>Samsung Internet</strong>, tap the menu (<strong>⋮</strong> or <strong>≡</strong>), and choose <strong>Add to Home screen</strong>. Once installed, the top install banner hides automatically.</p>' +
+            '<div class="card-title"><span>Vault Security Summary</span></div>' +
+            '<p class="card-sub" style="margin-bottom:0;">Passphrase never leaves your S10, never touches localStorage, and decrypted data lives only in RAM until 5-minute idle lock, 60-second background hide, or manual Lock/Wipe.</p>' +
           '</div>';
-      }
 
-      function renderCurrentTab() {
-        var root = document.getElementById('content');
-        if (!root) return;
-        root.scrollTop = 0;
-        if (currentTab === 'cmd') renderCommand(root);
-        else if (currentTab === 'priv') renderPrivacy(root);
-        else if (currentTab === 'tools') renderTools(root);
-        else if (currentTab === 'share') renderShare(root);
+        var stack = document.getElementById('copyStack');
+        if (stack) {
+          stack.querySelectorAll('button[data-copy-idx]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var item = d.copyLinks[Number(b.getAttribute('data-copy-idx'))];
+              if (item) window.copyText(item.url, item.label);
+            });
+          });
+        }
       }
 
       window.setActiveTab = function (tab) {
+        if (!vaultData) return;
+        touchActivity();
         currentTab = tab;
         ['cmd', 'priv', 'tools', 'share'].forEach(function (t) {
           var btn = document.getElementById('tab-' + t);
           if (btn) btn.classList.toggle('active', t === tab);
         });
-        renderCurrentTab();
+        var root = document.getElementById('content');
+        if (!root) return;
+        root.scrollTop = 0;
+        if (tab === 'cmd') renderCommand(root);
+        else if (tab === 'priv') renderPrivacy(root);
+        else if (tab === 'tools') renderTools(root);
+        else if (tab === 'share') renderShare(root);
       };
 
-      renderCurrentTab();
+      // Wire Lock Screen controls
+      var passInput = document.getElementById('vaultPass');
+      var visBtn = document.getElementById('btnVis');
+      var unlockBtn = document.getElementById('btnUnlock');
+
+      if (visBtn && passInput) {
+        visBtn.addEventListener('click', function () {
+          passInput.type = (passInput.type === 'password') ? 'text' : 'password';
+        });
+      }
+      if (unlockBtn) {
+        unlockBtn.addEventListener('click', unlockVault);
+      }
+      if (passInput) {
+        passInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') unlockVault();
+        });
+        passInput.focus();
+      }
+
+      if (!VAULT_ENVELOPE || !VAULT_ENVELOPE.ct) {
+        setStatus('Vault locked — awaiting Founder offline seal on laptop.', '');
+      }
     })();
   </script>
 </body>
