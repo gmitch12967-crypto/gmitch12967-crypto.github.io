@@ -516,36 +516,6 @@
     </div>
   </div>
 <script>
-// --- Sovereign Founder Privilege & Comprehensive Support Logic ---
-function checkFounderPrivileges() {
-  var isFounder = false;
-  try {
-    if (localStorage.getItem('sovereign_founder_authenticated') === 'true' ||
-        localStorage.getItem('sovereign_pro_license') === 'FOUNDER_LIFETIME' ||
-        window.location.search.includes('founder=true') ||
-        window.location.search.includes('SOVEREIGN-FOUNDER-2026')) {
-      isFounder = true;
-      localStorage.setItem('sovereign_founder_authenticated', 'true');
-      localStorage.setItem('sovereign_pro_license', 'FOUNDER_LIFETIME');
-    }
-  } catch(e) {}
-
-  if (isFounder) {
-    var banner = document.getElementById('founderVipBanner');
-    if (banner) banner.style.display = 'block';
-
-    // Transform Buy buttons into 100% Free Founder Unlocked Launches & Downloads
-    document.querySelectorAll('a[href*="payhip.com/b/"]').forEach(function(btn) {
-      btn.innerHTML = '👑 LAUNCH PRO (FOUNDER UNLOCKED) &rarr;';
-      btn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
-      btn.style.color = '#fff';
-      btn.style.borderColor = '#34d399';
-      btn.style.boxShadow = '0 0 14px rgba(16,185,129,0.4)';
-      btn.href = '/cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026';
-    });
-  }
-}
-
 function openProductSupportModal() {
   var m = document.getElementById('productSupportModal');
   if (m) m.style.display = 'flex';
@@ -590,39 +560,8 @@ function submitProductSupport() {
   closeProductSupportModal();
 }
 
-window.addEventListener('DOMContentLoaded', checkFounderPrivileges);
-</script>
-  <script>
-  function checkFounderCheckout() {
-    var isFounder = false;
-    try {
-      if (localStorage.getItem('sovereign_founder_authenticated') === 'true' ||
-          localStorage.getItem('sovereign_pro_license') === 'FOUNDER_LIFETIME' ||
-          window.location.search.includes('founder=true') ||
-          window.location.search.includes('SOVEREIGN-FOUNDER-2026')) {
-        isFounder = true;
-      }
-    } catch(e) {}
 
-    if (isFounder) {
-      var cartCard = document.querySelector('.cart-card');
-      if (cartCard) {
-        cartCard.innerHTML = `
-          <div style="background:linear-gradient(135deg, #064e3b, #047857); border:1.5px solid #34d399; border-radius:12px; padding:20px; text-align:center; color:#fff; margin-bottom:16px;">
-            <div style="font-size:24px; margin-bottom:6px;">👑</div>
-            <h2 style="font-size:20px; font-weight:800; color:#fff; margin-bottom:4px;">FOUNDER MASTER AUTHORITY VERIFIED</h2>
-            <p style="font-size:12.5px; color:#a7f3d0; margin-bottom:14px;">You own this entire platform. No payment or credit card is required on this device.</p>
-            <div style="display:flex; flex-direction:column; gap:8px; max-width:360px; margin:0 auto;">
-              <a href="/cleaner/?founder=true&key=SOVEREIGN-FOUNDER-2026" style="background:#fff; color:#064e3b; padding:12px; border-radius:8px; font-weight:800; font-size:13.5px; text-decoration:none;">⚡ LAUNCH FULL PRO WORKSTATION &rarr;</a>
-              <a href="https://payhip.com/product/download/6zYQJErbzq" style="background:rgba(255,255,255,0.15); border:1px solid #34d399; color:#fff; padding:10px; border-radius:8px; font-weight:700; font-size:12.5px; text-decoration:none;">⬇️ DIRECT STANDALONE .ZIP DOWNLOAD</a>
-              <a href="/panel.html" style="color:#a7f3d0; font-size:12px; text-decoration:underline; margin-top:6px;">Return to S10+ Founder Control Panel</a>
-            </div>
-          </div>
-        `;
-      }
-    }
-  }
-  window.addEventListener('DOMContentLoaded', checkFounderCheckout);
-  </script>
+</script>
+  
 </body>
 </html>
