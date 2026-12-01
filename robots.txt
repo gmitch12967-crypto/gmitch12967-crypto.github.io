@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /panel.html
+Disallow: /panel-manifest.json
 
 Sitemap: https://gmitch12967-crypto.github.io/sitemap.xml
