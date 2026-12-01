@@ -1,13 +1,12 @@
 {
-  "name": "Sovereign Founder Command Hub",
-  "short_name": "FounderHub",
+  "name": "Restricted Vault",
+  "short_name": "Vault",
   "start_url": "/panel.html",
-  "scope": "/",
+  "scope": "/panel.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
-  "description": "Dedicated standalone Master Control Panel for Sovereign Tech Founder. Full device authority, tester management, and zero-telemetry operations.",
+  "background_color": "#050811",
+  "theme_color": "#050811",
   "icons": [
     {
       "src": "/cleaner/icon-192.png",
