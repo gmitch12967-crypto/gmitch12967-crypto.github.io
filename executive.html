@@ -1,50 +1,174 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KestrelLock Executive Suite — 100% Offline Privacy, Forensic &amp; Comp Software</title>
-<meta name="description" content="Executive-grade 100% offline Windows desktop software for attorneys, executives, founders &amp; physicians: Forensic Office/PDF Leak Scrubber, Comp &amp; Equity Modeler, SHA-256 Counsel Evidence Vault, Data-Broker Removal Command &amp; Clean-Room Travel Briefcase.">
-<link rel="canonical" href="https://kestrellock.com/executive.html">
-<link rel="icon" href="/icon-256.png">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-K65MWK50CP"></script>
-<script src="/ga4-tracker.js" defer></script>
-<style>
-body{margin:0;background:#060a14;color:#e2e8f0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;line-height:1.6;}
-.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 64px;}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:800;font-size:18px;}
-.brand img{width:40px;height:40px;border-radius:10px;}
-.hero{text-align:center;margin-bottom:36px;}
-.hero img{width:100%;max-width:860px;border-radius:16px;border:1px solid rgba(251,191,36,0.35);margin-bottom:20px;}
-h1{font-size:clamp(28px,4vw,42px);color:#fff;margin:0 0 10px;}
-.sub{max-width:740px;margin:0 auto 20px;color:#cbd5e1;font-size:16px;}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;}
-.card{background:linear-gradient(150deg,#0d1426,#090e1c);border:1px solid rgba(251,191,36,0.3);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;}
-.row{display:flex;justify-content:space-between;align-items:center;}
-.badge{font-size:10.5px;font-weight:800;color:#fbbf24;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);padding:3px 9px;border-radius:999px;}
-.price{color:#34d399;font-size:18px;}
-.card h2{margin:6px 0;font-size:18px;color:#fff;}
-.card p{margin:0;font-size:13.5px;color:#94a3b8;}
-.btn{display:block;text-align:center;padding:11px 16px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#0b1120;font-weight:800;text-decoration:none;font-size:13.5px;}
-footer{margin-top:48px;padding-top:20px;border-top:1px solid #1e293b;text-align:center;color:#64748b;font-size:12.5px;}
-footer a{color:#38bdf8;}
-</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KestrelLock Executive Suite — 100% Offline Privacy, Forensic &amp; Comp Software</title>
+  <meta name="description" content="Executive-grade 100% offline Windows desktop software for attorneys, executives, founders &amp; physicians: Forensic Office/PDF Leak Scrubber, Comp &amp; Equity Modeler, SHA-256 Counsel Evidence Vault, Data-Broker Removal Command &amp; Clean-Room Travel Briefcase.">
+  <link rel="canonical" href="https://kestrellock.com/executive.html">
+  <link rel="icon" href="/icon-256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K65MWK50CP"></script>
+  <script src="/ga4-tracker.js" defer></script>
+  <script src="https://payhip.com/payhip.js" defer></script>
+  <style>
+    :root{--bg:#060912;--surface:#0c1220;--border:rgba(148,163,184,0.18);--gold:#fbbf24;--gold2:#f59e0b;--text:#f8fafc;--muted:#94a3b8;--emerald:#10b981;}
+    *{box-sizing:border-box;}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;line-height:1.6;}
+    .wrap{max-width:1160px;margin:0 auto;padding:28px 20px 72px;}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+    .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em;}
+    .brand img{width:36px;height:36px;border-radius:9px;}
+    nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;}
+    nav a:hover{color:#fff;}
+    .hero{text-align:center;margin-bottom:40px;}
+    .pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.32);margin-bottom:14px;}
+    h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4.2vw,44px);color:#fff;margin:0 0 12px;letter-spacing:-.02em;}
+    .sub{max-width:740px;margin:0 auto 18px;color:var(--muted);font-size:16px;}
+    .guarantee-inline{font-size:13.5px;color:#6ee7b7;font-weight:600;margin-bottom:24px;}
+    .guarantee-inline a{color:#6ee7b7;text-decoration:underline;}
+    .hero-banner{width:100%;max-width:860px;border-radius:16px;border:1px solid rgba(251,191,36,0.32);display:block;margin:0 auto;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:border-color .2s;}
+    .card:hover{border-color:rgba(251,191,36,0.45);}
+    .card.featured{border-color:rgba(251,191,36,0.6);background:linear-gradient(160deg,#121829,#0b1120);}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+    .badge{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);padding:3px 9px;border-radius:999px;}
+    .price{color:#fff;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;}
+    .shot{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:block;}
+    .card h2{margin:2px 0 4px;font-size:18px;color:#fff;}
+    .card p{margin:0;font-size:13.5px;color:var(--muted);}
+    .actions{display:flex;gap:8px;margin-top:4px;}
+    .btn{flex:1;display:inline-flex;justify-content:center;align-items:center;padding:11px 14px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#060912;font-weight:800;text-decoration:none;font-size:13.5px;transition:opacity .15s;}
+    .btn:hover{opacity:.92;}
+    .btn-cart{display:inline-flex;justify-content:center;align-items:center;padding:11px 14px;border-radius:10px;background:#11192b;color:#f8fafc;border:1px solid var(--border);font-weight:700;text-decoration:none;font-size:13px;}
+    .btn-cart:hover{border-color:var(--gold);color:var(--gold);}
+    footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--border);text-align:center;color:#64748b;font-size:13px;}
+    footer a{color:var(--gold);text-decoration:none;}
+    footer a:hover{text-decoration:underline;}
+  </style>
+</head>
+<body>
 <div class="wrap">
-  <div class="top">
-    <a class="brand" href="/"><img src="/icon-256.png" alt="KestrelLock">KESTRELLOCK</a>
-    <a href="/" style="color:#38bdf8;text-decoration:none;font-weight:700;font-size:13.5px;">&larr; All 53 Offline Tools</a>
-  </div>
-  <div class="hero">
-    <img src="/hero-banner.jpg" alt="KestrelLock Executive Suite">
+  <header>
+    <a class="brand" href="/"><img src="/icon-256.png" alt="KestrelLock"><span>KESTRELLOCK</span></a>
+    <nav aria-label="Primary">
+      <a href="/">All 49 Tools</a>
+      <a href="/terms.html#refund-policy">14-Day Guarantee</a>
+      <a href="/help.html">Support</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="pill">5-App Executive Suite &bull; 100% Offline Windows 10/11</div>
     <h1>KestrelLock Executive Suite</h1>
-    <p class="sub">Five high-trust, 100% offline Windows desktop apps crafted for executives, attorneys, physicians, founders, and board members—zero cloud uploads, zero telemetry, one-time perpetual ownership.</p>
-  </div>
-  <div class="grid"><div class='card'><div class='row'><span class='badge'>FLAGSHIP HUB</span><strong class='price'>.99</strong></div><h2>KestrelLock Care Pro v3.0</h2><p>100% offline Windows PC cleaner, 1-click Advertising ID Registry shield, EXIF scrubber, automatic 52-tool launcher hub &amp; adaptive Smart Assistant with cross-tool autofill.</p><a class='btn' href='https://payhip.com/b/BAmFe' target='_blank' rel='noopener'>Buy Perpetual License (.99) &rarr;</a></div>
-<div class='card'><div class='row'><span class='badge'>EXECUTIVE BUNDLE (5 APPS)</span><strong class='price'>.00</strong></div><h2>KestrelLock Executive Suite</h2><p>All 5 executive-grade offline apps in one perpetual license: Forensic Doc Scrubber, Executive Comp Modeler, SHA-256 Counsel Evidence Vault, Privacy Removal Hub &amp; Clean-Room Travel Briefcase.</p><a class='btn' href='https://payhip.com/b/MZJ90' target='_blank' rel='noopener'>Buy Perpetual License (.00) &rarr;</a></div>
-<div class='card'><div class='row'><span class='badge'>EXECUTIVE SUITE</span><strong class='price'>.00</strong></div><h2>Forensic Doc Scrubber</h2><p>Inspect Word, Excel, PowerPoint &amp; PDF files offline for hidden authors, company paths, comments, tracked deletions &amp; speaker notes—sanitize in 1 click.</p><a class='btn' href='https://payhip.com/b/u94Hm' target='_blank' rel='noopener'>Buy Perpetual License (.00) &rarr;</a></div>
-<div class='card'><div class='row'><span class='badge'>EXECUTIVE SUITE</span><strong class='price'>.00</strong></div><h2>Executive Comp &amp; Equity Modeler</h2><p>Compare up to 3 executive offers side-by-side offline: 4-year cash + RSU/ISO/NSO vesting waterfalls, 0.5x–5x exit matrix &amp; cliff/severance risk scorecard.</p><a class='btn' href='https://payhip.com/b/452JC' target='_blank' rel='noopener'>Buy Perpetual License (.00) &rarr;</a></div>
-<div class='card'><div class='row'><span class='badge'>EXECUTIVE SUITE</span><strong class='price'>.00</strong></div><h2>Counsel Evidence Vault (SHA-256)</h2><p>Build a SHA-256 hash-chained incident chronology with exhibit file hashes, 1-click integrity verification, printable Counsel Exhibit Binder &amp; AES-256 .svcase export.</p><a class='btn' href='https://payhip.com/b/J6I1L' target='_blank' rel='noopener'>Buy Perpetual License (.00) &rarr;</a></div>
-<div class='card'><div class='row'><span class='badge'>EXECUTIVE SUITE</span><strong class='price'>.00</strong></div><h2>Privacy Removal Hub (22+ Brokers)</h2><p>Zero-cloud data-broker opt-out tracker (22+ major brokers), 45-day statutory compliance countdowns, 1-click CCPA/CPRA/GDPR removal letters &amp; exposure scorecard.</p><a class='btn' href='https://payhip.com/b/ozcJO' target='_blank' rel='noopener'>Buy Perpetual License (.00) &rarr;</a></div>
-<div class='card'><div class='row'><span class='badge'>EXECUTIVE SUITE</span><strong class='price'>.00</strong></div><h2>Clean-Room Travel Briefcase</h2><p>Pre-flight border-crossing device hygiene audit + AES-256-GCM encrypted .svtrip travel briefcase for passport/visa scans, medical/evac info &amp; printable emergency wallet card.</p><a class='btn' href='https://payhip.com/b/Qr3Ke' target='_blank' rel='noopener'>Buy Perpetual License (.00) &rarr;</a></div>
+    <p class="sub">Five high-trust, air-gapped Windows desktop applications crafted for executives, attorneys, physicians, founders, and board members. Zero cloud uploads, zero telemetry, one-time perpetual ownership.</p>
+    <p class="guarantee-inline">&#10003; One-time perpetual license &bull; &#10003; <a href="/terms.html#refund-policy">14-Day Satisfaction &amp; Compatibility Guarantee</a> &bull; &#10003; Instant download</p>
+    <img class="hero-banner" src="/hero-banner.jpg" alt="KestrelLock Executive Suite" width="860" height="440" fetchpriority="high">
+  </section>
+
+  <section class="grid">
+    <article class="card featured">
+      <div>
+        <div class="row"><span class="badge">Best Value &bull; All 5 Apps (Save $56)</span><strong class="price">$149.00</strong></div>
+        <img class="shot" src="/shots/shot-exec-comp.jpg" alt="KestrelLock Executive Suite Desktop Interface" width="960" height="600" loading="lazy" style="margin:12px 0;">
+        <h2>KestrelLock Executive Suite</h2>
+        <p>All 5 executive-grade offline apps in one perpetual license: Forensic Doc Scrubber, Executive Comp Modeler, SHA-256 Counsel Evidence Vault, Privacy Removal Hub &amp; Clean-Room Travel Briefcase.</p>
+      </div>
+      <div class="actions">
+        <a class="btn payhip-buy-button" data-product="MZJ90" data-theme="none" href="https://payhip.com/b/MZJ90" target="_blank" rel="noopener">Buy Suite ($149)</a>
+        <a class="btn-cart payhip-add-to-cart-button" data-product="MZJ90" data-theme="none" href="https://payhip.com/b/MZJ90" target="_blank" rel="noopener">+ Cart</a>
+      </div>
+    </article>
+
+    <article class="card featured">
+      <div>
+        <div class="row"><span class="badge">Flagship Hub</span><strong class="price">$49.99</strong></div>
+        <img class="shot" src="/shots/shot-care-pro.jpg" alt="KestrelLock Care Pro v3.0 Desktop Interface" width="960" height="600" loading="lazy" style="margin:12px 0;">
+        <h2>KestrelLock Care Pro v3.0</h2>
+        <p>100% offline Windows PC cleaner, 1-click Advertising ID Registry shield, EXIF scrubber, automatic 52-tool launcher hub &amp; adaptive Smart Assistant with cross-tool autofill.</p>
+      </div>
+      <div class="actions">
+        <a class="btn payhip-buy-button" data-product="BAmFe" data-theme="none" href="https://payhip.com/b/BAmFe" target="_blank" rel="noopener">Buy Care Pro ($49.99)</a>
+        <a class="btn-cart payhip-add-to-cart-button" data-product="BAmFe" data-theme="none" href="https://payhip.com/b/BAmFe" target="_blank" rel="noopener">+ Cart</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="row"><span class="badge">Executive Suite &bull; Tool 49</span><strong class="price">$39.00</strong></div>
+        <h2>Forensic Doc Scrubber</h2>
+        <p>Inspect Word, Excel, PowerPoint &amp; PDF files offline for hidden authors, company paths, comments, tracked deletions &amp; speaker notes — sanitize into a clean copy in 1 click.</p>
+      </div>
+      <div class="actions">
+        <a class="btn payhip-buy-button" data-product="u94Hm" data-theme="none" href="https://payhip.com/b/u94Hm" target="_blank" rel="noopener">Buy ($39.00)</a>
+        <a class="btn-cart payhip-add-to-cart-button" data-product="u94Hm" data-theme="none" href="https://payhip.com/b/u94Hm" target="_blank" rel="noopener">+ Cart</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="row"><span class="badge">Executive Suite &bull; Tool 50</span><strong class="price">$39.00</strong></div>
+        <img class="shot" src="/shots/shot-exec-comp.jpg" alt="Executive Comp &amp; Equity Modeler UI" width="960" height="600" loading="lazy" style="margin:12px 0;">
+        <h2>Executive Comp &amp; Equity Modeler</h2>
+        <p>Compare up to 3 executive offers side-by-side offline: 4-year cash + RSU/ISO/NSO vesting waterfalls, 0.5x–5x exit matrix &amp; cliff/severance risk scorecard.</p>
+      </div>
+      <div class="actions">
+        <a class="btn payhip-buy-button" data-product="452JC" data-theme="none" href="https://payhip.com/b/452JC" target="_blank" rel="noopener">Buy ($39.00)</a>
+        <a class="btn-cart payhip-add-to-cart-button" data-product="452JC" data-theme="none" href="https://payhip.com/b/452JC" target="_blank" rel="noopener">+ Cart</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="row"><span class="badge">Executive Suite &bull; Tool 51</span><strong class="price">$49.00</strong></div>
+        <img class="shot" src="/shots/shot-evidence-vault.jpg" alt="Counsel Evidence Vault UI" width="960" height="600" loading="lazy" style="margin:12px 0;">
+        <h2>Counsel Evidence Vault (SHA-256)</h2>
+        <p>Build a SHA-256 hash-chained incident chronology with exhibit file hashes, 1-click integrity verification, printable Counsel Exhibit Binder &amp; AES-256 .svcase export.</p>
+      </div>
+      <div class="actions">
+        <a class="btn payhip-buy-button" data-product="J6I1L" data-theme="none" href="https://payhip.com/b/J6I1L" target="_blank" rel="noopener">Buy ($49.00)</a>
+        <a class="btn-cart payhip-add-to-cart-button" data-product="J6I1L" data-theme="none" href="https://payhip.com/b/J6I1L" target="_blank" rel="noopener">+ Cart</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="row"><span class="badge">Executive Suite &bull; Tool 52</span><strong class="price">$39.00</strong></div>
+        <img class="shot" src="/shots/shot-privacy-hub.jpg" alt="Privacy Removal Hub UI" width="960" height="600" loading="lazy" style="margin:12px 0;">
+        <h2>Privacy Removal Hub (22+ Brokers)</h2>
+        <p>Zero-cloud data-broker opt-out tracker (22+ major brokers), 45-day statutory compliance countdowns, 1-click CCPA/CPRA/GDPR removal letters &amp; exposure scorecard.</p>
+      </div>
+      <div class="actions">
+        <a class="btn payhip-buy-button" data-product="ozcJO" data-theme="none" href="https://payhip.com/b/ozcJO" target="_blank" rel="noopener">Buy ($39.00)</a>
+        <a class="btn-cart payhip-add-to-cart-button" data-product="ozcJO" data-theme="none" href="https://payhip.com/b/ozcJO" target="_blank" rel="noopener">+ Cart</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="row"><span class="badge">Executive Suite &bull; Tool 53</span><strong class="price">$39.00</strong></div>
+        <h2>Clean-Room Travel Briefcase</h2>
+        <p>Pre-flight border-crossing device hygiene audit + AES-256-GCM encrypted .svtrip travel briefcase for passport/visa scans, medical/evac info &amp; printable emergency wallet card.</p>
+      </div>
+      <div class="actions">
+        <a class="btn payhip-buy-button" data-product="Qr3Ke" data-theme="none" href="https://payhip.com/b/Qr3Ke" target="_blank" rel="noopener">Buy ($39.00)</a>
+        <a class="btn-cart payhip-add-to-cart-button" data-product="Qr3Ke" data-theme="none" href="https://payhip.com/b/Qr3Ke" target="_blank" rel="noopener">+ Cart</a>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    &copy; 2026 KestrelLock &bull; Sharp tools. Zero cloud. Locked to your desk. &bull;
+    <a href="/">All Tools</a> &bull;
+    <a href="/help.html">Support</a> &bull;
+    <a href="/terms.html#refund-policy">14-Day Refund Guarantee</a> &bull;
+    <a href="mailto:support@kestrellock.com">support@kestrellock.com</a>
+  </footer>
 </div>
-  <footer>&copy; 2026 KestrelLock &bull; <a href="/terms.html">Terms</a> &bull; <a href="mailto:support@kestrellock.com">support@kestrellock.com</a></footer>
-</div>  <script src="/support-widget.js" defer></script>
-</body></html>
+<script src="/support-widget.js" defer></script>
+</body>
+</html>
