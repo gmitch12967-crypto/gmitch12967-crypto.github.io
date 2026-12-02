@@ -1,4 +1,4 @@
-;(function(){
+﻿;(function(){
     const PREFIX = 'kl-sup';
     const css = `
         .${PREFIX}-fab{
@@ -153,8 +153,8 @@
             a: `OCR uses Windows 10/11 built-in OCR (en-US); AES-256 .svlock files require your exact passphrase (zero cloud recovery); Forensic Scrubber saves a brand-new _CLEAN copy and never overwrites your original file.`
         },
         {
-            q: 'Refunds & perpetual licensing',
-            a: `All KestrelLock products are one-time perpetual licenses with zero subscriptions. Contact support@kestrellock.com with your Payhip order ID for billing assistance.`
+            q: '14-Day Refund Guarantee & perpetual licensing',
+            a: `All KestrelLock apps are one-time perpetual licenses with zero subscriptions and include a 14-Day Satisfaction & Compatibility Guarantee. If an app won't run on Windows 10/11 or isn't the right fit, email support@kestrellock.com within 14 days with your Payhip order ID (or checkout email) for a fast fix or 100% refund back to your original payment method. Full details: kestrellock.com/terms.html#refund-policy`
         }
     ];
 
@@ -206,8 +206,8 @@
         search.addEventListener('input',()=>{
             const term = search.value.toLowerCase();
             accContainer.childNodes.forEach(acc=>{
-                const q = acc.querySelector(`.${PREFIX}-acc-header`).textContent.toLowerCase();
-                acc.style.display = q.includes(term) ? '' : 'none';
+                const text = acc.textContent.toLowerCase();
+                acc.style.display = text.includes(term) ? '' : 'none';
             });
         });
     }
