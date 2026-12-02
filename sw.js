@@ -1,5 +1,5 @@
-// KestrelLock - Offline PWA Service Worker (v12-obsidian-gold-redesign)
-const CACHE_NAME = 'kestrellock-offline-v12';
+// KestrelLock - Offline PWA Service Worker (v13-launch-promo-trial)
+const CACHE_NAME = 'kestrellock-offline-v13';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
