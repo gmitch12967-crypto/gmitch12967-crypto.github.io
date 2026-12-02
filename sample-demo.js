@@ -25,7 +25,7 @@
     const ctx = c.getContext("2d");
     ctx.fillStyle = "#f8fafc"; ctx.fillRect(0, 0, 800, 600);
     ctx.fillStyle = "#0f172a"; ctx.font = "bold 28px sans-serif";
-    ctx.fillText("EVERGREEN MICRO-TOOLS — SAMPLE DEMO DOCUMENT", 40, 80);
+    ctx.fillText("KESTRELLOCK — SAMPLE DEMO DOCUMENT", 40, 80);
     ctx.fillStyle = "#334155"; ctx.font = "20px monospace";
     ctx.fillText("Account / Receipt Ref : #INV-2026-0894", 40, 150);
     ctx.fillText("Sensitive Account No  : 4532-xxxx-xxxx-8891", 40, 200);
@@ -38,7 +38,7 @@
   }
 
   function makeMinimalPdfBytes() {
-    const pdfText = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length 118>>stream\nBT /F1 18 Tf 50 720 Td (Evergreen Micro-Tools - 1-Click Sample Demo PDF) Tj /F1 12 Tf 0 -30 Td (100% Local Processing - Zero Cloud Uploads.) Tj ET\nendstream\nendobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000052 00000 n \n0000000101 00000 n \n0000000207 00000 n \n0000000375 00000 n \ntrailer<</Size 6/Root 1 0 R>>\nstartxref\n442\n%%EOF";
+    const pdfText = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length 118>>stream\nBT /F1 18 Tf 50 720 Td (KestrelLock - 1-Click Sample Demo PDF) Tj /F1 12 Tf 0 -30 Td (100% Local Processing - Zero Cloud Uploads.) Tj ET\nendstream\nendobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000052 00000 n \n0000000101 00000 n \n0000000207 00000 n \n0000000375 00000 n \ntrailer<</Size 6/Root 1 0 R>>\nstartxref\n442\n%%EOF";
     return new Uint8Array(pdfText.split("").map(ch => ch.charCodeAt(0)));
   }
 
@@ -86,10 +86,10 @@
           try {
             const doc = await window.PDFLib.PDFDocument.create();
             const p1 = doc.addPage([612, 792]);
-            p1.drawText("Evergreen Micro-Tools — 1-Click Sample Demo PDF (Page 1)", { x: 50, y: 720, size: 16 });
+            p1.drawText("KestrelLock — 1-Click Sample Demo PDF (Page 1)", { x: 50, y: 720, size: 16 });
             p1.drawText("100% Local Processing inside your browser. Zero cloud uploads.", { x: 50, y: 685, size: 12 });
             const p2 = doc.addPage([612, 792]);
-            p2.drawText("Evergreen Micro-Tools — Sample Demo PDF (Page 2)", { x: 50, y: 720, size: 16 });
+            p2.drawText("KestrelLock — Sample Demo PDF (Page 2)", { x: 50, y: 720, size: 16 });
             pdfBytes = await doc.save();
           } catch (e) {}
         }

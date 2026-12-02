@@ -1,4 +1,4 @@
-/* Evergreen Micro-Tools — GA4 Click, Scroll & Active Stay-Time Tracker (Privacy-Safe) */
+/* KestrelLock — GA4 Click, Scroll & Active Stay-Time Tracker (Privacy-Safe) */
 (function () {
   'use strict';
   var GA_ID = 'G-K65MWK50CP';

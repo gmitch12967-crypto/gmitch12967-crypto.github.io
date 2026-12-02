@@ -1,4 +1,4 @@
-// Sovereign Tech - Offline PWA Service Worker (v8-zero-vault-cache)
+// KestrelLock - Offline PWA Service Worker (v8-zero-vault-cache)
 const CACHE_NAME = 'sovereign-offline-v8';
 const PRECACHE_ASSETS = [
   '/',

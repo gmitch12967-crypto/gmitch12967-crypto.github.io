@@ -2,10 +2,10 @@
 <XML_DIZ_INFO>
   <MASTER_PAD_VERSION_INFO>
     <PAD_VERSION>4.0</PAD_VERSION>
-    <MASTER_PAD_INFO>Sovereign Tech Software Architecture Group</MASTER_PAD_INFO>
+    <MASTER_PAD_INFO>KestrelLock Software Architecture Group</MASTER_PAD_INFO>
   </MASTER_PAD_VERSION_INFO>
   <Company_Info>
-    <Company_Name>Sovereign Tech Group</Company_Name>
+    <Company_Name>KestrelLock Group</Company_Name>
     <Address_1>Commercial Software Architecture</Address_1>
     <City_Town>New York</City_Town>
     <State_Province>NY</State_Province>
@@ -15,15 +15,15 @@
     <Contact_Info>
       <Author_First_Name>George</Author_First_Name>
       <Author_Last_Name>Mitchell</Author_Last_Name>
-      <Contact_Email>sovereigntech.hq@proton.me</Contact_Email>
+      <Contact_Email>support@kestrellock.com</Contact_Email>
     </Contact_Info>
     <Support_Info>
-      <Support_Email>sovereigntech.hq@proton.me</Support_Email>
+      <Support_Email>support@kestrellock.com</Support_Email>
       <Support_URL>https://gmitch12967-crypto.github.io/</Support_URL>
     </Support_Info>
   </Company_Info>
   <Program_Info>
-    <Program_Name>Sovereign PC Care</Program_Name>
+    <Program_Name>KestrelLock Care Pro</Program_Name>
     <Program_Version>1.0.4</Program_Version>
     <Program_Release_Month>11</Program_Release_Month>
     <Program_Release_Day>28</Program_Release_Day>
@@ -44,8 +44,8 @@
       <Keywords>pc cleaner, privacy tool, offline utilities, system maintenance, onedrive remover, junk cleaner, un-hijack folders, standalone executable</Keywords>
       <Char_Desc_45>1-Click Offline Windows Desktop Maintenance</Char_Desc_45>
       <Char_Desc_80>Lightweight, privacy-first PC cleaner that safely flushes junk with zero cloud.</Char_Desc_80>
-      <Char_Desc_250>Sovereign PC Care is a lightweight, privacy-first Windows desktop cleaner that safely flushes temporary caches, un-hijacks local user shell folders, and terminates background bloat with zero cloud telemetry.</Char_Desc_250>
-      <Char_Desc_2000>Sovereign PC Care is an elegant standalone maintenance tool built for Windows 10 and 11 users who demand clean, uncompromised PC performance without subscriptions, cloud telemetry, or bundled third-party bloatware. Operating on a strict Local-First doctrine, the application performs comprehensive 1-click system optimization: flushing browser caches, clearing temporary thumbnail databases, removing orphaned diagnostic crash dumps, and un-hijacking Windows Explorer User Shell folders back to local C:\Users\ paths. All operations execute strictly within local memory and local CPU instructions with zero network telemetry.</Char_Desc_2000>
+      <Char_Desc_250>KestrelLock Care Pro is a lightweight, privacy-first Windows desktop cleaner that safely flushes temporary caches, un-hijacks local user shell folders, and terminates background bloat with zero cloud telemetry.</Char_Desc_250>
+      <Char_Desc_2000>KestrelLock Care Pro is an elegant standalone maintenance tool built for Windows 10 and 11 users who demand clean, uncompromised PC performance without subscriptions, cloud telemetry, or bundled third-party bloatware. Operating on a strict Local-First doctrine, the application performs comprehensive 1-click system optimization: flushing browser caches, clearing temporary thumbnail databases, removing orphaned diagnostic crash dumps, and un-hijacking Windows Explorer User Shell folders back to local C:\Users\ paths. All operations execute strictly within local memory and local CPU instructions with zero network telemetry.</Char_Desc_2000>
     </English>
   </Program_Descriptions>
   <Web_Info>

@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = "sovereign-mobile-care-v3.4.0";
+﻿const CACHE_NAME = "sovereign-mobile-care-v9.4.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
