@@ -1,5 +1,5 @@
-// KestrelLock - Offline PWA Service Worker (v9-zero-vault-cache)
-const CACHE_NAME = 'sovereign-offline-v9';
+// KestrelLock - Offline PWA Service Worker (v10-zero-vault-cache)
+const CACHE_NAME = 'sovereign-offline-v10';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',

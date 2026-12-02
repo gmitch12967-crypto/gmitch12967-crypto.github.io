@@ -1,151 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Instant plain-English answers and troubleshooting for KestrelLock offline editions, CSV files, passport photo printing, and QR signs." />
-  <meta name="theme-color" content="#0b1120" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon-256.png" />
-  <title>Help &amp; Quick Fixes — KestrelLock</title>
-  <style>
-    :root { --bg:#0b1120; --card:#16223a; --border:#263656; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --green:#22c55e; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding:1.5rem 1rem 4rem; }
-    .container { max-width:920px; margin:0 auto; }
-    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:0.75rem; }
-    .back { color:var(--accent); text-decoration:none; font-weight:600; }
-    h1 { font-size:1.9rem; margin-bottom:0.4rem; }
-    .sub { color:var(--muted); margin-bottom:1.25rem; }
-    .search-box {
-      width:100%;
-      background:#111a2e;
-      color:var(--text);
-      border:1px solid var(--border);
-      border-radius:10px;
-      padding:0.8rem 1rem;
-      font-size:1rem;
-      margin-bottom:1rem;
-    }
-    .pills { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.5rem; }
-    .pill {
-      background:#111a2e; color:var(--muted); border:1px solid var(--border);
-      padding:0.4rem 0.85rem; border-radius:999px; font-size:0.85rem; font-weight:600; cursor:pointer;
-    }
-    .pill.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
-    .faq-list { display:grid; gap:0.9rem; }
-    .faq { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.25rem; }
-    .faq h2 { font-size:1.05rem; color:var(--accent); margin-bottom:0.45rem; }
-    .faq p { color:#cbd5e1; font-size:0.94rem; }
-    .empty { color:var(--muted); text-align:center; padding:2rem; display:none; }
-  </style>
-
-  <!-- KestrelLock Privacy-First Live Web Counter (Zero-Cookie, Zero-PII) -->
-  <script src="https://cdn.counter.dev/script.js" data-id="e17fc30a-5210-435d-9c71-b5ebfc373834" data-utcoffset="-5"></script>
-  <!-- Google Analytics 4 + Store Click & Stay-Time Tracker -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KestrelLock Support &amp; Self-Fix Center</title>
+  <meta name="description" content="Instant troubleshooting, Windows SmartScreen guide, KestrelLock Care Pro setup, and direct engineering support ticket submission for all 53 KestrelLock offline Windows apps.">
+  <link rel="canonical" href="https://kestrellock.com/help.html">
+  <link rel="icon" href="/icon-256.png">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-K65MWK50CP"></script>
   <script src="/ga4-tracker.js" defer></script>
+  <style>
+    body{margin:0;background:#060a14;color:#e2e8f0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;line-height:1.6;}
+    .wrap{max-width:1060px;margin:0 auto;padding:28px 20px 72px;}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px;}
+    .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:18px;}
+    .brand img{width:38px;height:38px;border-radius:10px;}
+    .nav a{color:#38bdf8;text-decoration:none;font-weight:700;font-size:13.5px;margin-left:16px;}
+    .hero{text-align:center;margin-bottom:32px;padding:28px;background:linear-gradient(155deg,#0d1426,#090e1c);border:1px solid rgba(251,191,36,0.3);border-radius:16px;}
+    h1{margin:0 0 8px;color:#fff;font-size:clamp(26px,3.6vw,36px);}
+    .sub{max-width:700px;margin:0 auto 16px;color:#94a3b8;font-size:15px;}
+    .search{width:100%;max-width:540px;padding:12px 16px;border-radius:10px;border:1px solid #334155;background:#0b1120;color:#fff;font-size:14px;outline:none;}
+    .search:focus{border-color:#fbbf24;}
+    .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start;}
+    @media(max-width:860px){.grid{grid-template-columns:1fr;}}
+    .card{background:#0b1120;border:1px solid #1e293b;border-radius:14px;padding:22px;}
+    .card h2{margin:0 0 14px;color:#fbbf24;font-size:18px;}
+    details{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+    details[open]{border-color:rgba(56,189,248,0.45);}
+    summary{cursor:pointer;font-weight:700;color:#f8fafc;font-size:14px;}
+    details p{margin:10px 0 0;color:#cbd5e1;font-size:13.5px;}
+    label{display:block;font-size:12px;color:#94a3b8;margin:10px 0 4px;font-weight:600;}
+    select,input,textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid #334155;background:#060a14;color:#f8fafc;font-size:13.5px;font-family:inherit;}
+    .btn{display:block;width:100%;margin-top:12px;padding:11px 14px;border:none;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;text-align:center;text-decoration:none;}
+    .btn-primary{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#0b1120;}
+    .btn-sec{background:#1e293b;color:#e2e8f0;border:1px solid #334155;}
+    .note{margin-top:10px;font-size:12px;color:#34d399;min-height:18px;}
+    footer{margin-top:44px;padding-top:20px;border-top:1px solid #1e293b;text-align:center;color:#64748b;font-size:12.5px;}
+    footer a{color:#38bdf8;}
+  </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <a class="back" href="./index.html">← Back to KestrelLock Library</a>
-      <a class="back" href="https://payhip.com/EvergreenMicroTools" target="_blank" rel="noopener" style="color:var(--green);">Payhip Store →</a>
-    </div>
-
-    <h1>Help &amp; Quick Fixes</h1>
-    <p class="sub">Type a word below (like <em>zip</em>, <em>Excel</em>, <em>passport</em>, <em>QR</em>, or <em>payment</em>) to jump straight to the answer.</p>
-
-    <input type="text" id="txtSearch" class="search-box" placeholder="Search for help (e.g., How do I open the zip? Passport size wrong?)..." />
-
-    <div class="pills">
-      <button class="pill active" data-cat="all">All Topics</button>
-      <button class="pill" data-cat="zip">Offline ZIP Setup</button>
-      <button class="pill" data-cat="csv">CSV &amp; Excel</button>
-      <button class="pill" data-cat="photo">Photos &amp; Passport</button>
-      <button class="pill" data-cat="qr">QR &amp; Wi-Fi</button>
-      <button class="pill" data-cat="pay">Payments &amp; Downloads</button>
-    </div>
-
-    <div class="faq-list" id="faqList">
-      <div class="faq" data-cat="zip">
-        <h2>How do I open my Offline Edition .zip file?</h2>
-        <p><strong>Windows:</strong> Right-click the <code>.zip</code> file, click <strong>Extract All...</strong>, open the new folder, and double-click the <code>.html</code> file inside. It opens right in Chrome or Edge with no internet needed.<br/><strong>Mac:</strong> Double-click the <code>.zip</code> file to unzip it, then double-click the <code>.html</code> file to open it in Safari or Chrome.</p>
-      </div>
-
-      <div class="faq" data-cat="zip">
-        <h2>Why does it open in my web browser if it works offline?</h2>
-        <p>Your browser (Chrome, Edge, Safari, or Firefox) can open local <code>.html</code> files straight from your computer's hard drive or USB stick with Wi-Fi completely turned off. Nothing is installed and nothing is sent online.</p>
-      </div>
-
-      <div class="faq" data-cat="photo">
-        <h2>My printed Passport / Visa photo came out slightly too big or too small</h2>
-        <p>When printing the 4×6 inch or A4 sheet, make sure your printer dialog is set to <strong>Actual Size (100% scale)</strong> — <strong>not</strong> "Fit to Page" or "Shrink to Fit." If you print at CVS or Walgreens on 4×6 photo paper, pick the 4×6 sheet option and uncheck auto-crop if shown.</p>
-      </div>
-
-      <div class="faq" data-cat="photo">
-        <h2>A website still says my photo is too big after shrinking</h2>
-        <p>Pick a smaller limit under <strong>2. Maximum File Size Needed</strong> (for example, switch from <em>Under 2 MB</em> to <em>Under 500 KB</em> or <em>Under 200 KB</em>) and choose <strong>JPG</strong> format, then save again.</p>
-      </div>
-
-      <div class="faq" data-cat="photo">
-        <h2>Does Photo Privacy Cleaner really remove my GPS home location?</h2>
-        <p>Yes. It redraws your image pixels into a brand-new JPEG inside your browser, which strips out all hidden EXIF tags, GPS coordinates, camera serial numbers, and timestamps.</p>
-      </div>
-
-      <div class="faq" data-cat="csv">
-        <h2>Excel opened my CSV with everything crammed into Column A</h2>
-        <p>Open <strong>Tool #4 (International CSV &amp; Date Fixer)</strong>. If you are in Europe or Latin America, set <strong>Output Separator</strong> to <strong>Semicolon (;)</strong>. If you are in the US or UK, set it to <strong>Comma (,)</strong>. Then save and double-click the new file in Excel.</p>
-      </div>
-
-      <div class="faq" data-cat="csv">
-        <h2>Only 100 lines show on screen in Tool #1 — did it lose my other lines?</h2>
-        <p>No! To keep your browser fast on big spreadsheets, only the first 100 lines are previewed on screen. When you click <strong>Save Clean File</strong>, every clean line in your file is saved (up to 25 lines in the free online trial, or unlimited lines in the Offline Edition).</p>
-      </div>
-
-      <div class="faq" data-cat="qr">
-        <h2>Will my QR code ever expire or ask for a monthly fee later?</h2>
-        <p>Never. Your real website URL or Wi-Fi password is encoded directly into the QR squares with zero redirect servers. Even if our website disappeared years from now, your printed QR codes will still scan forever.</p>
-      </div>
-
-      <div class="faq" data-cat="qr">
-        <h2>My Guest Wi-Fi QR code didn't connect automatically</h2>
-        <p>Double-check exact uppercase/lowercase spelling for your <strong>Wi-Fi Network Name (SSID)</strong> and <strong>Password</strong>, and make sure Security Type matches your router (usually <strong>WPA / WPA2 / WPA3</strong>). Test it with your phone camera right on screen before printing.</p>
-      </div>
-
-      <div class="faq" data-cat="pay">
-        <h2>How do I re-download a tool I already bought on Payhip?</h2>
-        <p>Check the receipt email Payhip sent right after checkout — it includes your permanent download link. You can also sign into Payhip's Customer Portal at <code>https://payhip.com/EvergreenMicroTools/b-account</code> using the same email you used at checkout.</p>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/"><img src="/icon-256.png" alt="KestrelLock">KESTRELLOCK SUPPORT</a>
+      <div class="nav">
+        <a href="/">All 53 Tools</a>
+        <a href="/executive.html">Executive Suite</a>
+        <a href="/terms.html">Terms</a>
       </div>
     </div>
-    <div class="empty" id="emptyMsg">No matching help topic found — try a shorter keyword like <em>zip</em>, <em>Excel</em>, <em>passport</em>, or <em>QR</em>.</div>
+
+    <div class="hero">
+      <h1>Instant Self-Fix &amp; Engineering Support</h1>
+      <p class="sub">Solve common Windows setup questions in seconds—or submit a structured ticket directly to <strong>support@kestrellock.com</strong> for our engineering &amp; triage pipeline.</p>
+      <input id="faqFilter" class="search" type="text" placeholder="Search help (SmartScreen, ZIP, Care Pro, OCR, AES, Payhip, refund)..." oninput="filterFaqs(this.value)">
+    </div>
+
+    <div class="grid">
+      <div class="card" id="faqList">
+        <h2>Instant Troubleshooting Guides</h2>
+        <details open data-kw="smartscreen windows protected your pc warning unsigned exe">
+          <summary>1. Windows says "Windows protected your PC" (SmartScreen)</summary>
+          <p>Click <strong>More info</strong> on the blue SmartScreen prompt, then click <strong>Run anyway</strong>. Every KestrelLock tool is a compact, 100% offline standalone Windows app with zero telemetry or cloud agents—Windows SmartScreen shows this notice on newly published independent apps until download reputation builds.</p>
+        </details>
+        <details data-kw="zip extract won't open launch error missing index.html">
+          <summary>2. App won't open when double-clicked inside the downloaded .ZIP</summary>
+          <p>Always extract first: right-click the downloaded <code>.zip</code> file, choose <strong>Extract All...</strong>, pick a normal folder (like Documents or Desktop), and double-click the <code>.exe</code> inside the extracted folder. Running an app directly from inside a zipped archive prevents it from loading its local companion files.</p>
+        </details>
+        <details data-kw="kestrellock care pro hub auto discover smart assistant autofill tools">
+          <summary>3. Connecting purchased tools to KestrelLock Care Pro &amp; Smart Assistant</summary>
+          <p>Leave any newly downloaded <code>Tool*_Standalone.zip</code> in your <strong>Downloads</strong> folder and click <strong>Auto-Scan Downloads &amp; Library</strong> in the <strong>My Tools</strong> tab of KestrelLock Care Pro—it automatically unpacks and organizes them cleanly. Launching any standalone KestrelLock tool once also registers it automatically for <strong>Smart Assistant</strong> multi-tool workflows and cross-tool autofill.</p>
+        </details>
+        <details data-kw="download link lost receipt payhip redownload order">
+          <summary>4. Lost your download link or moving to a new Windows PC?</summary>
+          <p>Search your inbox for your original <strong>Payhip</strong> purchase receipt email—your download link stays active so you can re-download anytime. If you deleted your receipt, submit a ticket on the right with the email used at checkout and we will resend your download access.</p>
+        </details>
+        <details data-kw="ocr windows scanner aes 256 svlock passphrase forensic scrubber docx pdf">
+          <summary>5. Offline OCR, AES-256 Locker &amp; Forensic Doc Scrubber notes</summary>
+          <p><strong>Document OCR Scanner</strong> uses Windows 10/11's built-in offline OCR language pack (English US installed by default). <strong>AES-256 File Locker</strong> &amp; <strong>Vaults</strong> use zero-knowledge local encryption—keep your passphrase safe because KestrelLock has zero cloud servers and cannot recover lost passphrases. <strong>Forensic Doc Scrubber</strong> always writes a separate <code>_CLEAN</code> copy so your original document is never overwritten.</p>
+        </details>
+        <details data-kw="refund license commercial team billing support email">
+          <summary>6. Perpetual licensing, commercial use &amp; billing assistance</summary>
+          <p>Every KestrelLock app is a one-time perpetual purchase with zero subscriptions. For billing help, invoice receipts, or bug fixes, submit a structured ticket on the right or email <a href="mailto:support@kestrellock.com" style="color:#38bdf8;">support@kestrellock.com</a> with your Payhip order ID.</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>Submit Engineering / Support Ticket</h2>
+        <p style="margin:0 0 10px;font-size:12.5px;color:#94a3b8;">Tickets route directly to <strong>support@kestrellock.com</strong> in a structured diagnostic format so our triage &amp; engineering pipeline can respond and fix bugs quickly.</p>
+        <label for="tProd">Product / Tool</label>
+        <select id="tProd">
+          <option>KestrelLock Care Pro v3.0</option>
+          <option>KestrelLock Executive Suite (5-App Bundle)</option>
+          <option>Forensic Doc Scrubber (Tool49)</option>
+          <option>Executive Comp &amp; Equity Modeler (Tool50)</option>
+          <option>Counsel Evidence Vault (Tool51)</option>
+          <option>Privacy Removal Hub (Tool52)</option>
+          <option>Clean-Room Travel Briefcase (Tool53)</option>
+          <option>Offline Document OCR Scanner (Tool37)</option>
+          <option>AES-256 File Locker (Tool38)</option>
+          <option>Smart Bulk File &amp; Photo Renamer (Tool39)</option>
+          <option>Clipboard Privacy Guard (Tool40)</option>
+          <option>Offline PDF &amp; Scan Form Filler (Tool41)</option>
+          <option>Family Emergency &amp; Estate Vault (Tool42)</option>
+          <option>Zero-Cloud Password &amp; 2FA Vault (Tool43)</option>
+          <option>Schedule-C Tax &amp; Mileage Prep (Tool44)</option>
+          <option>Billable Time Tracker (Tool45)</option>
+          <option>Reseller Profit Calculator (Tool46)</option>
+          <option>QR Inventory &amp; Asset-Tag Sheet (Tool47)</option>
+          <option>Transcript Cleaner &amp; Action Items (Tool48)</option>
+          <option>Other KestrelLock Micro-Tool (Tool1–Tool36)</option>
+        </select>
+
+        <label for="tType">Issue Type</label>
+        <select id="tType">
+          <option>Bug / App Error</option>
+          <option>Download / License Help</option>
+          <option>Setup / SmartScreen Question</option>
+          <option>Feature Request</option>
+          <option>Billing / Order Support</option>
+        </select>
+
+        <label for="tWin">Windows Version</label>
+        <select id="tWin">
+          <option>Windows 11</option>
+          <option>Windows 10</option>
+          <option>Other</option>
+        </select>
+
+        <label for="tEmail">Your Email (or Payhip Order Email)</label>
+        <input id="tEmail" type="email" placeholder="you@example.com">
+
+        <label for="tDesc">Describe the Issue or Bug</label>
+        <textarea id="tDesc" rows="4" placeholder="What happened, what file type were you using, and any message shown on screen?"></textarea>
+
+        <button class="btn btn-primary" onclick="sendSupportMail()">📧 Open Pre-Filled Ticket (support@kestrellock.com)</button>
+        <button class="btn btn-sec" onclick="copySupportTicket()">📋 Copy Structured Ticket (for Gmail / Webmail)</button>
+        <div id="ticketMsg" class="note"></div>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2026 KestrelLock &bull; Sharp tools. Zero cloud. Locked to your desk. &bull;
+      <a href="mailto:support@kestrellock.com">support@kestrellock.com</a>
+    </footer>
   </div>
 
   <script>
-    let activeCat = "all";
-    function filterFaqs() {
-      const q = document.getElementById("txtSearch").value.trim().toLowerCase();
-      let shown = 0;
-      document.querySelectorAll(".faq").forEach(el => {
-        const matchCat = (activeCat === "all" || el.dataset.cat === activeCat);
-        const matchText = (!q || el.textContent.toLowerCase().includes(q));
-        const ok = matchCat && matchText;
-        el.style.display = ok ? "block" : "none";
-        if (ok) shown++;
+    function filterFaqs(q) {
+      const needle = (q || '').toLowerCase().trim();
+      document.querySelectorAll('#faqList details').forEach(d => {
+        const text = (d.textContent + ' ' + (d.getAttribute('data-kw') || '')).toLowerCase();
+        d.style.display = (!needle || text.includes(needle)) ? '' : 'none';
       });
-      document.getElementById("emptyMsg").style.display = shown === 0 ? "block" : "none";
     }
-    document.getElementById("txtSearch").addEventListener("input", filterFaqs);
-    document.querySelectorAll(".pill").forEach(p => {
-      p.addEventListener("click", () => {
-        document.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
-        p.classList.add("active");
-        activeCat = p.dataset.cat;
-        filterFaqs();
-      });
-    });
+    function buildTicket() {
+      const prod = document.getElementById('tProd').value;
+      const type = document.getElementById('tType').value;
+      const win = document.getElementById('tWin').value;
+      const email = document.getElementById('tEmail').value.trim() || '(not provided)';
+      const desc = document.getElementById('tDesc').value.trim() || '(please describe your issue here)';
+      const subj = '[KestrelLock Support Ticket — ' + prod + ']';
+      const body = [
+        'KESTRELLOCK STRUCTURED SUPPORT TICKET',
+        '=====================================',
+        'Product: ' + prod,
+        'Issue Type: ' + type,
+        'Windows Version: ' + win,
+        'Customer Email: ' + email,
+        'Submitted From: ' + window.location.href,
+        'Timestamp (UTC): ' + new Date().toISOString(),
+        '',
+        'Issue Description:',
+        desc
+      ].join('\n');
+      return { subj, body };
+    }
+    function sendSupportMail() {
+      const t = buildTicket();
+      window.location.href = 'mailto:support@kestrellock.com?subject=' + encodeURIComponent(t.subj) + '&body=' + encodeURIComponent(t.body);
+      document.getElementById('ticketMsg').textContent = 'Opened your email app addressed to support@kestrellock.com. Using webmail? Click "Copy Structured Ticket" below.';
+    }
+    async function copySupportTicket() {
+      const t = buildTicket();
+      const full = 'To: support@kestrellock.com\nSubject: ' + t.subj + '\n\n' + t.body;
+      try {
+        await navigator.clipboard.writeText(full);
+        document.getElementById('ticketMsg').textContent = '✓ Copied! Paste into Gmail/Outlook and send to support@kestrellock.com.';
+      } catch (e) {
+        document.getElementById('ticketMsg').textContent = 'Copy manually and email support@kestrellock.com.';
+      }
+    }
   </script>
-<script data-goatcounter="https://evergreen-micro-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href*=\"payhip.com\"]"):null;if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:"payhip-click/"+a.href.split("/").pop(),title:"Payhip Click",event:true});}});</script>
+  <script src="/support-widget.js" defer></script>
 </body>
 </html>
