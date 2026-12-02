@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gmitch12967-crypto.github.io/sitemap.xml
+Sitemap: https://kestrellock.com/sitemap.xml

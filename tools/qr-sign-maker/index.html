@@ -122,7 +122,7 @@
 
         <div id="urlFields">
           <label class="field">2. Website Address (URL)
-            <input type="text" id="txtUrl" value="https://gmitch12967-crypto.github.io/" placeholder="https://..." oninput="renderQrCode()" />
+            <input type="text" id="txtUrl" value="https://kestrellock.com/" placeholder="https://..." oninput="renderQrCode()" />
           </label>
         </div>
 
@@ -166,7 +166,7 @@
       <div class="panel">
         <div class="sign-card">
           <h2 id="previewTitle">Scan to Visit Our Website</h2>
-          <p id="previewSub">https://gmitch12967-crypto.github.io/</p>
+          <p id="previewSub">https://kestrellock.com/</p>
           
           <div class="qr-container" id="qrContainer"></div>
 
@@ -224,7 +224,7 @@
         sub = payload.length > 50 ? payload.substring(0, 50) + "..." : payload;
         document.getElementById("previewNote").textContent = "Point your phone camera to read message.";
       } else {
-        payload = document.getElementById("txtUrl").value.trim() || "https://gmitch12967-crypto.github.io/";
+        payload = document.getElementById("txtUrl").value.trim() || "https://kestrellock.com/";
         sub = payload;
         document.getElementById("previewNote").textContent = "Point your phone camera at the code to open.";
       }

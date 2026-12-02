@@ -11,7 +11,7 @@
     <State_Province>NY</State_Province>
     <Zip_Postal_Code>10001</Zip_Postal_Code>
     <Country>United States</Country>
-    <Company_WebSite_URL>https://gmitch12967-crypto.github.io/</Company_WebSite_URL>
+    <Company_WebSite_URL>https://kestrellock.com/</Company_WebSite_URL>
     <Contact_Info>
       <Author_First_Name>George</Author_First_Name>
       <Author_Last_Name>Mitchell</Author_Last_Name>
@@ -19,7 +19,7 @@
     </Contact_Info>
     <Support_Info>
       <Support_Email>support@kestrellock.com</Support_Email>
-      <Support_URL>https://gmitch12967-crypto.github.io/</Support_URL>
+      <Support_URL>https://kestrellock.com/</Support_URL>
     </Support_Info>
   </Company_Info>
   <Program_Info>
@@ -50,11 +50,11 @@
   </Program_Descriptions>
   <Web_Info>
     <Application_URLs>
-      <Application_Info_URL>https://gmitch12967-crypto.github.io/cleaner/</Application_Info_URL>
+      <Application_Info_URL>https://kestrellock.com/cleaner/</Application_Info_URL>
       <Application_Order_URL>https://payhip.com/b/BAmFe</Application_Order_URL>
-      <Application_Screenshot_URL>https://gmitch12967-crypto.github.io/icon-512.png</Application_Screenshot_URL>
-      <Application_Icon_URL>https://gmitch12967-crypto.github.io/icon-256.png</Application_Icon_URL>
-      <Application_XML_File_URL>https://gmitch12967-crypto.github.io/pad_sovereign_care.xml</Application_XML_File_URL>
+      <Application_Screenshot_URL>https://kestrellock.com/icon-512.png</Application_Screenshot_URL>
+      <Application_Icon_URL>https://kestrellock.com/icon-256.png</Application_Icon_URL>
+      <Application_XML_File_URL>https://kestrellock.com/pad_sovereign_care.xml</Application_XML_File_URL>
     </Application_URLs>
   </Web_Info>
 </XML_DIZ_INFO>

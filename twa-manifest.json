@@ -1,6 +1,6 @@
 {
   "packageId": "com.evergreen.sovereigncare",
-  "host": "gmitch12967-crypto.github.io",
+  "host": "kestrellock.com",
   "name": "KestrelLock Mobile Care AI",
   "launcherName": "SovereignCare",
   "themeColor": "#0284c7",
@@ -12,13 +12,13 @@
   "backgroundColor": "#0b1120",
   "enableNotifications": false,
   "startUrl": "/cleaner/",
-  "iconUrl": "https://gmitch12967-crypto.github.io/cleaner/icon-512.png",
-  "maskableIconUrl": "https://gmitch12967-crypto.github.io/cleaner/icon-512.png",
+  "iconUrl": "https://kestrellock.com/cleaner/icon-512.png",
+  "maskableIconUrl": "https://kestrellock.com/cleaner/icon-512.png",
   "appVersionName": "1.0.0",
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://gmitch12967-crypto.github.io/cleaner/manifest.json",
+  "webManifestUrl": "https://kestrellock.com/cleaner/manifest.json",
   "fallbackType": "customtabs",
   "features": {
     "locationDelegation": {
@@ -34,5 +34,5 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://gmitch12967-crypto.github.io/cleaner/"
+  "fullScopeUrl": "https://kestrellock.com/cleaner/"
 }

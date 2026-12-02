@@ -1,4 +1,4 @@
 Contact: mailto:sovereigntech.contact@gmail.com
 Preferred-Languages: en
-Canonical: https://gmitch12967-crypto.github.io/.well-known/security.txt
-Policy: https://gmitch12967-crypto.github.io/
+Canonical: https://kestrellock.com/.well-known/security.txt
+Policy: https://kestrellock.com/
