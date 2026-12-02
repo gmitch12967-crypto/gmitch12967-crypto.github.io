@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Express Checkout &bull; Sovereign Tech</title>
-  <meta name="description" content="Express checkout for Sovereign Tech offline zero-telemetry software tools. 1-click instant payment via Apple Pay, Google Pay, Cards, and PayPal.">
+  <title>Express Checkout &bull; KestrelLock</title>
+  <meta name="description" content="Express checkout for KestrelLock offline zero-telemetry software tools. 1-click instant payment via Apple Pay, Google Pay, Cards, and PayPal.">
   <style>
     :root {
       --bg: #0b1120;
@@ -133,11 +133,11 @@
   <div class="container">
     <header class="top-header">
       <div class="brand">
-        <span>SOVEREIGN TECH</span> // EXPRESS CHECKOUT
+        <span>KESTRELLOCK</span> // EXPRESS CHECKOUT
       </div>
       <div class="top-links">
         <a href="/index.html">← Master Storefront</a>
-        <a href="/cleaner/">Sovereign Care Pro</a>
+        <a href="/cleaner/">KestrelLock Care Pro</a>
         <a href="/terms.html">EULA &amp; Warranty</a>
         <button onclick="openProductSupportModal()" style="background:rgba(56,189,248,0.14); color:#38bdf8; border:1px solid rgba(56,189,248,0.4); padding:0.35rem 0.75rem; border-radius:8px; font-weight:700; font-size:0.75rem; cursor:pointer; margin-left:10px;">
           🎧 Product Support &amp; Order Help
@@ -211,7 +211,7 @@
       </div>
       <div class="guarantee-item">
         <strong>⚖️ Founder Immunity Shield</strong>
-        Full commercial rights and offline compliance under Sovereign Tech EULA.
+        Full commercial rights and offline compliance under KestrelLock EULA.
       </div>
     </div>
   </div>
@@ -219,8 +219,8 @@
   <!-- Universal Legal Shield -->
   <footer style="background:#050811; border-top:1px solid #1e293b; padding:24px 16px; text-align:center; color:#64748b; font-size:11px; margin-top:40px; font-family:-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;">
     <div style="max-width:850px; margin:0 auto; line-height:1.6;">
-      <p style="margin-bottom:8px; color:#94a3b8;"><strong style="color:#e2e8f0;">LEGAL DISCLAIMER &amp; LIMITATION OF LIABILITY:</strong> This software is provided strictly &quot;AS IS&quot; without warranties of any kind. All operations execute 100% client-side on your local device under your sole discretion and control. Sovereign Tech and its founders assume zero liability for data loss, file alterations, or system changes. Always maintain independent data backups.</p>
-      <p style="color:#64748b;">&copy; 2026 Sovereign Tech. All rights reserved. &bull; <a href="/terms.html" style="color:#38bdf8; text-decoration:underline;">Terms of Service &amp; EULA</a> &bull; <a href="/terms.html#disclaimer" style="color:#38bdf8; text-decoration:underline;">Limitation of Liability</a> &bull; <a href="mailto:sovereigntech.hq@proton.me" style="color:#38bdf8; text-decoration:underline;">Legal Contact</a></p>
+      <p style="margin-bottom:8px; color:#94a3b8;"><strong style="color:#e2e8f0;">LEGAL DISCLAIMER &amp; LIMITATION OF LIABILITY:</strong> This software is provided strictly &quot;AS IS&quot; without warranties of any kind. All operations execute 100% client-side on your local device under your sole discretion and control. KestrelLock and its founders assume zero liability for data loss, file alterations, or system changes. Always maintain independent data backups.</p>
+      <p style="color:#64748b;">&copy; 2026 KestrelLock. All rights reserved. &bull; <a href="/terms.html" style="color:#38bdf8; text-decoration:underline;">Terms of Service &amp; EULA</a> &bull; <a href="/terms.html#disclaimer" style="color:#38bdf8; text-decoration:underline;">Limitation of Liability</a> &bull; <a href="mailto:sovereigntech.hq@proton.me" style="color:#38bdf8; text-decoration:underline;">Legal Contact</a></p>
     </div>
   </footer>
 
@@ -230,14 +230,14 @@
     // Product Catalog Mapping
     const PRODUCTS = {
       'cleaner': {
-        name: 'Sovereign Care™ Pro Workstation',
+        name: 'KestrelLock Care Pro Workstation',
         sub: 'Enterprise Zero-Telemetry System Optimizer & Memory Watchdog',
         price: '$49.99',
         payhip: 'https://payhip.com/b/BAmFe',
         suggestions: ['vaultprivacy', 'contractor', 'receipt-cleaner']
       },
       'vaultprivacy': {
-        name: 'VaultPrivacy™ Pro Redaction Studio',
+        name: 'KestrelLock VaultPrivacy Pro Redaction Studio',
         sub: 'Military-Grade Offline Document & Image Sanitizer',
         price: '$49.99',
         payhip: 'https://payhip.com/b/BAmFe',
@@ -427,7 +427,7 @@
     document.getElementById('productPrice').textContent = currentProduct.price;
     document.getElementById('btnCheckout').href = currentProduct.payhip;
     document.getElementById('btnCheckout').innerHTML = '💳 CHECKOUT NOW: ' + currentProduct.price + ' (INSTANT DOWNLOAD) ↗';
-    document.title = 'Checkout: ' + currentProduct.name + ' — Sovereign Tech';
+    document.title = 'Checkout: ' + currentProduct.name + ' — KestrelLock';
 
     // Render Complementary Suggestions
     const grid = document.getElementById('suggestionsGrid');
@@ -481,7 +481,7 @@
         <div>
           <label style="display:block; font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:4px; text-transform:uppercase;">Product Name</label>
           <select id="suppProduct" style="width:100%; background:#1e293b; border:1px solid #334155; border-radius:8px; padding:10px 12px; color:#fff; font-size:13px; outline:none;">
-            <option value="Sovereign Care Pro (Desktop / Web)">Sovereign Care™ Pro (Desktop / Web)</option>
+            <option value="KestrelLock Care Pro (Desktop / Web)">KestrelLock Care Pro (Desktop / Web)</option>
             <option value="Sovereign Mobile Care AI">Sovereign Mobile Care AI (Android / PWA)</option>
             <option value="Photo Privacy Cleaner (EXIF / GPS)">Photo Privacy Cleaner (EXIF / GPS)</option>
             <option value="PDF Tools Suite (Sign, Merge, Encrypt)">PDF Tools Suite (Sign, Merge, Encrypt)</option>
@@ -539,7 +539,7 @@ function submitProductSupport() {
 
   var subject = encodeURIComponent('[Support Ticket] ' + topic + ' - ' + product);
   var body = encodeURIComponent(
-    'SOVEREIGN TECH CUSTOMER PRODUCT SUPPORT TICKET\n' +
+    'KESTRELLOCK CUSTOMER PRODUCT SUPPORT TICKET\n' +
     '--------------------------------------------------\n' +
     'Topic / Issue: ' + topic + '\n' +
     'Product: ' + product + '\n' +

@@ -1,5 +1,5 @@
 {
-  "name": "Evergreen Micro-Tools",
+  "name": "KestrelLock",
   "short_name": "EvergreenTools",
   "description": "Private, zero-upload browser tools for CSVs, photos, passport print sheets, QR signs, and AI workflows.",
   "start_url": "./index.html",

@@ -1,5 +1,5 @@
-// Sovereign Tech - Offline PWA Service Worker (v7-zero-vault-cache)
-const CACHE_NAME = 'sovereign-offline-v7';
+// Sovereign Tech - Offline PWA Service Worker (v8-zero-vault-cache)
+const CACHE_NAME = 'sovereign-offline-v8';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',

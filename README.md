@@ -1,4 +1,4 @@
-# Evergreen Micro-Tools (21 Free 100% Client-Side Browser Tools) + AI Endurance (24/7 Autonomous AI Workforce for Windows)
+# KestrelLock (21 Free 100% Client-Side Browser Tools) + AI Endurance (24/7 Autonomous AI Workforce for Windows)
 
 **Live Web Suite ($0.00, No Login, 100% Local Browser Processing):** [https://gmitch12967-crypto.github.io/](https://gmitch12967-crypto.github.io/)
 
@@ -12,7 +12,7 @@ All 21 browser micro-tools run **100% locally in your browser** (zero server upl
   - 24-worker multi-provider AI pool (Groq, Gemini, OpenRouter, Pollinations + offline local fallback) with a 24-hour time reserve governor, automatic self-healing (`Job #1 Self-Fix`), and Monte Carlo scenario testing. Runs in ~20–50 MB RAM on standard Windows laptops.
 - **[AI Endurance + PC Cleaner Pro Bundle ($39.99)](https://payhip.com/b/BtPCO)**
   - Combines the 24/7 AI Endurance desktop workforce with offline Windows privacy & performance cleanup tools.
-- **[Complete Pro Suite: AI Endurance + All 21 Evergreen Micro-Tools ($49.99)](https://payhip.com/b/lsY5i)**
+- **[Complete Pro Suite: AI Endurance + All 21 KestrelLock ($49.99)](https://payhip.com/b/lsY5i)**
   - Every offline micro-tool + the full AI Endurance desktop workforce in one lifetime package.
 
 ---
