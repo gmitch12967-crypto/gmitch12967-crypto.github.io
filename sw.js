@@ -1,5 +1,5 @@
 // KestrelLock - Offline PWA Service Worker (v15-payhip-price-sync)
-const CACHE_NAME = 'kestrellock-offline-v15';
+const CACHE_NAME = 'kestrellock-offline-v16';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
