@@ -11,12 +11,12 @@
   <meta property="og:title" content="Stop Renting Windows Tools — Own 50+ Offline Utilities Forever | KestrelLock">
   <meta property="og:description" content="100% offline Windows 10/11 desktop software for privacy, security, PDFs &amp; PC care. Pay once, own forever — try Care Pro free for 24 hours (14-day money-back guarantee).">
   <meta property="og:url" content="https://kestrellock.com/">
-  <meta property="og:image" content="https://kestrellock.com/og-share-card.jpg">
+  <meta property="og:image" content="https://kestrellock.com/assets/kestrel-landing-banner.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stop Renting Windows Tools — Own 50+ Offline Utilities Forever | KestrelLock">
   <meta name="twitter:description" content="100% offline Windows 10/11 desktop software for privacy, security, PDFs &amp; PC care. Pay once, own forever — try Care Pro free for 24 hours (14-day money-back guarantee).">
-  <meta name="twitter:image" content="https://kestrellock.com/og-share-card.jpg">
+  <meta name="twitter:image" content="https://kestrellock.com/assets/kestrel-landing-banner.jpg">
   <meta name="saashub-verification" content="9u107j1mo3f7">
   <meta name="google-site-verification" content="google4440bcef3996bbb0">
   <script type="application/ld+json">
@@ -28,6 +28,13 @@
         "name": "KestrelLock",
         "url": "https://kestrellock.com/",
         "logo": "https://kestrellock.com/icon-256.png",
+        "sameAs": [
+          "https://x.com/KestrelLock",
+          "https://www.youtube.com/@KestrelLock",
+          "https://www.linkedin.com/company/kestrellock/",
+          "https://dev.to/kestrellock",
+          "https://www.producthunt.com/products/kestrellock"
+        ],
         "contactPoint": {
           "@type": "ContactPoint",
           "email": "support@kestrellock.com",
@@ -306,6 +313,83 @@
     .guarantee-card p { margin-bottom: 0.75rem; color: #cbd5e1; }
     footer { border-top: 1px solid var(--border); padding: 2.5rem 1rem; }
     footer p { margin-bottom: 0.6rem; }
+    .hero-backdrop {
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(6,9,18,0.92) 0%, rgba(6,9,18,0.76) 52%, rgba(6,9,18,0.38) 100%),
+        linear-gradient(180deg, rgba(6,9,18,0.28) 0%, rgba(6,9,18,0.97) 100%),
+        url('/assets/kestrel-landing-banner.jpg') center right / cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    .kestrel-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+    @media (max-width: 860px) { .kestrel-showcase { grid-template-columns: 1fr; } }
+    .kestrel-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .kestrel-card:hover, .kestrel-card:focus-visible {
+      border-color: rgba(251,191,36,0.55);
+      transform: translateY(-2px);
+    }
+    .kestrel-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+    .kestrel-card-body { padding: 1.05rem 1.15rem 1.2rem; }
+    .kestrel-card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .kestrel-card-body p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; margin: 0; }
+    .guarantee-inner { display: flex; align-items: center; gap: 1.4rem; }
+    .guarantee-crest {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(251,191,36,0.55);
+      flex-shrink: 0;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    }
+    @media (max-width: 640px) { .guarantee-inner { flex-direction: column; text-align: center; } }
+    .social-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 1rem 0 1.1rem;
+    }
+    .social-strip a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.9rem;
+      border-radius: 9999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin: 0;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-strip a:hover, .social-strip a:focus-visible {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
   </style>
   <script src="https://cdn.counter.dev/script.js" data-id="e17fc30a-5210-435d-9c71-b5ebfc373834" data-utcoffset="-5"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-K65MWK50CP"></script>
@@ -324,6 +408,7 @@
     </nav>
     <a href="#start-here" class="nav-cta">Get Care Pro</a></div></header>
 
+  <div class="hero-backdrop">
   <section class="section hero container" id="hero">
             <div class="hero-left">
       <div class="pill">WINDOWS 10/11 &bull; 100% OFFLINE &bull; PAY ONCE, OWN FOREVER</div>
@@ -352,6 +437,39 @@
         <div class="traffic-lights"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
         <div class="title-bar">KestrelLock Care Pro v3.0 — 100% Offline</div>
         <img src="/shots/shot-care-pro.jpg" alt="KestrelLock Care Pro v3.0 Windows Desktop Interface" width="960" height="600" fetchpriority="high" id="heroImg" style="cursor:pointer;">
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="section" id="kestrel-ethos" style="padding-bottom:1.5rem;">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:1.75rem;">
+        <h2>Built Like a Kestrel: Hover, Lock, Strike</h2>
+        <p>Portable offline software engineered for Windows, macOS &amp; Linux — zero cloud dependency, zero telemetry, verifiable locally.</p>
+      </div>
+      <div class="kestrel-showcase">
+        <a class="kestrel-card" href="#start-here">
+          <img src="/assets/kestrel-hover-banner.jpg" alt="American Kestrel hovering mid-air with wings spread" width="1280" height="720" loading="lazy" decoding="async">
+          <div class="kestrel-card-body">
+            <h3>Watchful Posture (Zero Cloud)</h3>
+            <p>Offline Threat Watchdog &amp; Care Pro audit sockets, startup keys, caches, and RAM locally with zero background telemetry.</p>
+          </div>
+        </a>
+        <a class="kestrel-card" href="/executive.html">
+          <img src="/assets/kestrel-dive-banner.jpg" alt="American Kestrel in a high-speed delta-wing dive" width="1280" height="720" loading="lazy" decoding="async">
+          <div class="kestrel-card-body">
+            <h3>Precision Speed (Win / Mac / Linux)</h3>
+            <p>Lightweight portable .NET 4.0 .exe, macOS .command, and Linux .sh builds with one-time perpetual licensing — zero subscriptions.</p>
+          </div>
+        </a>
+        <a class="kestrel-card" href="/executive.html#sha256-verify">
+          <img src="/assets/kestrel-landing-banner.jpg" alt="American Kestrel flaring wings to lock onto a weathered stone ledge" width="1280" height="720" loading="lazy" decoding="async">
+          <div class="kestrel-card-body">
+            <h3>Locked Integrity (Public SHA-256)</h3>
+            <p>Every official release publishes a public SHA-256 checksum, a 24-hour free trial, and a 14-day money-back guarantee.</p>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -546,15 +664,27 @@
   <section class="section" id="guarantee">
     <div class="container">
       <div class="guarantee-card">
-        <h2 style="font-family:var(--font-display);font-size:1.75rem;color:var(--emerald);margin-bottom:1rem;">14‑Day Satisfaction &amp; Compatibility Guarantee</h2>
-        <p>Every KestrelLock standalone app and suite is backed by our <strong>14‑Day Satisfaction &amp; Compatibility Guarantee</strong>. If an app doesn't run properly on your Windows 10/11 PC or isn't the right fit, email <a href="mailto:support@kestrellock.com">support@kestrellock.com</a> within 14 days with your Payhip order ID for a fast fix or 100% refund back to your original payment method.</p>
-        <p>Read the full policy <a href="/terms.html#refund-policy">here</a> or visit our <a href="/help.html">Support</a> page.</p>
+        <div class="guarantee-inner">
+          <img class="guarantee-crest" src="/assets/kestrel-crest-avatar.jpg" alt="KestrelLock American Kestrel crest" width="88" height="88" loading="lazy" decoding="async">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.75rem;color:var(--emerald);margin-bottom:0.75rem;">14‑Day Satisfaction &amp; Compatibility Guarantee</h2>
+            <p>Every KestrelLock standalone app and suite is backed by our <strong>14‑Day Satisfaction &amp; Compatibility Guarantee</strong>. If an app doesn't run properly on your Windows, macOS, or Linux machine or isn't the right fit, email <a href="mailto:support@kestrellock.com">support@kestrellock.com</a> within 14 days with your Payhip order ID for a fast fix or 100% refund back to your original payment method.</p>
+            <p style="margin-bottom:0;">Read the full policy <a href="/terms.html#refund-policy">here</a> or visit our <a href="/help.html">Support</a> page.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <footer>
     <p>KestrelLock — Sharp tools. Zero cloud. Locked to your desk.</p>
+    <div class="social-strip" aria-label="Official KestrelLock channels">
+      <a href="https://x.com/KestrelLock" target="_blank" rel="noopener">X (@KestrelLock)</a>
+      <a href="https://www.youtube.com/@KestrelLock" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.linkedin.com/company/kestrellock/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://dev.to/kestrellock" target="_blank" rel="noopener">Dev.to</a>
+      <a href="https://www.producthunt.com/products/kestrellock" target="_blank" rel="noopener">Product Hunt</a>
+    </div>
     <p>
       <a href="/executive.html">Executive Suite</a> |
       <a href="/help.html">Support</a> |
