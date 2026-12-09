@@ -40,6 +40,16 @@
       '#kl-ux-tour-box button.primary{background:#fbbf24;color:#060912;border:none;}',
       '#kl-ux-toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#0c1220;color:#fbbf24;border:1px solid rgba(251,191,36,0.55);padding:8px 14px;border-radius:999px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .22s;z-index:2147483006;box-shadow:0 12px 32px rgba(0,0,0,0.65);}',
       '#kl-ux-toast.show{opacity:1;}',
+      '#kl-ux-share-backdrop{position:fixed;inset:0;background:rgba(3,7,18,0.8);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:2147483007;padding:16px;}',
+      '#kl-ux-share-modal{background:#0c1220;color:#f8fafc;border:1px solid rgba(251,191,36,0.55);border-radius:14px;width:100%;max-width:430px;padding:18px 20px;box-shadow:0 24px 64px rgba(0,0,0,0.85);font-family:system-ui,-apple-system,Segoe UI,sans-serif;}',
+      '#kl-ux-share-modal h3{margin:0 0 6px;font-size:16px;color:#fbbf24;display:flex;justify-content:space-between;align-items:center;}',
+      '#kl-ux-share-modal .kl-sh-url{background:#080d19;border:1px solid #1e293b;border-radius:8px;padding:8px 10px;font-size:12px;color:#93c5fd;word-break:break-all;margin:8px 0 12px;}',
+      '#kl-ux-share-modal .kl-sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}',
+      '#kl-ux-share-modal .kl-sh-btn{background:#162038;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:9px 10px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;}',
+      '#kl-ux-share-modal .kl-sh-btn:hover{border-color:#fbbf24;background:#233254;color:#fbbf24;}',
+      '#kl-ux-share-modal .kl-sh-btn.copy{grid-column:1/-1;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#060912;border:none;font-weight:800;}',
+      '.kl-card-share-btn{background:rgba(251,191,36,0.12)!important;color:#fbbf24!important;border:1px solid rgba(251,191,36,0.38)!important;border-radius:8px!important;padding:5px 10px!important;font-size:11.5px!important;font-weight:700!important;cursor:pointer!important;font-family:system-ui,-apple-system,Segoe UI,sans-serif!important;white-space:nowrap!important;}',
+      '.kl-card-share-btn:hover{background:rgba(251,191,36,0.25)!important;border-color:#fbbf24!important;}',
       '.kl-ux-pulse{outline:3px solid #fbbf24!important;outline-offset:3px!important;animation:klUxPulse 2.4s ease-out;}',
       '@keyframes klUxPulse{0%{box-shadow:0 0 0 0 rgba(251,191,36,0.85);}70%{box-shadow:0 0 0 16px rgba(251,191,36,0);}100%{box-shadow:0 0 0 0 rgba(251,191,36,0);}}',
       'html.kl-ux-light{--bg:#f1f5f9;--card-bg:#ffffff;--card-border:#cbd5e1;--sidebar-bg:#e2e8f0;--text-main:#0f172a;--text-muted:#475569;--surface:#ffffff;--ink:#0f172a;}',
@@ -361,6 +371,159 @@
     tourBtn.onclick = startTour;
     dock.appendChild(tourBtn);
 
+    // 4B. Zero-Tracking Share Menu (Dock + Per-Product Cards)
+    function resolvePublicShareUrl(customUrl) {
+      if (customUrl && /^https?:\/\//i.test(customUrl)) return customUrl;
+      if (/^https?:\/\/(www\.)?kestrellock\.com/i.test(window.location.href)) {
+        return window.location.href.split('#')[0];
+      }
+      return 'https://kestrellock.com/';
+    }
+
+    function openShareModal(customTitle, customUrl) {
+      var existing = document.getElementById('kl-ux-share-backdrop');
+      if (existing) existing.remove();
+
+      var shareUrl = resolvePublicShareUrl(customUrl);
+      var shareTitle = (customTitle || document.title || 'KestrelLock Offline Utilities').replace(/\s+/g, ' ').trim();
+      var shareText = shareTitle + ' - 100% offline zero-telemetry software, one-time license (24h free trial): ';
+      var encUrl = encodeURIComponent(shareUrl);
+      var encText = encodeURIComponent(shareText);
+      var encFull = encodeURIComponent(shareText + shareUrl);
+      var encTitle = encodeURIComponent(shareTitle);
+
+      var backdrop = document.createElement('div');
+      backdrop.id = 'kl-ux-share-backdrop';
+      var modal = document.createElement('div');
+      modal.id = 'kl-ux-share-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+
+      function closeShare() {
+        if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+        document.removeEventListener('keydown', onShEsc);
+      }
+      function onShEsc(e) { if (e.key === 'Escape') closeShare(); }
+      document.addEventListener('keydown', onShEsc);
+      backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeShare(); });
+
+      var h3 = document.createElement('h3');
+      var hSpan = document.createElement('span');
+      hSpan.textContent = 'Share ' + (shareTitle.length > 36 ? shareTitle.slice(0, 33) + '...' : shareTitle);
+      var xBtn = document.createElement('button');
+      xBtn.type = 'button';
+      xBtn.textContent = '\u2715';
+      xBtn.style.cssText = 'background:transparent;border:1px solid #334155;color:#94a3b8;border-radius:6px;padding:2px 8px;cursor:pointer;font-weight:700;';
+      xBtn.onclick = closeShare;
+      h3.appendChild(hSpan);
+      h3.appendChild(xBtn);
+
+      var urlBox = document.createElement('div');
+      urlBox.className = 'kl-sh-url';
+      urlBox.textContent = shareUrl;
+
+      var grid = document.createElement('div');
+      grid.className = 'kl-sh-grid';
+
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'kl-sh-btn copy';
+      copyBtn.textContent = 'Copy Direct Link';
+      copyBtn.onclick = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () { toast('Link copied to clipboard!'); }).catch(function () { prompt('Copy link:', shareUrl); });
+        } else {
+          prompt('Copy link:', shareUrl);
+        }
+      };
+      grid.appendChild(copyBtn);
+
+      var links = [
+        ['Share on X', 'https://twitter.com/intent/tweet?text=' + encText + '&url=' + encUrl],
+        ['Share on Bluesky', 'https://bsky.app/intent/compose?text=' + encFull],
+        ['Share on LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + encUrl],
+        ['Share on Reddit', 'https://www.reddit.com/submit?url=' + encUrl + '&title=' + encTitle],
+        ['Share via Email', 'mailto:?subject=' + encTitle + '&body=' + encFull]
+      ];
+      for (var i = 0; i < links.length; i++) {
+        var a = document.createElement('a');
+        a.className = 'kl-sh-btn';
+        a.textContent = links[i][0];
+        a.href = links[i][1];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        grid.appendChild(a);
+      }
+
+      var mastoCopyBtn = document.createElement('button');
+      mastoCopyBtn.type = 'button';
+      mastoCopyBtn.className = 'kl-sh-btn';
+      mastoCopyBtn.textContent = 'Copy for Mastodon';
+      mastoCopyBtn.onclick = function () {
+        var mText = shareText + shareUrl + ' #Privacy #OfflineFirst';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(mText).then(function () { toast('Mastodon post copied!'); }).catch(function () { prompt('Copy post:', mText); });
+        } else {
+          prompt('Copy post:', mText);
+        }
+      };
+      grid.appendChild(mastoCopyBtn);
+
+      if (navigator.share) {
+        var natBtn = document.createElement('button');
+        natBtn.type = 'button';
+        natBtn.className = 'kl-sh-btn';
+        natBtn.style.gridColumn = '1/-1';
+        natBtn.textContent = 'Device Share Menu...';
+        natBtn.onclick = function () {
+          navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).catch(function () {});
+        };
+        grid.appendChild(natBtn);
+      }
+
+      var note = document.createElement('div');
+      note.style.cssText = 'margin-top:11px;font-size:11px;color:#6ee7b7;text-align:center;';
+      note.textContent = 'Zero-tracking share links - no third-party social scripts or pixels.';
+
+      modal.appendChild(h3);
+      modal.appendChild(urlBox);
+      modal.appendChild(grid);
+      modal.appendChild(note);
+      backdrop.appendChild(modal);
+      document.body.appendChild(backdrop);
+    }
+
+    var shareDockBtn = document.createElement('button');
+    shareDockBtn.type = 'button';
+    shareDockBtn.textContent = 'Share';
+    shareDockBtn.setAttribute('data-whats-this', 'Share this KestrelLock tool or page on X, Bluesky, LinkedIn, Reddit, Mastodon, Email, or copy the link - with zero tracking scripts.');
+    shareDockBtn.onclick = function () { openShareModal(); };
+    dock.appendChild(shareDockBtn);
+
+    // Attach compact per-product Share buttons to catalog product cards on kestrellock.com
+    var productCards = $$('.product-card, .tool-card');
+    for (var pc = 0; pc < productCards.length; pc++) {
+      (function (card) {
+        if (card.querySelector('.kl-card-share-btn')) return;
+        var titleEl = card.querySelector('h2, h3, .card-title');
+        var cardTitle = titleEl ? (titleEl.textContent || '').replace(/\s+/g, ' ').trim() : 'KestrelLock Tool';
+        var tryLink = card.querySelector('a.btn-card-try, a[href*="/tools/"], a[href*="payhip.com/b/"]');
+        var cardUrl = tryLink ? tryLink.href : resolvePublicShareUrl();
+        var actionBar = card.querySelector('.card-actions, .card-btns, .product-actions, .btn-row') || card;
+        var sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'kl-card-share-btn';
+        sb.textContent = 'Share';
+        sb.setAttribute('data-whats-this', 'Share ' + cardTitle + ' on X, Bluesky, LinkedIn, Reddit, Email, or copy its direct link.');
+        sb.onclick = function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openShareModal(cardTitle, cardUrl);
+        };
+        actionBar.appendChild(sb);
+      })(productCards[pc]);
+    }
+
     // 5. Auto "Try Sample File" Generator (only on pages with <input type="file">)
     function generateSampleFile(accept) {
       var a = (accept || '').toLowerCase();
@@ -476,6 +639,7 @@
 
     window.KestrelLockUX = {
       openFind: openFind,
+      openShare: openShareModal,
       startTour: startTour,
       setFontPct: setFontPct,
       toggleLightMode: toggleLightMode,
