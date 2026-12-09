@@ -1,4 +1,4 @@
-﻿;(function(){
+;(function(){
     // Utility functions
     const kl = {
         qs: s=>document.querySelector(s),
@@ -133,7 +133,7 @@
             animation:klai-fadein .2s;
         }
         @keyframes klai-fadein{from{opacity:0;}to{opacity:1;}}
-    `)]));
+    `)]);
     document.head.appendChild(style);
 
     // Floating button
