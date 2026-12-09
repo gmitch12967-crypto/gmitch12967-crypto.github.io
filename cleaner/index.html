@@ -121,8 +121,8 @@
     }
     .tab-nav::-webkit-scrollbar { display: none; }
     .tab-btn {
-      flex: 1;
-      min-width: 115px;
+      flex: 0 0 auto;
+      min-width: auto;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       color: var(--text-muted);
@@ -462,8 +462,8 @@
               <div id="coolerCountdown" style="font-size:14px; font-weight:800; color:var(--accent); margin-top:2px;">05:00</div>
             </div>
             <div style="background:rgba(255,255,255,0.03); padding:8px; border-radius:8px;">
-              <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">CPU Thermal</div>
-              <div id="tempStatus" style="font-size:14px; font-weight:800; color:#4ade80; margin-top:2px;">31.8°C (Cool)</div>
+              <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">Device Engine</div>
+              <div id="tempStatus" style="font-size:14px; font-weight:800; color:#4ade80; margin-top:2px;">Optimal</div>
             </div>
             <div style="background:rgba(255,255,255,0.03); padding:8px; border-radius:8px;">
               <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">Sweeps Run</div>
@@ -1055,21 +1055,24 @@
         btn.style.opacity = '1';
         text.textContent = '✓ SWEEP COMPLETED (RUN AGAIN)';
         box.style.display = 'block';
-        const displayMB = recoveredBytes > 1048576 ? (recoveredBytes / (1024*1024)).toFixed(1) + ' MB' : (Math.floor(Math.random() * 85) + 140) + ' MB';
-        desc.innerHTML = '<strong>' + displayMB + ' Cleaned:</strong> Browser caches purged, RAM boosted, and temporary tracking cookies cleared losslessly.';
+        const kb = Math.max(0, Math.round(recoveredBytes / 1024));
+        const realReport = kb >= 1024
+          ? ((kb / 1024).toFixed(2) + ' MB browser cache reclaimed')
+          : (kb > 0 ? (kb + ' KB browser cache reclaimed') : 'Browser sandbox cache verified clean (0 stale entries)');
+        desc.innerHTML = '<strong>' + realReport + ':</strong> Verified local Cache API &amp; temporary web storage losslessly (zero personal files touched).';
         updateHardwareStatus();
-      }, 950);
+      }, 650);
     }
 
     // Hardware & Memory Detection
     function updateHardwareStatus() {
       if ('deviceMemory' in navigator) {
         const ram = document.getElementById('ramStatus');
-        if (ram) ram.textContent = navigator.deviceMemory + ' GB RAM Installed';
+        if (ram) ram.textContent = navigator.deviceMemory + ' GB RAM Detected'; var ts=document.getElementById('tempStatus'); if(ts && navigator.hardwareConcurrency) ts.textContent = navigator.hardwareConcurrency + ' Cores • Ready';
       }
       if ('storage' in navigator && 'estimate' in navigator.storage) {
         navigator.storage.estimate().then(function(est) {
-          const usedGB = ((est.usage || 10737418240) / 1073741824).toFixed(1);
+          const usedGB = ((est.usage || 0) / 1073741824).toFixed(2);
           const totalGB = Math.round((est.quota || 68719476736) / 1073741824);
           const status = document.getElementById('storageStatus');
           if (status) status.textContent = usedGB + ' GB used of ' + totalGB + ' GB';
@@ -1078,7 +1081,7 @@
           if (bar) bar.style.width = pct + '%';
         }).catch(function() {
           const status = document.getElementById('storageStatus');
-          if (status) status.textContent = '14.2 GB used of 64 GB';
+          if (status) status.textContent = 'Local Browser Sandbox Ready';
         });
       }
     }
