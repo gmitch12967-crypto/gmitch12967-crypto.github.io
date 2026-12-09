@@ -12,7 +12,8 @@
     var isVisible = function (el) { return !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length)); };
 
     var styleContent = [
-      '#kl-ux-dock{position:fixed;left:14px;bottom:14px;z-index:2147483000;background:rgba(12,18,32,0.96);color:#f8fafc;border:1px solid rgba(251,191,36,0.48);border-radius:999px;padding:5px 8px;display:flex;flex-direction:row;align-items:center;gap:5px;box-shadow:0 10px 28px rgba(0,0,0,0.65);font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:12px;backdrop-filter:blur(8px);}',
+      '#kl-ux-dock{position:fixed;left:10px;bottom:10px;z-index:2147483000;background:rgba(12,18,32,0.96);color:#f8fafc;border:1px solid rgba(251,191,36,0.48);border-radius:999px;padding:5px 8px;display:flex;flex-direction:row;align-items:center;gap:5px;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;box-shadow:0 10px 28px rgba(0,0,0,0.65);font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:12px;backdrop-filter:blur(8px);}',
+      '#kl-ux-dock::-webkit-scrollbar{display:none;}',
       '#kl-ux-dock.collapsed{padding:5px 10px;cursor:pointer;}',
       '#kl-ux-dock.collapsed > *:not(.kl-ux-expand-pill){display:none!important;}',
       '#kl-ux-dock:not(.collapsed) > .kl-ux-expand-pill{display:none!important;}',
@@ -617,7 +618,10 @@
     };
     dock.appendChild(minBtn);
     try {
-      if (localStorage.getItem('kl_ux_dock_min') === '1') dock.classList.add('collapsed');
+      var savedMin = localStorage.getItem('kl_ux_dock_min');
+      if (savedMin === '1' || (savedMin === null && window.innerWidth <= 540)) {
+        dock.classList.add('collapsed');
+      }
     } catch (e) {}
 
     // 6. Plain-English Error Translator
