@@ -397,7 +397,7 @@
     span.textContent = 'Coupon: ' + code + ' (' + pctLabel + ')';
     var copyBtn = document.createElement('button');
     copyBtn.type = 'button';
-    copyBtn.textContent = 'Copy Code';
+    copyBtn.textContent = 'Copy Code & Go to Checkout';
     copyBtn.onclick = function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).catch(function () {});
@@ -409,8 +409,13 @@
         document.execCommand('copy');
         document.body.removeChild(temp);
       }
-      copyBtn.textContent = 'Copied!';
-      setTimeout(function () { copyBtn.textContent = 'Copy Code'; }, 1500);
+      copyBtn.textContent = 'Copied! Opening checkout...';
+      setTimeout(function () {
+        var w = null;
+        try { w = window.open(finalBuyUrl, '_blank', 'noopener'); } catch (e2) {}
+        if (!w) { window.location.href = finalBuyUrl; }
+        copyBtn.textContent = 'Copy Code & Go to Checkout';
+      }, 700);
     };
     box.appendChild(span);
     box.appendChild(copyBtn);
@@ -443,7 +448,7 @@
     checkoutLink.target = '_blank';
     checkoutLink.rel = 'noopener';
     checkoutLink.className = 'cta-btn';
-    checkoutLink.textContent = 'Proceed to Payhip Checkout (Apply ' + code + ' for ' + pctLabel + ')';
+    checkoutLink.textContent = 'Go to Payhip Checkout (paste ' + code + ' in the discount box for ' + pctLabel + ')';
     wrap.appendChild(checkoutLink);
 
     if (surveyData && surveyData.b_ans && /bundle|pack|multi-pc|office/i.test(surveyData.b_ans) && finalBuyUrl !== DEFAULT_BUY_URL) {
@@ -474,7 +479,7 @@
     }
 
     modal.appendChild(wrap);
-    if (wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   window.KestrelLockTrial = { openModal: openModal };
