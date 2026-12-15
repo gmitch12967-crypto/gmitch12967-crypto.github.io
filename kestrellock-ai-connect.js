@@ -1,12 +1,63 @@
 ﻿;(function(){
+    'use strict';
     if (window.__KL_AI_CONNECT_LOADED__ || document.getElementById('klai-float-btn')) return;
-    window.__KL_AI_CONNECT_LOADED__ = true;
+    try {
+        Object.defineProperty(window, '__KL_AI_CONNECT_LOADED__', { value: true, writable: false, configurable: false });
+    } catch (_) {
+        window.__KL_AI_CONNECT_LOADED__ = true;
+    }
 
-    const MAX_CHAT_MESSAGES = 40;
-    const SCREEN_CACHE_TTL_MS = 3000;
-    const PROBE_TIMEOUT_MS = 1500;
-    const LOCAL_REQ_TIMEOUT_MS = 60000;
-    const API_REQ_TIMEOUT_MS = 30000;
+    const CONFIG = Object.freeze({
+        MAX_CHAT_MESSAGES: 40,
+        SCREEN_CACHE_TTL_MS: 3000,
+        PROBE_TIMEOUT_MS: 1500,
+        LOCAL_REQ_TIMEOUT_MS: 60000,
+        API_REQ_TIMEOUT_MS: 30000
+    });
+
+    const ALLOWED_LOCAL_ORIGINS = Object.freeze([
+        'http://127.0.0.1:11434',
+        'http://127.0.0.1:1234',
+        'http://127.0.0.1:1337'
+    ]);
+
+    const ALLOWED_API_ORIGINS = Object.freeze([
+        'https://api.groq.com',
+        'https://generativelanguage.googleapis.com'
+    ]);
+
+    const ALLOWED_WEB_ORIGINS = Object.freeze([
+        'https://chatgpt.com',
+        'https://gemini.google.com',
+        'https://claude.ai',
+        'https://www.perplexity.ai'
+    ]);
+
+    const ENDPOINTS = Object.freeze({
+        OLLAMA_TAGS: 'http://127.0.0.1:11434/api/tags',
+        OLLAMA_CHAT: 'http://127.0.0.1:11434/api/chat',
+        LMSTUDIO_MODELS: 'http://127.0.0.1:1234/v1/models',
+        LMSTUDIO_CHAT: 'http://127.0.0.1:1234/v1/chat/completions',
+        JAN_MODELS: 'http://127.0.0.1:1337/v1/models',
+        JAN_CHAT: 'http://127.0.0.1:1337/v1/chat/completions',
+        GROQ_CHAT: 'https://api.groq.com/openai/v1/chat/completions',
+        GEMINI_CHAT: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'
+    });
+
+    const WEB_PROVIDERS = Object.freeze([
+        Object.freeze({ name: 'ChatGPT (Free)', url: 'https://chatgpt.com/' }),
+        Object.freeze({ name: 'Google Gemini (Free)', url: 'https://gemini.google.com/' }),
+        Object.freeze({ name: 'Claude (Free)', url: 'https://claude.ai/' }),
+        Object.freeze({ name: 'Perplexity (Free)', url: 'https://www.perplexity.ai/' })
+    ]);
+
+    const validateUrlOrigin = (url, allowedOrigins) => {
+        const parsed = new URL(String(url));
+        if (!allowedOrigins.includes(parsed.origin)) {
+            throw new Error(`Blocked untrusted origin: ${parsed.origin}`);
+        }
+        return parsed.href;
+    };
 
     let cachedScreenSummary = '';
     let cachedScreenTime = 0;
@@ -47,12 +98,17 @@
                 activeToastTimer = null;
             }, 3000);
         },
-        fetchWithTimeout: (url, opts = {}, timeout = PROBE_TIMEOUT_MS) => {
+        clearChildren: (el) => {
+            while (el && el.firstChild) el.removeChild(el.firstChild);
+        },
+        fetchWithTimeout: (url, opts = {}, timeout = CONFIG.PROBE_TIMEOUT_MS, allowedOrigins = ALLOWED_LOCAL_ORIGINS) => {
+            const safeUrl = validateUrlOrigin(url, allowedOrigins);
             const controller = new AbortController();
             const id = setTimeout(() => controller.abort(), timeout);
-            return fetch(url, { ...opts, signal: controller.signal }).finally(() => clearTimeout(id));
+            return fetch(safeUrl, { ...opts, signal: controller.signal }).finally(() => clearTimeout(id));
         },
-        requestJson: async (url, opts = {}, timeoutMs = API_REQ_TIMEOUT_MS, externalSignal = null) => {
+        requestJson: async (url, opts = {}, timeoutMs = CONFIG.API_REQ_TIMEOUT_MS, externalSignal = null, allowedOrigins = ALLOWED_API_ORIGINS) => {
+            const safeUrl = validateUrlOrigin(url, allowedOrigins);
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
             const onExternalAbort = () => controller.abort();
@@ -61,7 +117,7 @@
                 else externalSignal.addEventListener('abort', onExternalAbort, { once: true });
             }
             try {
-                const res = await fetch(url, { ...opts, signal: controller.signal });
+                const res = await fetch(safeUrl, { ...opts, signal: controller.signal });
                 const rawText = await res.text();
                 let data = null;
                 try { data = rawText ? JSON.parse(rawText) : null; } catch (_) {}
@@ -106,7 +162,7 @@
         },
         getScreenSummary: () => {
             const now = Date.now();
-            if (cachedScreenSummary && (now - cachedScreenTime) < SCREEN_CACHE_TTL_MS) {
+            if (cachedScreenSummary && (now - cachedScreenTime) < CONFIG.SCREEN_CACHE_TTL_MS) {
                 return cachedScreenSummary;
             }
             const drawerEl = document.getElementById('klai-drawer');
@@ -141,6 +197,7 @@
             return ok;
         }
     };
+    Object.freeze(kl);
 
     // Insert CSS
     const style = kl.create('style', {}, [document.createTextNode(`
@@ -273,11 +330,15 @@
         };
 
         const appendChatMsg = (container, role, content) => {
-            while (container.children.length >= MAX_CHAT_MESSAGES) {
+            while (container.children.length >= CONFIG.MAX_CHAT_MESSAGES) {
                 container.removeChild(container.firstElementChild);
             }
             const msgDiv = kl.create('div', { class: `klai-msg ${role}` });
-            msgDiv.innerHTML = kl.escapeHTML(content).replace(/\n/g, '<br>');
+            const lines = String(content || '').split('\n');
+            lines.forEach((line, idx) => {
+                if (idx > 0) msgDiv.appendChild(document.createElement('br'));
+                msgDiv.appendChild(document.createTextNode(line));
+            });
             container.appendChild(msgDiv);
             container.scrollTop = container.scrollHeight;
         };
@@ -311,7 +372,7 @@
 
         const sendBtn = kl.create('button', { class: 'klai-btn klai-btn-primary', onClick: () => sendLocal() }, [document.createTextNode('Send')]);
         const cancelLocalBtn = kl.create('button', { class: 'klai-btn klai-btn-muted', style: { display: 'none' }, onClick: () => abortActiveRequest() }, [document.createTextNode('Cancel')]);
-        const clearLocalBtn = kl.create('button', { class: 'klai-btn klai-btn-muted', onClick: () => { chatDiv.innerHTML = ''; } }, [document.createTextNode('Clear')]);
+        const clearLocalBtn = kl.create('button', { class: 'klai-btn klai-btn-muted', onClick: () => { kl.clearChildren(chatDiv); } }, [document.createTextNode('Clear')]);
         tab0.appendChild(sendBtn);
         tab0.appendChild(cancelLocalBtn);
         tab0.appendChild(clearLocalBtn);
@@ -331,13 +392,7 @@
             quickContainer1.appendChild(btn);
         });
         tab1.appendChild(quickContainer1);
-        const providers = [
-            { name: 'ChatGPT (Free)', url: 'https://chatgpt.com/' },
-            { name: 'Google Gemini (Free)', url: 'https://gemini.google.com/' },
-            { name: 'Claude (Free)', url: 'https://claude.ai/' },
-            { name: 'Perplexity (Free)', url: 'https://www.perplexity.ai/' }
-        ];
-        providers.forEach(p => {
+        WEB_PROVIDERS.forEach(p => {
             const btn = kl.create('button', { class: 'klai-btn klai-btn-primary', onClick: () => { copyAndOpen(p.url, qInput1.value); } });
             btn.textContent = `Copy & Open ${p.name}`;
             tab1.appendChild(btn);
@@ -349,16 +404,23 @@
         // Tab 2: Free API Key
         const tab2 = kl.create('div', { style: { display: 'none' } });
         tabContents.push(tab2);
-        const providerSelect = kl.create('select', { class: 'klai-select', id: 'klai-provider-select' });
-        providerSelect.innerHTML = `<option value="groq">Groq (Free Tier – Llama 3.3 70B)</option><option value="gemini">Google Gemini (Free Tier – Gemini 2.5 Flash)</option>`;
+        const providerSelect = kl.create('select', { class: 'klai-select', id: 'klai-provider-select' }, [
+            kl.create('option', { value: 'groq' }, [document.createTextNode('Groq (Free Tier – Llama 3.3 70B)')]),
+            kl.create('option', { value: 'gemini' }, [document.createTextNode('Google Gemini (Free Tier – Gemini 2.5 Flash)')])
+        ]);
         tab2.appendChild(providerSelect);
         const keyInput = kl.create('input', { type: 'password', class: 'klai-input', placeholder: 'Paste your own free Groq or Gemini API key...' });
         let storedKey = '';
         try { storedKey = localStorage.getItem('kl_ai_byok_v1') || ''; } catch (_) {}
         if (storedKey) keyInput.value = storedKey;
         tab2.appendChild(keyInput);
-        const keyLinks = kl.create('div', { style: { fontSize: '11.5px', color: '#94a3b8', margin: '4px 0 6px' } }, []);
-        keyLinks.innerHTML = 'Get your own free key: <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style="color:#fbbf24;">Groq Free Key</a> &bull; <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:#fbbf24;">Google Gemini Free Key</a> (saved locally on your PC only).';
+        const keyLinks = kl.create('div', { style: { fontSize: '11.5px', color: '#94a3b8', margin: '4px 0 6px' } }, [
+            document.createTextNode('Get your own free key: '),
+            kl.create('a', { href: 'https://console.groq.com/keys', target: '_blank', rel: 'noopener noreferrer', style: { color: '#fbbf24' } }, [document.createTextNode('Groq Free Key')]),
+            document.createTextNode(' \u2022 '),
+            kl.create('a', { href: 'https://aistudio.google.com/apikey', target: '_blank', rel: 'noopener noreferrer', style: { color: '#fbbf24' } }, [document.createTextNode('Google Gemini Free Key')]),
+            document.createTextNode(' (saved locally on your PC only).')
+        ]);
         tab2.appendChild(keyLinks);
         const saveKeyBtn = kl.create('button', {
             class: 'klai-btn klai-btn-primary',
@@ -377,7 +439,7 @@
         tab2.appendChild(apiQuestion);
         const apiSendBtn = kl.create('button', { class: 'klai-btn klai-btn-primary', onClick: () => sendAPI() }, [document.createTextNode('Send')]);
         const cancelApiBtn = kl.create('button', { class: 'klai-btn klai-btn-muted', style: { display: 'none' }, onClick: () => abortActiveRequest() }, [document.createTextNode('Cancel')]);
-        const clearApiBtn = kl.create('button', { class: 'klai-btn klai-btn-muted', onClick: () => { apiChatDiv.innerHTML = ''; } }, [document.createTextNode('Clear')]);
+        const clearApiBtn = kl.create('button', { class: 'klai-btn klai-btn-muted', onClick: () => { kl.clearChildren(apiChatDiv); } }, [document.createTextNode('Clear')]);
         tab2.appendChild(apiSendBtn);
         tab2.appendChild(cancelApiBtn);
         tab2.appendChild(clearApiBtn);
@@ -389,15 +451,15 @@
             const mySeq = ++scanSeq;
             statusDiv.textContent = 'Scanning local AI servers...';
             const probes = [
-                kl.fetchWithTimeout('http://127.0.0.1:11434/api/tags', {}, PROBE_TIMEOUT_MS)
+                kl.fetchWithTimeout(ENDPOINTS.OLLAMA_TAGS, {}, CONFIG.PROBE_TIMEOUT_MS, ALLOWED_LOCAL_ORIGINS)
                     .then(r => (r.ok ? r.json() : null))
                     .then(d => (d && Array.isArray(d.models) && d.models.length > 0 ? { type: 'ollama', label: 'Ollama', models: d.models.map(m => m.name).filter(Boolean) } : null))
                     .catch(() => null),
-                kl.fetchWithTimeout('http://127.0.0.1:1234/v1/models', {}, PROBE_TIMEOUT_MS)
+                kl.fetchWithTimeout(ENDPOINTS.LMSTUDIO_MODELS, {}, CONFIG.PROBE_TIMEOUT_MS, ALLOWED_LOCAL_ORIGINS)
                     .then(r => (r.ok ? r.json() : null))
                     .then(d => (d && Array.isArray(d.data) && d.data.length > 0 ? { type: 'lmstudio', label: 'LM Studio', models: d.data.map(m => m.id).filter(Boolean) } : null))
                     .catch(() => null),
-                kl.fetchWithTimeout('http://127.0.0.1:1337/v1/models', {}, PROBE_TIMEOUT_MS)
+                kl.fetchWithTimeout(ENDPOINTS.JAN_MODELS, {}, CONFIG.PROBE_TIMEOUT_MS, ALLOWED_LOCAL_ORIGINS)
                     .then(r => (r.ok ? r.json() : null))
                     .then(d => (d && Array.isArray(d.data) && d.data.length > 0 ? { type: 'jan', label: 'Jan', models: d.data.map(m => m.id).filter(Boolean) } : null))
                     .catch(() => null)
@@ -409,10 +471,19 @@
                     .filter(r => r.status === 'fulfilled' && r.value && r.value.models.length > 0)
                     .map(r => r.value);
 
-                modelSelect.innerHTML = '';
+                kl.clearChildren(modelSelect);
+                kl.clearChildren(statusDiv);
                 if (detections.length === 0) {
                     modelSelect.dataset.type = '';
-                    statusDiv.innerHTML = '<span style="color:#fbbf24;font-weight:700;">No local AI server detected on this PC.</span><br><span style="font-size:12px;color:#94a3b8;">Running Ollama or LM Studio? Start it locally and click Re-Scan — or switch to <strong>Free Web AI</strong> (zero setup) or <strong>Free API Key</strong>.</span>';
+                    statusDiv.appendChild(kl.create('span', { style: { color: '#fbbf24', fontWeight: '700' } }, [document.createTextNode('No local AI server detected on this PC.')]));
+                    statusDiv.appendChild(document.createElement('br'));
+                    statusDiv.appendChild(kl.create('span', { style: { fontSize: '12px', color: '#94a3b8' } }, [
+                        document.createTextNode('Running Ollama or LM Studio? Start it locally and click Re-Scan \u2014 or switch to '),
+                        kl.create('strong', {}, [document.createTextNode('Free Web AI')]),
+                        document.createTextNode(' (zero setup) or '),
+                        kl.create('strong', {}, [document.createTextNode('Free API Key')]),
+                        document.createTextNode('.')
+                    ]));
                     const emptyOpt = kl.create('option', { value: '' }, [document.createTextNode('-- No local models detected --')]);
                     modelSelect.appendChild(emptyOpt);
                     return;
@@ -420,7 +491,9 @@
 
                 const totalModels = detections.reduce((sum, d) => sum + d.models.length, 0);
                 const names = detections.map(d => d.label).join(' + ');
-                statusDiv.innerHTML = `<span style="color:#34d399;font-weight:700;">&#10003; ${kl.escapeHTML(names)} Detected (${totalModels} local model${totalModels > 1 ? 's' : ''}) — 100% Offline</span>`;
+                statusDiv.appendChild(kl.create('span', { style: { color: '#34d399', fontWeight: '700' } }, [
+                    document.createTextNode(`\u2713 ${names} Detected (${totalModels} local model${totalModels > 1 ? 's' : ''}) \u2014 100% Offline`)
+                ]));
 
                 detections.forEach(det => {
                     det.models.forEach(m => {
@@ -455,10 +528,10 @@
 
             let url, payload;
             if (aiType === 'ollama') {
-                url = 'http://127.0.0.1:11434/api/chat';
+                url = ENDPOINTS.OLLAMA_CHAT;
                 payload = { model, stream: false, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userMsg }] };
             } else {
-                url = `http://127.0.0.1:${aiType === 'lmstudio' ? 1234 : 1337}/v1/chat/completions`;
+                url = aiType === 'lmstudio' ? ENDPOINTS.LMSTUDIO_CHAT : ENDPOINTS.JAN_CHAT;
                 payload = { model, stream: false, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userMsg }] };
             }
 
@@ -474,7 +547,7 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
-                }, LOCAL_REQ_TIMEOUT_MS, activeAbortController.signal);
+                }, CONFIG.LOCAL_REQ_TIMEOUT_MS, activeAbortController.signal, ALLOWED_LOCAL_ORIGINS);
 
                 let reply = '';
                 if (resp.choices && resp.choices[0]) {
@@ -502,8 +575,9 @@
         }
 
         function copyAndOpen(url, extraQuestion) {
+            const safeUrl = validateUrlOrigin(url, ALLOWED_WEB_ORIGINS);
             copyPrompt(extraQuestion);
-            window.open(url, '_blank', 'noopener,noreferrer');
+            window.open(safeUrl, '_blank', 'noopener,noreferrer');
         }
 
         let isSendingApi = false;
@@ -521,14 +595,14 @@
 
             let endpoint, payload, headers;
             if (provider === 'groq') {
-                endpoint = 'https://api.groq.com/openai/v1/chat/completions';
+                endpoint = ENDPOINTS.GROQ_CHAT;
                 payload = {
                     model: 'llama-3.3-70b-versatile',
                     messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userMsg }]
                 };
                 headers = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` };
             } else {
-                endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+                endpoint = ENDPOINTS.GEMINI_CHAT;
                 payload = {
                     systemInstruction: { parts: [{ text: systemPrompt }] },
                     contents: [{ role: 'user', parts: [{ text: userMsg }] }]
@@ -548,7 +622,7 @@
                     method: 'POST',
                     headers,
                     body: JSON.stringify(payload)
-                }, API_REQ_TIMEOUT_MS, activeAbortController.signal);
+                }, CONFIG.API_REQ_TIMEOUT_MS, activeAbortController.signal, ALLOWED_API_ORIGINS);
 
                 let reply = '';
                 if (provider === 'groq') {
