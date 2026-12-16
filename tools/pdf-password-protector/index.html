@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://payhip.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://www.google-analytics.com https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Lock private tax, legal, medical, and contract PDFs with an encrypted access password, confidential security watermark, and SHA-256 tamper-proof certificate 100% locally in your browser." />
   <meta name="theme-color" content="#0b1120" />
@@ -199,7 +200,8 @@
         const cipherB64 = toB64(new Uint8Array(cipher));
         const safeName = selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
 
-        const vaultHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>AES-256 Encrypted PDF Vault — ${safeName}</title>
+        const vaultHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://payhip.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://www.google-analytics.com https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai;"><title>AES-256 Encrypted PDF Vault — ${safeName}</title>
 <style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;display:grid;place-items:center;min-height:90vh;margin:0}
 .box{background:#1e293b;border:1px solid #38bdf8;border-radius:14px;padding:1.75rem;max-width:460px;width:92%;text-align:center}
 input{width:100%;padding:.65rem;margin:.75rem 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff}
