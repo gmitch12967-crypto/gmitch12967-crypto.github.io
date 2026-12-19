@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-19T01:33:00Z",
+  "care_pro": "3.1",
+  "threat_watchdog": "3.1",
+  "sha256": {
+    "care_pro": "PENDING_BUILD",
+    "threat_watchdog": "PENDING_BUILD"
+  },
+  "urls": {
+    "downloads_page": "https://kestrellock.com/executive.html#downloads",
+    "care_pro": "https://payhip.com/b/BAmFe",
+    "threat_watchdog": "https://payhip.com/b/vcCnD"
+  }
+}
