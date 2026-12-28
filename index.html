@@ -1064,6 +1064,87 @@
     }
   })();
   </script>
+  <!-- Ask KestrelLock: 100% Local Zero-Telemetry Help Assistant -->
+  <button id="klHelpBtn" type="button" aria-label="Ask KestrelLock Help Assistant" style="position:fixed;right:20px;bottom:20px;z-index:9998;background:#10b981;color:#0f172a;border:2px solid #0f172a;border-radius:999px;padding:0.75rem 1.2rem;font-weight:800;font-size:0.95rem;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,0.45);">💬 Ask KestrelLock</button>
+  <div id="klHelpPanel" role="dialog" aria-label="KestrelLock Help Assistant" style="display:none;position:fixed;right:20px;bottom:76px;z-index:9999;width:340px;max-width:calc(100vw - 32px);max-height:70vh;background:#0f172a;color:#f8fafc;border:1px solid rgba(16,185,129,0.5);border-radius:14px;box-shadow:0 18px 42px rgba(0,0,0,0.6);flex-direction:column;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;">
+    <div style="background:#064e3b;padding:0.75rem 1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(16,185,129,0.35);">
+      <div>
+        <div style="font-weight:800;font-size:0.95rem;color:#fff;">Ask KestrelLock</div>
+        <div style="font-size:0.72rem;color:#a7f3d0;">100% local &bull; zero tracking</div>
+      </div>
+      <button id="klHelpClose" type="button" aria-label="Close" style="background:transparent;border:none;color:#d1fae5;font-size:1.3rem;cursor:pointer;line-height:1;">&times;</button>
+    </div>
+    <div id="klHelpMsgs" style="padding:0.85rem;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:0.65rem;font-size:0.86rem;line-height:1.45;">
+      <div style="background:#1e293b;padding:0.65rem 0.8rem;border-radius:10px;border:1px solid rgba(148,163,184,0.2);">Hi! Ask me about any of our <strong>57 offline Windows tools</strong>, pricing, the <strong>WELCOME20</strong> discount, Care Pro 24h trial, or SHA-256 verification.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+        <button class="klChip" type="button" data-q="WELCOME20">20% Off Code</button>
+        <button class="klChip" type="button" data-q="Care Pro trial">Care Pro Trial</button>
+        <button class="klChip" type="button" data-q="PDF">PDF Tools</button>
+        <button class="klChip" type="button" data-q="privacy">Privacy Tools</button>
+        <button class="klChip" type="button" data-q="refund">Refund Policy</button>
+        <button class="klChip" type="button" data-q="SHA-256">SHA-256 / Offline</button>
+      </div>
+    </div>
+    <form id="klHelpForm" style="display:flex;gap:0.4rem;padding:0.65rem;border-top:1px solid rgba(148,163,184,0.2);background:#0b1220;">
+      <input id="klHelpInput" type="text" placeholder="Search tools or ask a question..." autocomplete="off" style="flex:1;background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,0.3);border-radius:8px;padding:0.5rem 0.65rem;font-size:0.85rem;outline:none;">
+      <button type="submit" style="background:#f59e0b;color:#0f172a;border:none;border-radius:8px;padding:0.5rem 0.8rem;font-weight:800;font-size:0.84rem;cursor:pointer;">Ask</button>
+    </form>
+  </div>
+  <style>
+    .klChip{background:#1e293b;color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);border-radius:999px;padding:0.25rem 0.6rem;font-size:0.74rem;font-weight:600;cursor:pointer;}
+    .klChip:hover{background:#064e3b;color:#fff;}
+  </style>
+  <script>
+  (function(){
+    const btn=document.getElementById('klHelpBtn'),panel=document.getElementById('klHelpPanel'),closeBtn=document.getElementById('klHelpClose'),msgs=document.getElementById('klHelpMsgs'),form=document.getElementById('klHelpForm'),input=document.getElementById('klHelpInput');
+    if(!btn||!panel) return;
+    btn.addEventListener('click',()=>{panel.style.display=panel.style.display==='flex'?'none':'flex';if(panel.style.display==='flex')input.focus();});
+    closeBtn.addEventListener('click',()=>{panel.style.display='none';});
+    function addMsg(html,isUser){
+      const d=document.createElement('div');
+      d.style.cssText=isUser?'align-self:flex-end;background:#10b981;color:#0f172a;font-weight:600;padding:0.5rem 0.75rem;border-radius:10px;max-width:85%;':'align-self:flex-start;background:#1e293b;color:#f8fafc;padding:0.65rem 0.8rem;border-radius:10px;border:1px solid rgba(148,163,184,0.2);max-width:95%;';
+      if(isUser) d.textContent=html; else d.innerHTML=html;
+      msgs.appendChild(d);
+      msgs.scrollTop=msgs.scrollHeight;
+    }
+    function reply(q){
+      const s=q.toLowerCase();
+      if(/welcome20|coupon|discount|20%|promo|code/.test(s)){
+        return 'First-time buyers save <strong>20% off any order</strong> with code <strong style="color:#f59e0b;">WELCOME20</strong> at Payhip checkout (e.g., Care Pro v3.0 $19.99, Threat Watchdog $11.99, Power tools $7.99).';
+      }
+      if(/trial|try|demo|free/.test(s)){
+        return '<strong>Care Pro v3.0</strong> includes a <a href="https://github.com/gmitch12967-crypto/gmitch12967-crypto.github.io/releases/download/trial-promo-v3.0/KestrelLock_Care_Pro_24h_Trial.zip" download style="color:#6ee7b7;font-weight:700;">24-Hour Free Trial (.ZIP)</a>. Our standalone one-shot tools do not have 24h trials, and every purchase includes a <strong>14-day money-back guarantee</strong>. You can also use our <a href="https://kestrellock-hub.pages.dev/" target="_blank" rel="noopener" style="color:#6ee7b7;font-weight:700;">Free AI Hub</a>.';
+      }
+      if(/refund|money|guarantee|return/.test(s)){
+        return 'Every paid KestrelLock purchase includes a <strong>14-day money-back guarantee</strong>. Just email <a href="mailto:support@kestrellock.com" style="color:#6ee7b7;">support@kestrellock.com</a> with your order ID.';
+      }
+      if(/sha|hash|virus|safe|offline|telemetry|unsigned|smartscreen|trust/.test(s)){
+        return 'All KestrelLock tools run <strong>100% offline with zero telemetry</strong>. Every official release publishes a public SHA-256 checksum at <a href="/executive.html#sha256-verify" style="color:#6ee7b7;">executive.html#sha256-verify</a> so you can verify your download is unmodified.';
+      }
+      if(/contact|support|email|help/.test(s)){
+        return 'Reach us anytime at <a href="mailto:support@kestrellock.com" style="color:#6ee7b7;">support@kestrellock.com</a> or check our <a href="/help.html" style="color:#6ee7b7;">Help FAQ</a>.';
+      }
+      const list=(typeof CATALOG_DATA!=='undefined'&&CATALOG_DATA.value)?CATALOG_DATA.value:[];
+      const words=s.split(/\s+/).filter(w=>w.length>1);
+      const hits=list.filter(p=>{
+        const hay=(p.title+' '+p.desc+' '+p.badge+' '+p.cat).toLowerCase();
+        return words.some(w=>hay.includes(w));
+      }).slice(0,3);
+      if(hits.length){
+        return 'Here are matching offline tools:<br>' + hits.map(p=>'<div style="margin-top:0.45rem;padding-top:0.45rem;border-top:1px solid rgba(148,163,184,0.2);"><strong>'+p.title+'</strong> — <span style="color:#f59e0b;font-weight:700;">'+p.price+'</span><br><a href="'+p.buyUrl+'" target="_blank" rel="noopener" style="color:#6ee7b7;font-size:0.8rem;">View / Buy on Payhip &rarr;</a></div>').join('');
+      }
+      return 'I didn&apos;t find an exact match. Try searching <em>PDF</em>, <em>privacy</em>, <em>CSV</em>, <em>OneDrive</em>, <em>Care Pro</em>, or <em>WELCOME20</em> — or email <a href="mailto:support@kestrellock.com" style="color:#6ee7b7;">support@kestrellock.com</a>.';
+    }
+    function handle(q){
+      const t=(q||'').trim();
+      if(!t) return;
+      addMsg(t,true);
+      setTimeout(()=>addMsg(reply(t),false),120);
+    }
+    form.addEventListener('submit',e=>{e.preventDefault();handle(input.value);input.value='';});
+    msgs.querySelectorAll('.klChip').forEach(c=>c.addEventListener('click',()=>handle(c.getAttribute('data-q'))));
+  })();
+  </script>
 </body>
 </html>
 
