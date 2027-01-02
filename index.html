@@ -39,6 +39,11 @@
     h2.section-title { font-size:1.55rem; margin:28px 0 8px; }
     .section-sub { color:var(--muted); margin:0 0 18px; }
     .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; }
+    .demo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; margin-bottom:28px; }
+    .demo-card { background:var(--card); border:1px solid var(--emerald); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+    .demo-video { width:100%; border-radius:8px; border:1px solid var(--border); background:#050810; display:block; aspect-ratio:16/9; object-fit:cover; }
+    .demo-card h3 { margin:0; font-size:1.05rem; }
+    .demo-card p { margin:0; color:var(--muted); font-size:0.86rem; flex:1; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px; }
     .card.bundle { border-color:var(--emerald); background:linear-gradient(180deg,rgba(16,185,129,0.08),var(--card)); }
     .card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
@@ -66,12 +71,13 @@
   </header>
 
   <section class="privacy-banner">
-    <div class="kicker">Zero Cloud &bull; Zero Telemetry &bull; Zero Subscriptions</div>
-    <h1>WE RESPECT OUR USERS&rsquo; PRIVACY</h1>
-    <p>Something almost no other software company can say: KestrelLock tools run 100% locally on your device. No accounts, no tracking, no recurring fees. Pay once &mdash; use it once or 100+ times, and own it forever.</p>
+    <div class="kicker">24-Hour Free Trial &bull; Zero Cloud &bull; Zero Subscriptions</div>
+    <h1>Try Free for 24 Hours &mdash; Own Offline Software Forever</h1>
+    <p>100% local tools with zero accounts, zero tracking, and zero recurring fees. Test any desktop suite free for 24 hours on your own device &mdash; pay once only if you want to keep it forever.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#apps">Browse 12 Offline Apps</a>
-      <a class="btn btn-outline" href="#bundles">Save with 3 Category Bundles</a>
+      <a class="btn btn-primary" href="#demos">Watch 18-Sec Offline Demos</a>
+      <a class="btn btn-outline" href="#apps">Browse 12 Offline Apps</a>
+      <a class="btn btn-outline" href="#bundles">Save with 3 Bundles</a>
     </div>
   </section>
 
@@ -80,21 +86,53 @@
       <strong>Important Backup Notice:</strong> KestrelLock keeps <strong>zero customer records or cloud copies</strong> of your software. Please back up your downloaded app ZIP and license key to your own cloud or USB drive immediately after purchase &mdash; we cannot confirm past purchases or recover lost programs, so lost files require a new purchase.
     </div>
 
+    <h2 id="demos" class="section-title">See Our Top 3 Suites Running 100% Offline</h2>
+    <p class="section-sub">Real UI walkthroughs with zero setup and zero cloud uploads. Click any suite to go straight to Payhip and start your 24-hour full-access trial.</p>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <video class="demo-video" autoplay muted loop playsinline preload="metadata">
+          <source src="assets/demo-legal-redaction.mp4" type="video/mp4" />
+        </video>
+        <div class="card-top"><span class="code">LEGL</span><span class="price">$29.99</span></div>
+        <h3>Legal &amp; Confidential Redaction</h3>
+        <p>Air-gapped PII/HIPAA auto-redactor, permanent blackout image redactor, PDF Bates stamper &amp; contract diff.</p>
+        <a class="btn btn-primary" href="https://payhip.com/b/ALzXc" target="_blank" rel="noopener noreferrer">Try Free 24 Hrs / Buy ($29.99)</a>
+      </div>
+      <div class="demo-card">
+        <video class="demo-video" autoplay muted loop playsinline preload="metadata">
+          <source src="assets/demo-personal-vault.mp4" type="video/mp4" />
+        </video>
+        <div class="card-top"><span class="code">VALT</span><span class="price">$19.99</span></div>
+        <h3>Personal Vault (AES-256)</h3>
+        <p>Zero-cloud password &amp; 2FA vault, estate vault, .svlock file locker, clipboard guard &amp; SHA-256 manifest.</p>
+        <a class="btn btn-primary" href="https://payhip.com/b/RV0mS" target="_blank" rel="noopener noreferrer">Try Free 24 Hrs / Buy ($19.99)</a>
+      </div>
+      <div class="demo-card">
+        <video class="demo-video" autoplay muted loop playsinline preload="metadata">
+          <source src="assets/demo-photo-cleaner.mp4" type="video/mp4" />
+        </video>
+        <div class="card-top"><span class="code">PICS</span><span class="price">$9.99</span></div>
+        <h3>Photo Cleaner &amp; Prep</h3>
+        <p>4-in-1 offline photo suite: EXIF/GPS stripper, Shrink to Fit, HEIC/WebP&rarr;JPG &amp; Duplicate Sweeper.</p>
+        <a class="btn btn-primary" href="https://payhip.com/b/txGYX" target="_blank" rel="noopener noreferrer">Try Free 24 Hrs / Buy ($9.99)</a>
+      </div>
+    </div>
+
     <h2 id="apps" class="section-title">12 Focused Offline Apps</h2>
     <p class="section-sub">Every desktop suite includes a 24-hour trial and a one-time lifetime license (no subscriptions). Exception: Clean-Room Mobile Wipe is a $4.99 one-use fee with no trial.</p>
     <div class="grid">
-      <div class="card"><div class="card-top"><span class="code">PICS</span><span class="price">$9.99</span></div><h3>Photo Cleaner &amp; Prep</h3><p>4-in-1 offline photo suite: EXIF/GPS stripper, Shrink to Fit, HEIC/WebP&rarr;JPG, Duplicate Sweeper.</p><a class="btn btn-primary" href="https://payhip.com/b/txGYX" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
-      <div class="card"><div class="card-top"><span class="code">MEDI</span><span class="price">$14.99</span></div><h3>Media &amp; Batch Studio</h3><p>5-in-1 creator suite: Bulk Watermarker, Bulk Renamer, Passport Photo 4&times;6, Video &amp; Audio Trimmer.</p><a class="btn btn-primary" href="https://payhip.com/b/UsVjG" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
-      <div class="card"><div class="card-top"><span class="code">PDFS</span><span class="price">$14.99</span></div><h3>Everyday PDF &amp; Scan Studio</h3><p>Combine/split, sign &amp; date, clean metadata, receipt cleaner, ID card &amp; shipping label sheets.</p><a class="btn btn-primary" href="https://payhip.com/b/AZPbm" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
-      <div class="card"><div class="card-top"><span class="code">LEGL</span><span class="price">$29.99</span></div><h3>Legal &amp; Confidential Redaction</h3><p>Air-gapped PII/HIPAA auto-redactor, blackout image redactor, PDF Bates stamper &amp; contract diff.</p><a class="btn btn-primary" href="https://payhip.com/b/ALzXc" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
-      <div class="card"><div class="card-top"><span class="code">GARD</span><span class="price">$19.99</span></div><h3>Threat &amp; Privacy Guard</h3><p>Scam link decrypter, subscription destroyer, OneDrive De-Cloud &amp; read-only threat audit.</p><a class="btn btn-primary" href="https://payhip.com/b/BJ1iY" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
-      <div class="card"><div class="card-top"><span class="code">VALT</span><span class="price">$19.99</span></div><h3>Personal Vault (AES-256)</h3><p>Zero-cloud password &amp; 2FA vault, estate vault, .svlock file locker, clipboard guard &amp; SHA-256 manifest.</p><a class="btn btn-primary" href="https://payhip.com/b/RV0mS" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
-      <div class="card"><div class="card-top"><span class="code">DATA</span><span class="price">$14.99</span></div><h3>CSV &amp; Bank Data Studio</h3><p>CSP-hardened (connect-src 'none'): CSV dedup, intl date fixer, bank totals &amp; email list cleaner.</p><a class="btn btn-primary" href="https://payhip.com/b/xfYUn" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
-      <div class="card"><div class="card-top"><span class="code">BIZ</span><span class="price">$19.99</span></div><h3>Freelancer &amp; Small-Biz Kit</h3><p>CSP-hardened: Invoices/quotes, time tracker, Schedule-C tax, reseller calc &amp; resume anonymizer.</p><a class="btn btn-primary" href="https://payhip.com/b/siL4l" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
-      <div class="card"><div class="card-top"><span class="code">CARE</span><span class="price">$24.99</span></div><h3>KestrelLock Care Pro v3.0</h3><p>Standalone native PC cleaner, cache sweeper, RAM optimizer &amp; Windows privacy shield.</p><a class="btn btn-primary" href="https://payhip.com/b/BAmFe" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
-      <div class="card"><div class="card-top"><span class="code">EXEC</span><span class="price">$74.99</span></div><h3>Executive Suite (5-App)</h3><p>Forensic doc scrubber, counsel evidence vault, privacy removal hub, travel briefcase &amp; comp modeler.</p><a class="btn btn-primary" href="https://payhip.com/b/MZJ90" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
-      <div class="card"><div class="card-top"><span class="code">MOBI</span><span class="price">$4.99</span></div><h3>KestrelLock Care (Android)</h3><p>Standalone mobile care &amp; privacy utility for Android devices.</p><a class="btn btn-primary" href="https://payhip.com/b/kmcNx" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
-      <div class="card"><div class="card-top"><span class="code">WIPE</span><span class="price">$4.99</span></div><h3>Clean-Room Mobile Wipe</h3><p><strong>$4.99 one-use fee, no free trial.</strong> Built for travelers crossing borders.</p><a class="btn btn-primary" href="https://payhip.com/b/4dEXc" target="_blank" rel="noopener noreferrer">Buy on Payhip</a></div>
+      <div class="card"><div class="card-top"><span class="code">PICS</span><span class="price">$9.99</span></div><h3>Photo Cleaner &amp; Prep</h3><p>4-in-1 offline photo suite: EXIF/GPS stripper, Shrink to Fit, HEIC/WebP&rarr;JPG, Duplicate Sweeper.</p><a class="btn btn-primary" href="https://payhip.com/b/txGYX" target="_blank" rel="noopener noreferrer">Try Free (24 Hrs) / Buy</a></div>
+      <div class="card"><div class="card-top"><span class="code">MEDI</span><span class="price">$14.99</span></div><h3>Media &amp; Batch Studio</h3><p>5-in-1 creator suite: Bulk Watermarker, Bulk Renamer, Passport Photo 4&times;6, Video &amp; Audio Trimmer.</p><a class="btn btn-primary" href="https://payhip.com/b/UsVjG" target="_blank" rel="noopener noreferrer">Try Free (24 Hrs) / Buy</a></div>
+      <div class="card"><div class="card-top"><span class="code">PDFS</span><span class="price">$14.99</span></div><h3>Everyday PDF &amp; Scan Studio</h3><p>Combine/split, sign &amp; date, clean metadata, receipt cleaner, ID card &amp; shipping label sheets.</p><a class="btn btn-primary" href="https://payhip.com/b/AZPbm" target="_blank" rel="noopener noreferrer">Try Free (24 Hrs) / Buy</a></div>
+      <div class="card"><div class="card-top"><span class="code">LEGL</span><span class="price">$29.99</span></div><h3>Legal &amp; Confidential Redaction</h3><p>Air-gapped PII/HIPAA auto-redactor, blackout image redactor, PDF Bates stamper &amp; contract diff.</p><a class="btn btn-primary" href="https://payhip.com/b/ALzXc" target="_blank" rel="noopener noreferrer">Try Free (24 Hrs) / Buy</a></div>
+      <div class="card"><div class="card-top"><span class="code">GARD</span><span class="price">$19.99</span></div><h3>Threat &amp; Privacy Guard</h3><p>Scam link decrypter, subscription destroyer, OneDrive De-Cloud &amp; read-only threat audit.</p><a class="btn btn-primary" href="https://payhip.com/b/BJ1iY" target="_blank" rel="noopener noreferrer">Try Free (24 Hrs) / Buy</a></div>
+      <div class="card"><div class="card-top"><span class="code">VALT</span><span class="price">$19.99</span></div><h3>Personal Vault (AES-256)</h3><p>Zero-cloud password &amp; 2FA vault, estate vault, .svlock file locker, clipboard guard &amp; SHA-256 manifest.</p><a class="btn btn-primary" href="https://payhip.com/b/RV0mS" target="_blank" rel="noopener noreferrer">Try Free (24 Hrs) / Buy</a></div>
+      <div class="card"><div class="card-top"><span class="code">DATA</span><span class="price">$14.99</span></div><h3>CSV &amp; Bank Data Studio</h3><p>CSP-hardened (connect-src 'none'): CSV dedup, intl date fixer, bank totals &amp; email list cleaner.</p><a class="btn btn-primary" href="https://payhip.com/b/xfYUn" target="_blank" rel="noopener noreferrer">Try Free (24 Hrs) / Buy</a></div>
+      <div class="card"><div class="card-top"><span class="code">BIZ</span><span class="price">$19.99</span></div><h3>Freelancer &amp; Small-Biz Kit</h3><p>CSP-hardened: Invoices/quotes, time tracker, Schedule-C tax, reseller calc &amp; resume anonymizer.</p><a class="btn btn-primary" href="https://payhip.com/b/siL4l" target="_blank" rel="noopener noreferrer">Try Free (24 Hrs) / Buy</a></div>
+      <div class="card"><div class="card-top"><span class="code">CARE</span><span class="price">$24.99</span></div><h3>KestrelLock Care Pro v3.0</h3><p>Standalone native PC cleaner, cache sweeper, RAM optimizer &amp; Windows privacy shield.</p><a class="btn btn-primary" href="https://payhip.com/b/BAmFe" target="_blank" rel="noopener noreferrer">Try Free (24 Hrs) / Buy</a></div>
+      <div class="card"><div class="card-top"><span class="code">EXEC</span><span class="price">$74.99</span></div><h3>Executive Suite (5-App)</h3><p>Forensic doc scrubber, counsel evidence vault, privacy removal hub, travel briefcase &amp; comp modeler.</p><a class="btn btn-primary" href="https://payhip.com/b/MZJ90" target="_blank" rel="noopener noreferrer">Try Free (24 Hrs) / Buy</a></div>
+      <div class="card"><div class="card-top"><span class="code">MOBI</span><span class="price">$4.99</span></div><h3>KestrelLock Care (Android)</h3><p>Standalone mobile care &amp; privacy utility for Android devices.</p><a class="btn btn-primary" href="https://payhip.com/b/kmcNx" target="_blank" rel="noopener noreferrer">Try Free (24 Hrs) / Buy</a></div>
+      <div class="card"><div class="card-top"><span class="code">WIPE</span><span class="price">$4.99</span></div><h3>Clean-Room Mobile Wipe</h3><p><strong>$4.99 one-use fee, no free trial.</strong> Built for travelers crossing borders.</p><a class="btn btn-primary" href="https://payhip.com/b/4dEXc" target="_blank" rel="noopener noreferrer">Buy One-Use ($4.99)</a></div>
     </div>
 
     <h2 id="bundles" class="section-title">3 Category Bundles</h2>
